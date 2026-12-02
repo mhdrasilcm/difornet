@@ -28,7 +28,7 @@ export function InstagramButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Follow DiforNet on Instagram"
-      className={`btn-ghost-muted fixed bottom-6 left-6 z-40 hidden bg-[#100904]/85 backdrop-blur-md transition-all duration-200 md:inline-flex ${
+      className={`btn-ghost-muted fixed bottom-6 left-6 z-40 hidden bg-[#0c0a09]/85 backdrop-blur-md transition-all duration-200 md:inline-flex ${
         footerVisible
           ? "pointer-events-none translate-y-2 opacity-0"
           : "pointer-events-auto translate-y-0 opacity-100"
@@ -56,7 +56,7 @@ export function BackToTop() {
     <a
       href="#top"
       aria-label="Back to top"
-      className={`btn-ghost-muted fixed bottom-[calc(var(--mobile-cta-h)+env(safe-area-inset-bottom,0px)+0.75rem)] right-6 z-40 h-11 w-11 bg-[#100904]/85 px-0 backdrop-blur-md transition-opacity duration-200 md:bottom-6 ${
+      className={`btn-ghost-muted fixed bottom-[calc(var(--mobile-cta-h)+env(safe-area-inset-bottom,0px)+0.75rem)] right-6 z-40 h-11 w-11 bg-[#0c0a09]/85 px-0 backdrop-blur-md transition-opacity duration-200 md:bottom-6 ${
         showBackToTop
           ? "pointer-events-auto opacity-100"
           : "pointer-events-none opacity-0"
@@ -79,7 +79,7 @@ export function BackToTop() {
 
 export function MobileCTA() {
   return (
-    <div className="mobile-cta-bar fixed inset-x-0 bottom-0 z-40 border-t border-dashed border-[#40372e] bg-[#100904] px-6 pt-3 md:hidden">
+    <div className="mobile-cta-bar fixed inset-x-0 bottom-0 z-40 border-t border-dashed border-[#2f2a27] bg-[#0c0a09] px-6 pt-3 md:hidden">
       <a href="#contact" className="btn-pill-filled w-full">
         Start a Project
       </a>
@@ -92,7 +92,7 @@ export function Footer() {
     process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "https://instagram.com/difornet";
 
   return (
-    <footer className="dashed-rule relative z-10 bg-[#100904] pb-[calc(var(--mobile-cta-h)+env(safe-area-inset-bottom,0px))] md:pb-0">
+    <footer className="dashed-rule relative z-10 bg-[#0c0a09] pb-[calc(var(--mobile-cta-h)+env(safe-area-inset-bottom,0px))] md:pb-0">
       <div className="px-6 pt-16 pb-10 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-5">
@@ -162,7 +162,7 @@ export function Footer() {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
             <div className="space-y-3 text-[12px] font-medium uppercase">
-              <p className="text-[#6c5f51]">Services</p>
+              <p className="text-[#6c635c]">Services</p>
               <ul className="space-y-2.5">
                 <li>
                   <a href="#services" className="hover:text-[#dc5000]">
@@ -188,7 +188,7 @@ export function Footer() {
             </div>
 
             <div className="space-y-3 text-[12px] font-medium uppercase">
-              <p className="text-[#6c5f51]">Studio</p>
+              <p className="text-[#6c635c]">Studio</p>
               <ul className="space-y-2.5">
                 <li>
                   <a href="#works" className="hover:text-[#dc5000]">
@@ -209,7 +209,7 @@ export function Footer() {
             </div>
 
             <div className="space-y-3 text-[12px] font-medium uppercase">
-              <p className="text-[#6c5f51]">Legal</p>
+              <p className="text-[#6c635c]">Legal</p>
               <ul className="space-y-2.5">
                 <li>
                   <Link href="/privacy" className="hover:text-[#dc5000]">
@@ -231,7 +231,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="dashed-rule mt-14 flex flex-col gap-3 pt-6 text-[11px] font-medium uppercase text-[#6c5f51] sm:flex-row sm:items-center sm:justify-between">
+        <div className="dashed-rule mt-14 flex flex-col gap-3 pt-6 text-[11px] font-medium uppercase text-[#6c635c] sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} DIFORNET · PALAKKAD, KERALA, INDIA
           </p>

@@ -15,7 +15,7 @@ export default function AppleIcon() {
           alignItems: "center",
           justifyContent: "center",
           gap: 16,
-          background: "#100904",
+          background: "#0c0a09",
         }}
       >
         <div style={{ width: 24, height: 100, background: "#2f6e49", transform: "skewX(-20deg)" }} />

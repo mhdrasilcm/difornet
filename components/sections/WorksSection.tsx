@@ -58,7 +58,7 @@ function PreviewModal({ work, onClose }: { work: Work; onClose: () => void }) {
         aria-label={`${work.title} live preview`}
         className="work-modal-panel"
       >
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-dashed border-[#40372e] bg-[#100904] px-5 py-3">
+        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-dashed border-[#2f2a27] bg-[#0c0a09] px-5 py-3">
           <p className="type-label truncate text-[12px]">{work.title}</p>
           <div className="flex shrink-0 items-center gap-2">
             {work.liveUrl ? (
@@ -86,7 +86,7 @@ function PreviewModal({ work, onClose }: { work: Work; onClose: () => void }) {
 
         <div className="relative flex-1 overflow-hidden">
           {loading ? (
-            <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#100904]">
+            <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#0c0a09]">
               <div className="text-center">
                 <Loader2
                   className="mx-auto mb-3 h-7 w-7 animate-spin text-[#dc5000]"
@@ -98,7 +98,7 @@ function PreviewModal({ work, onClose }: { work: Work; onClose: () => void }) {
           ) : null}
 
           {failed ? (
-            <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#100904] p-8 text-center">
+            <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#0c0a09] p-8 text-center">
               <div>
                 <p className="text-sm text-[#ffedd7]/80">
                   Preview timed out — this site may block embedding.
@@ -169,7 +169,7 @@ export function WorksSection() {
             transition={{ duration: 0.45, delay: index * 0.08 }}
             className="darkroom-card flex flex-col overflow-hidden"
           >
-            <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-dashed border-[#40372e]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-dashed border-[#2f2a27]">
               {work.imageUrl ? (
                 <Image
                   src={work.imageUrl}
@@ -178,10 +178,10 @@ export function WorksSection() {
                   className="object-cover object-top"
                 />
               ) : (
-                <div className="flex h-full flex-col justify-between bg-[#100904]/85 p-6">
+                <div className="flex h-full flex-col justify-between bg-[#0c0a09]/85 p-6">
                   <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.08em]">
                     <span className="text-[#dc5000]">{work.category}</span>
-                    <span className="text-[#6c5f51]">ISSUE · {work.year}</span>
+                    <span className="text-[#6c635c]">ISSUE · {work.year}</span>
                   </div>
                   <div>
                     <p className="type-display text-[32px] sm:text-[38px]">
@@ -207,7 +207,7 @@ export function WorksSection() {
                   {work.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-[22.5px] border border-[#40372e] px-3 py-1 text-[11px] font-medium uppercase"
+                      className="rounded-[22.5px] border border-[#2f2a27] px-3 py-1 text-[11px] font-medium uppercase"
                     >
                       {tag}
                     </span>

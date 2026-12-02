@@ -50,7 +50,7 @@ export function Header({
   }, [menuOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-dashed border-[#40372e]/70 bg-[#100904]/75 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-dashed border-[#2f2a27]/70 bg-[#0c0a09]/75 backdrop-blur-md">
       <div className="fixed left-0 top-0 z-[60] h-[1px] w-full bg-transparent">
         <div
           className="h-full bg-[#dc5000] transition-[width] duration-150 ease-out"
@@ -122,13 +122,13 @@ export function Header({
             aria-label="Close menu"
             tabIndex={-1}
             onClick={closeMenu}
-            className="fixed inset-x-0 bottom-0 top-16 z-40 bg-[#100904]/75 backdrop-blur-sm md:hidden"
+            className="fixed inset-x-0 bottom-0 top-16 z-40 bg-[#0c0a09]/75 backdrop-blur-sm md:hidden"
           />
           <nav
             id="mobile-menu"
-            className="absolute inset-x-0 top-full z-50 border-t border-dashed border-[#40372e] bg-[#100904] px-6 py-5 md:hidden"
+            className="absolute inset-x-0 top-full z-50 border-t border-dashed border-[#2f2a27] bg-[#0c0a09] px-6 py-5 md:hidden"
           >
-            <ul className="flex flex-col divide-y divide-dashed divide-[#40372e]">
+            <ul className="flex flex-col divide-y divide-dashed divide-[#2f2a27]">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a

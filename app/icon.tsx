@@ -15,7 +15,7 @@ export default function Icon() {
           alignItems: "center",
           justifyContent: "center",
           gap: 3,
-          background: "#100904",
+          background: "#0c0a09",
           borderRadius: 6,
           padding: 6,
         }}

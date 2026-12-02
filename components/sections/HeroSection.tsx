@@ -8,8 +8,7 @@ export function HeroSection() {
   const featured = works[0];
 
   return (
-    <section className="relative flex min-h-[100dvh] flex-col justify-between px-6 pb-10 pt-28 lg:px-10 lg:pb-10 lg:pt-28">
-      {/* Right-Margin Vertical Serial Label */}
+    <section className="relative flex min-h-[100dvh] flex-col justify-between px-6 pb-8 pt-24 lg:px-10 lg:pb-10 lg:pt-24">
       <div
         className="pointer-events-none fixed right-3 top-1/2 z-20 hidden -translate-y-1/2 lg:flex"
         aria-hidden
@@ -17,25 +16,28 @@ export function HeroSection() {
         <span className="vertical-serial">DIFORNET · STUDIO-01 · IN</span>
       </div>
 
-      {/* Upper-Left Lockup */}
-      <div className="relative z-10 max-w-4xl pt-4 lg:pt-8">
-        <p className="type-label mb-5 text-[12px] tracking-[0.12em]">
+      <div className="relative z-10 max-w-2xl pt-2 lg:pt-4">
+        <p className="type-label mb-4 text-[12px] tracking-[0.12em]">
           MADE FOR SPEED, BUILT FOR REAL WORK.{" "}
           <span className="text-[#dc5000]">PALAKKAD, KERALA.</span>
         </p>
 
-        <h1 className="type-display text-[44px] sm:text-[64px] lg:text-[84px]">
-          <KineticLine immediate delay={0.04}>SOFTWARE</KineticLine>
+        <h1 className="type-display flex flex-col items-start gap-1.5 text-[44px] sm:text-[60px] lg:text-[74px]">
+          <KineticLine immediate delay={0.04}>
+            <span className="headline-highlight">SOFTWARE</span>
+          </KineticLine>
           <KineticLine immediate delay={0.12}>WITHOUT</KineticLine>
-          <KineticLine immediate delay={0.2}>BLOAT.</KineticLine>
+          <KineticLine immediate delay={0.2}>
+            <span className="headline-highlight">BLOAT.</span>
+          </KineticLine>
         </h1>
 
-        <p className="type-prose mt-7 max-w-lg text-[20px] sm:text-[24px] lg:text-[26px]">
+        <p className="type-prose mt-5 max-w-lg text-[18px] sm:text-[21px] lg:text-[23px]">
           Designed and engineered directly with the person shipping it. Websites,
           web apps, and Android tools that feel considered.
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-4">
+        <div className="mt-7 flex flex-wrap items-center gap-4">
           <a href="#contact" className="btn-pill-filled">
             Start a Project
           </a>
@@ -46,16 +48,15 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Bottom Corners: Attribution Card (left) + Preview Card (right) */}
-      <div className="relative z-10 mt-14 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="darkroom-card max-w-xs p-5">
+      <div className="relative z-10 mt-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="darkroom-card max-w-xs p-4 sm:p-5">
           <p className="type-label text-[11px] tracking-[0.06em]">
             ENGINEERED BY{" "}
             <span className="text-[#dc5000]">DIFORNET STUDIO</span>, INDEPENDENT
             PRACTICE.
           </p>
           <div className="dashed-rule my-3" />
-          <p className="text-[13px] leading-[1.35] text-[#ffedd7]/80">
+          <p className="text-[13px] leading-[1.35] text-[#ffedd7]/75">
             One-person studio. Direct communication, zero agency handoffs,
             clean static &amp; edge delivery.
           </p>
@@ -65,16 +66,14 @@ export function HeroSection() {
           href="#works"
           className="darkroom-card group flex items-center gap-4 p-4 transition-colors hover:border-[#ffedd7]"
         >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] border border-dashed border-[#40372e] bg-[#382416] text-[#ffedd7] transition-colors group-hover:bg-[#dc5000] group-hover:text-[#100904]">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-dashed border-[#2f2a27] bg-[#1e1b19] text-[#ffedd7] transition-colors group-hover:bg-[#dc5000] group-hover:text-[#0c0a09]">
             <Play className="h-4 w-4 fill-current" aria-hidden />
           </div>
           <div>
             <p className="type-label text-[11px] tracking-[0.08em] text-[#dc5000]">
               LATEST BUILD · {featured.year}
             </p>
-            <p className="type-label mt-1 text-[13px]">
-              {featured.title}
-            </p>
+            <p className="type-label mt-1 text-[13px]">{featured.title}</p>
           </div>
         </a>
       </div>

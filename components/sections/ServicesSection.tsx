@@ -85,7 +85,7 @@ export function ServicesSection({
                   key={item}
                   className="flex items-center justify-between text-[12px] font-medium uppercase tracking-[0.06em]"
                 >
-                  <span className="text-[#6c5f51]">INCLUDED</span>
+                  <span className="text-[#6c635c]">INCLUDED</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -95,7 +95,7 @@ export function ServicesSection({
       </AnimatePresence>
 
       {/* Bottom Micro Legal / Spec Line */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-dashed border-[#40372e] pt-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-dashed border-[#2f2a27] pt-6">
         <span className="type-micro-legal">
           * ZERO BLOAT · CLEAN CODE · BUILT IN KERALA
         </span>

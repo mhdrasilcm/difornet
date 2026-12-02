@@ -13,7 +13,6 @@ import {
   Footer,
   BackToTop,
   MobileCTA,
-  InstagramButton,
 } from "@/components/sections";
 import { NavLink, FAQ } from "@/types";
 
@@ -95,13 +94,13 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="relative min-h-full bg-[#100904] text-[#ffedd7]">
+    <div className="relative min-h-full bg-[#0c0a09] text-[#ffedd7]">
       <StudioArtifact3D activeServiceIndex={activeServiceIndex} />
       <DarkroomSpotlight />
 
       <a
         href="#top"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#382416] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:uppercase focus:text-[#ffedd7]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#1e1b19] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:uppercase focus:text-[#ffedd7]"
       >
         Skip to content
       </a>
@@ -125,7 +124,6 @@ export default function Home() {
 
       <Footer />
       <MobileCTA />
-      <InstagramButton />
       <BackToTop />
     </div>
   );

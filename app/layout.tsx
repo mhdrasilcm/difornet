@@ -72,7 +72,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#100904",
+  themeColor: "#0c0a09",
 };
 
 const jsonLd = {
@@ -123,7 +123,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#100904] text-[#ffedd7]">
+      <body className="min-h-full flex flex-col bg-[#0c0a09] text-[#ffedd7]">
         {children}
         <CookieBanner />
       </body>

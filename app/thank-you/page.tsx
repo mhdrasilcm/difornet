@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ThankYouPage() {
   return (
-    <div className="flex min-h-full flex-1 items-center justify-center bg-[#100904] px-6 py-24 text-[#ffedd7]">
+    <div className="flex min-h-full flex-1 items-center justify-center bg-[#0c0a09] px-6 py-24 text-[#ffedd7]">
       <div className="mx-auto max-w-lg text-center">
         <p className="type-label text-[12px] tracking-[0.14em] text-[#dc5000]">
           MESSAGE SENT

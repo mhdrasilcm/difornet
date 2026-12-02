@@ -86,11 +86,11 @@ export function ContactSection({ siteUrl }: ContactSectionProps) {
 
           <dl className="dashed-rule mt-10 space-y-4 pt-6 text-[12px] font-medium uppercase tracking-[0.06em]">
             <div className="flex items-center justify-between gap-4">
-              <dt className="text-[#6c5f51]">AVAILABILITY</dt>
+              <dt className="text-[#6c635c]">AVAILABILITY</dt>
               <dd className="text-[#dc5000]">OPEN FOR PROJECTS</dd>
             </div>
             <div className="flex items-center justify-between gap-4">
-              <dt className="text-[#6c5f51]">RESPONSE</dt>
+              <dt className="text-[#6c635c]">RESPONSE</dt>
               <dd>WITHIN 2 BUSINESS DAYS</dd>
             </div>
           </dl>
@@ -121,7 +121,7 @@ export function ContactSection({ siteUrl }: ContactSectionProps) {
           <div>
             <label
               htmlFor="name"
-              className="type-label mb-1 block text-[11px] text-[#6c5f51]"
+              className="type-label mb-1 block text-[11px] text-[#6c635c]"
             >
               NAME
             </label>
@@ -148,7 +148,7 @@ export function ContactSection({ siteUrl }: ContactSectionProps) {
           <div>
             <label
               htmlFor="email"
-              className="type-label mb-1 block text-[11px] text-[#6c5f51]"
+              className="type-label mb-1 block text-[11px] text-[#6c635c]"
             >
               EMAIL
             </label>
@@ -175,7 +175,7 @@ export function ContactSection({ siteUrl }: ContactSectionProps) {
           <div>
             <label
               htmlFor="message"
-              className="type-label mb-1 block text-[11px] text-[#6c5f51]"
+              className="type-label mb-1 block text-[11px] text-[#6c635c]"
             >
               MESSAGE
             </label>

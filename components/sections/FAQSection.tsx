@@ -35,7 +35,7 @@ export function FAQSection({ faqs }: FAQSectionProps) {
                 <span className="type-label text-[14px] sm:text-[16px]">
                   {faq.question}
                 </span>
-                <span className="faq-icon shrink-0 text-[#6c5f51]">
+                <span className="faq-icon shrink-0 text-[#6c635c]">
                   <PlusIcon />
                 </span>
               </summary>
