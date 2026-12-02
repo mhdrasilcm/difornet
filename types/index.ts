@@ -7,9 +7,26 @@ export interface NavLink {
 export interface Service {
   id: string;
   index: string;
+  icon: string;
   title: string;
   description: string;
   deliverables: string[];
+  topic: string;
+}
+
+export interface Occasion {
+  id: string;
+  icon: string;
+  title: string;
+  tagline: string;
+  features: string[];
+  topic: string;
+}
+
+export interface Step {
+  index: string;
+  title: string;
+  text: string;
 }
 
 export interface Work {
@@ -29,12 +46,11 @@ export interface FAQ {
   answer: string;
 }
 
-export type Theme = "light" | "dark";
-
 export type FormStatus = "idle" | "loading" | "success" | "error";
 
 export interface FieldErrors {
   name?: string;
-  email?: string;
+  contact?: string;
   message?: string;
+  email?: string;
 }

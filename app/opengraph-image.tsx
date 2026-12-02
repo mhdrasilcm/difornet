@@ -15,23 +15,23 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#0c0a09",
+          background: "#05050c",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 32 }}>
-          <div style={{ width: 14, height: 48, background: "#2f6e49", transform: "skewX(-20deg)" }} />
-          <div style={{ width: 14, height: 48, background: "#c98a2c", transform: "skewX(-20deg)" }} />
-          <div style={{ width: 14, height: 48, background: "#dc5000", transform: "skewX(-20deg)" }} />
-          <span style={{ color: "#dc5000", fontSize: 22, letterSpacing: 4, marginLeft: 12 }}>
+          <div style={{ width: 14, height: 48, background: "#27d3ee", transform: "skewX(-20deg)" }} />
+          <div style={{ width: 14, height: 48, background: "#7c5cff", transform: "skewX(-20deg)" }} />
+          <div style={{ width: 14, height: 48, background: "#f5c451", transform: "skewX(-20deg)" }} />
+          <span style={{ color: "#f5c451", fontSize: 22, letterSpacing: 4, marginLeft: 12 }}>
             PALAKKAD, KERALA
           </span>
         </div>
-        <div style={{ color: "#ffedd7", fontSize: 78, fontWeight: 500, lineHeight: 0.95 }}>
+        <div style={{ color: "#f3f0ff", fontSize: 78, fontWeight: 500, lineHeight: 0.95 }}>
           DIFORNET
         </div>
-        <div style={{ color: "#ffedd7", opacity: 0.78, fontSize: 30, marginTop: 22, maxWidth: 880 }}>
-          Web, mobile &amp; cloud software — crafted directly by an independent studio.
+        <div style={{ color: "#f3f0ff", opacity: 0.78, fontSize: 30, marginTop: 22, maxWidth: 880 }}>
+          Wedding, birthday &amp; gift sites, games and web apps, built in Kerala.
         </div>
       </div>
     ),

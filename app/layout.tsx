@@ -1,18 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Geist_Mono } from "next/font/google";
 import CookieBanner from "@/components/CookieBanner";
 import "./globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 const rawUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://difornet.pages.dev";
 const cleanUrl =
@@ -22,13 +10,18 @@ const siteUrl = cleanUrl.startsWith("http") ? cleanUrl : `https://${cleanUrl}`;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "DIFORNET — Independent Web, Mobile & Cloud Studio",
+    default: "DiforNet — Wedding, Birthday & Gift Sites, Games and Web Apps in Kerala",
     template: "%s | DIFORNET",
   },
   description:
-    "An independent software studio in Palakkad, Kerala crafting web apps, mobile apps, and cloud infrastructure.",
+    "Kerala studio building wedding invitation sites, birthday sites, gift sites, games, business websites and apps. Based in Palakkad, serving all of Kerala.",
   keywords: [
     "DiforNet",
+    "wedding invitation website Kerala",
+    "digital wedding invitation Malayalam",
+    "birthday website Kerala",
+    "gift website",
+    "game development Kerala",
     "web development Kerala",
     "Android app development Palakkad",
     "full-stack developer India",
@@ -42,9 +35,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteUrl,
     siteName: "DiforNet",
-    title: "DIFORNET — Independent Web, Mobile & Cloud Studio",
+    title: "DiforNet — Wedding, Birthday & Gift Sites, Games and Web Apps in Kerala",
     description:
-      "An independent software studio in Palakkad, Kerala crafting web apps, mobile apps, and cloud infrastructure.",
+      "Kerala studio building wedding invitation sites, birthday sites, gift sites, games, business websites and apps. Based in Palakkad, serving all of Kerala.",
     images: [
       {
         url: "/opengraph-image",
@@ -56,9 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DIFORNET — Independent Web, Mobile & Cloud Studio",
+    title: "DiforNet — Wedding, Birthday & Gift Sites, Games and Web Apps in Kerala",
     description:
-      "An independent software studio in Palakkad, Kerala crafting web apps, mobile apps, and cloud infrastructure.",
+      "Kerala studio building wedding invitation sites, birthday sites, gift sites, games, business websites and apps. Based in Palakkad, serving all of Kerala.",
     images: ["/opengraph-image"],
   },
   robots: { index: true, follow: true },
@@ -72,7 +65,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0c0a09",
+  themeColor: "#05050c",
 };
 
 const jsonLd = {
@@ -86,7 +79,7 @@ const jsonLd = {
     "https://instagram.com/difornet",
   ],
   description:
-    "Independent web, mobile, Android, and cloud development studio based in Palakkad, Kerala, India.",
+    "Wedding invitation sites, birthday sites, gift sites, games, websites and apps from a studio in Palakkad, Kerala, India.",
   url: siteUrl,
   address: {
     "@type": "PostalAddress",
@@ -94,7 +87,8 @@ const jsonLd = {
     addressRegion: "Kerala",
     addressCountry: "IN",
   },
-  areaServed: "IN",
+  areaServed: [{ "@type": "State", name: "Kerala" }, { "@type": "Country", name: "India" }],
+  knowsAbout: ["Wedding invitation websites", "Birthday websites", "Gift websites", "Game development", "Web development", "Android apps"],
   founder: { "@type": "Person", name: "DiforNet" },
   foundingDate: "2026",
 };
@@ -109,11 +103,13 @@ const websiteJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -123,7 +119,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-[#0c0a09] text-[#ffedd7]">
+      <body>
         {children}
         <CookieBanner />
       </body>

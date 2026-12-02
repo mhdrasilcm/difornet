@@ -9,15 +9,15 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-full flex-1 items-center justify-center bg-[#0c0a09] px-6 py-24 text-[#ffedd7]">
+    <div className="flex min-h-full flex-1 items-center justify-center bg-[var(--bg)] px-6 py-24 text-[var(--text)]">
       <div className="mx-auto max-w-lg text-center">
-        <p className="type-label text-[12px] tracking-[0.14em] text-[#dc5000]">
+        <p className="type-label text-[12px] tracking-[0.14em] text-[var(--gold)]">
           ERROR 404
         </p>
         <h1 className="type-display mt-4 text-[44px] lg:text-[56px]">
           PAGE NOT FOUND.
         </h1>
-        <p className="mt-5 text-base leading-relaxed text-[#ffedd7]/75">
+        <p className="mt-5 text-base leading-relaxed text-[var(--text)]/75">
           The page you&apos;re looking for doesn&apos;t exist or may have
           moved. Let&apos;s get you back on track.
         </p>

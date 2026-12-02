@@ -40,11 +40,11 @@ export default function CookieBanner() {
       className="cookie-banner fixed inset-x-0 bottom-[calc(var(--mobile-cta-h)+env(safe-area-inset-bottom,0px))] z-[70] md:bottom-0"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-        <p className="max-w-2xl text-sm leading-relaxed text-[#ffedd7]/80">
+        <p className="max-w-2xl text-sm leading-relaxed text-[var(--text)]/80">
           This site uses cookies for essential functionality and, only with
           your consent, for analytics. Non-essential cookies stay off until
           you accept. Read the{" "}
-          <a href="/privacy" className="font-medium text-[#dc5000] underline">
+          <a href="/privacy" className="font-medium text-[var(--gold)] underline">
             privacy policy
           </a>{" "}
           for details.

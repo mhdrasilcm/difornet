@@ -15,12 +15,12 @@ export default function AppleIcon() {
           alignItems: "center",
           justifyContent: "center",
           gap: 16,
-          background: "#0c0a09",
+          background: "#05050c",
         }}
       >
-        <div style={{ width: 24, height: 100, background: "#2f6e49", transform: "skewX(-20deg)" }} />
-        <div style={{ width: 24, height: 100, background: "#c98a2c", transform: "skewX(-20deg)" }} />
-        <div style={{ width: 24, height: 100, background: "#dc5000", transform: "skewX(-20deg)" }} />
+        <div style={{ width: 24, height: 100, background: "#27d3ee", transform: "skewX(-20deg)" }} />
+        <div style={{ width: 24, height: 100, background: "#7c5cff", transform: "skewX(-20deg)" }} />
+        <div style={{ width: 24, height: 100, background: "#f5c451", transform: "skewX(-20deg)" }} />
       </div>
     ),
     { ...size }

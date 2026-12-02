@@ -15,14 +15,14 @@ export default function Icon() {
           alignItems: "center",
           justifyContent: "center",
           gap: 3,
-          background: "#0c0a09",
+          background: "#05050c",
           borderRadius: 6,
           padding: 6,
         }}
       >
-        <div style={{ width: 4, height: 18, background: "#2f6e49", transform: "skewX(-20deg)" }} />
-        <div style={{ width: 4, height: 18, background: "#c98a2c", transform: "skewX(-20deg)" }} />
-        <div style={{ width: 4, height: 18, background: "#dc5000", transform: "skewX(-20deg)" }} />
+        <div style={{ width: 4, height: 18, background: "#27d3ee", transform: "skewX(-20deg)" }} />
+        <div style={{ width: 4, height: 18, background: "#7c5cff", transform: "skewX(-20deg)" }} />
+        <div style={{ width: 4, height: 18, background: "#f5c451", transform: "skewX(-20deg)" }} />
       </div>
     ),
     { ...size }
