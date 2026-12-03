@@ -18,9 +18,9 @@ export default function AppleIcon() {
           background: "#05050c",
         }}
       >
-        <div style={{ width: 24, height: 100, background: "#27d3ee", transform: "skewX(-20deg)" }} />
-        <div style={{ width: 24, height: 100, background: "#7c5cff", transform: "skewX(-20deg)" }} />
-        <div style={{ width: 24, height: 100, background: "#f5c451", transform: "skewX(-20deg)" }} />
+        <div style={{ width: 24, height: 100, background: "#1c7234", transform: "skewX(-20deg)" }} />
+        <div style={{ width: 24, height: 100, background: "#e9b806", transform: "skewX(-20deg)" }} />
+        <div style={{ width: 24, height: 100, background: "#cf0a09", transform: "skewX(-20deg)" }} />
       </div>
     ),
     { ...size }

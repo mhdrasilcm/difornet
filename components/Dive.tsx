@@ -49,8 +49,8 @@ export default function Dive({ steps }: { steps: Step[] }) {
     cards.current.forEach((c, i) => {
       if (!c) return;
       const d = i - s; // >0 still far away, <0 already passed
-      const scale = Math.pow(1.95, -d);
-      const o = d >= 0 ? Math.pow(clamp(1 - d), 2) : clamp(1 + d * 1.9);
+      const scale = d >= 0 ? Math.pow(1.9, -d) : 1 - d * 0.55;
+      const o = d >= 0 ? Math.pow(clamp(1 - d), 2) : clamp(1 + d * 2.2);
       c.style.transform = `translate(-50%,-50%) scale(${scale.toFixed(3)})`;
       c.style.opacity = o.toFixed(3);
       c.style.pointerEvents = Math.abs(d) < 0.4 ? "auto" : "none";

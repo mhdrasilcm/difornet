@@ -5,7 +5,7 @@ export default function Works() {
   return (
     <section id="works" className="section wrap" aria-labelledby="works-title">
       <Reveal as="p" className="eyebrow">
-        04 · Selected works
+        05 · Selected works
       </Reveal>
       <h2 id="works-title" className="h2">
         <Lines lines={["Built, shipped,", "and in use."]} />

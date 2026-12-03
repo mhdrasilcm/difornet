@@ -46,3 +46,31 @@ export function reduceMotion() {
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
 }
+
+/**
+ * Rounded rectangle as a clip-path polygon whose corners are superellipses
+ * (|x|^n + |y|^n = r^n, n > 2). Curvature goes to zero where the corner meets
+ * the straight edge, so the join is G2-continuous, not a circular arc.
+ */
+export function squirclePolygon(w: number, h: number, ix: number, iy: number, r: number, n = 5, seg = 10) {
+  const L = ix;
+  const T = iy;
+  const R = w - ix;
+  const B = h - iy;
+  const rad = Math.max(0, Math.min(r, (R - L) / 2, (B - T) / 2));
+  const k = 2 / n;
+  const f = (v: number) => Math.pow(Math.max(v, 0), k);
+  const pts: string[] = [];
+  const corner = (cx: number, cy: number, sx: number, sy: number, from: number, to: number) => {
+    for (let i = 0; i <= seg; i++) {
+      const u = from + ((to - from) * i) / seg;
+      pts.push(`${(cx + sx * rad * f(Math.cos(u))).toFixed(1)}px ${(cy + sy * rad * f(Math.sin(u))).toFixed(1)}px`);
+    }
+  };
+  const H = Math.PI / 2;
+  corner(L + rad, T + rad, -1, -1, 0, H); // top-left: left edge -> top edge
+  corner(R - rad, T + rad, 1, -1, H, 0); // top-right
+  corner(R - rad, B - rad, 1, 1, 0, H); // bottom-right
+  corner(L + rad, B - rad, -1, 1, H, 0); // bottom-left
+  return `polygon(${pts.join(",")})`;
+}

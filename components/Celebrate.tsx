@@ -22,21 +22,26 @@ export default function Celebrate() {
 
           <div className="occ-grid">
             {occasions.map((o, i) => (
-              <Genie key={o.id} lag={i * 0.04} className="occ-wrap">
+              <Genie key={o.id} className="occ-wrap">
                 <article className="occ">
-                  <span className="occ-icon" aria-hidden>
-                    {o.icon}
+                  <span className="occ-num" aria-hidden>
+                    0{i + 1}
                   </span>
-                  <h3 className="occ-title">{o.title}</h3>
-                  <p className="occ-tag">{o.tagline}</p>
-                  <ul className="ticks">
+                  <div className="occ-main">
+                    <span className="occ-icon" aria-hidden>
+                      {o.icon}
+                    </span>
+                    <h3 className="occ-title">{o.title}</h3>
+                    <p className="occ-tag">{o.tagline}</p>
+                    <a href="#contact" data-topic={o.topic} className="btn btn-ghost">
+                      Order a {o.title.toLowerCase()} site
+                    </a>
+                  </div>
+                  <ul className="ticks occ-side">
                     {o.features.map((f) => (
                       <li key={f}>{f}</li>
                     ))}
                   </ul>
-                  <a href="#contact" data-topic={o.topic} className="btn btn-ghost btn-block">
-                    Order a {o.title.toLowerCase()} site
-                  </a>
                 </article>
               </Genie>
             ))}

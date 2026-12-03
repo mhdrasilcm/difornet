@@ -6,7 +6,7 @@ export default function Faq() {
     <section id="faq" className="section wrap faq" aria-labelledby="faq-title">
       <div>
         <Reveal as="p" className="eyebrow">
-          05 · Questions
+          06 · Questions
         </Reveal>
         <h2 id="faq-title" className="h2">
           <Lines lines={["Good to", "know."]} />

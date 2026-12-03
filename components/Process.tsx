@@ -7,7 +7,7 @@ export default function Process() {
     <section id="process" aria-labelledby="process-title">
       <div className="wrap section-head">
         <Reveal as="p" className="eyebrow">
-          03 · How it works
+          04 · How it works
         </Reveal>
         <h2 id="process-title" className="h2">
           <Lines lines={["Four jumps", "to launch."]} />

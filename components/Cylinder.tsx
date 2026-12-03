@@ -28,7 +28,11 @@ function Face({ s }: { s: Service }) {
   );
 }
 
-/** Cylinder scroll: the services sit on a 3D drum that rotates as you scroll. */
+/**
+ * Concave cylinder carousel: the cards stand on the inside wall of a ring and you
+ * look at them from the middle. Scrolling spins the ring, so the next card sweeps
+ * in from the right, turned toward you.
+ */
 export default function Cylinder({ items }: { items: Service[] }) {
   const wrap = useRef<HTMLDivElement>(null);
   const drum = useRef<HTMLDivElement>(null);
@@ -48,8 +52,8 @@ export default function Cylinder({ items }: { items: Service[] }) {
   useEffect(() => {
     if (still) return;
     const measure = () => {
-      const h = drum.current?.offsetHeight ?? 360;
-      radius.current = h / 2 / Math.tan(Math.PI / n);
+      const w = drum.current?.offsetWidth ?? 340;
+      radius.current = (w / 2 / Math.tan(Math.PI / n)) * 1.04;
       drum.current?.style.setProperty("--r", `${radius.current}px`);
     };
     measure();
@@ -63,18 +67,17 @@ export default function Cylinder({ items }: { items: Service[] }) {
     if (still || !el || !d) return;
     const r = el.getBoundingClientRect();
     const vh = window.innerHeight;
-    const total = r.height - vh;
     if (r.bottom < -vh || r.top > vh * 2) return;
-    const p = clamp(-r.top / total);
+    const p = clamp(-r.top / (r.height - vh));
     const theta = p * (n - 1) * step;
-    d.style.transform = `translateZ(${-radius.current}px) rotateX(${theta.toFixed(2)}deg)`;
+    d.style.transform = `translateZ(${radius.current}px) rotateY(${theta.toFixed(2)}deg)`;
 
     let best = 0;
     let bestDist = 999;
     faces.current.forEach((f, i) => {
       if (!f) return;
       const dist = Math.abs((((theta - i * step) % 360) + 540) % 360 - 180);
-      f.style.opacity = clamp(1 - dist / 82).toFixed(3);
+      f.style.opacity = Math.pow(clamp(1 - dist / 100), 0.9).toFixed(3);
       f.style.pointerEvents = dist < 28 ? "auto" : "none";
       f.toggleAttribute("inert", dist >= 28);
       if (dist < bestDist) {
@@ -115,19 +118,19 @@ export default function Cylinder({ items }: { items: Service[] }) {
             </div>
           ))}
         </div>
-        <div className="cyl-dots" aria-hidden>
-          {items.map((s, i) => (
-            <span
-              key={s.id}
-              ref={(el) => {
-                dots.current[i] = el;
-              }}
-            />
-          ))}
+        <div className="cyl-foot" aria-hidden>
+          <div className="cyl-dots">
+            {items.map((s, i) => (
+              <span
+                key={s.id}
+                ref={(el) => {
+                  dots.current[i] = el;
+                }}
+              />
+            ))}
+          </div>
+          <p>Scroll to rotate</p>
         </div>
-        <p className="cyl-hint" aria-hidden>
-          Keep scrolling
-        </p>
       </div>
     </div>
   );

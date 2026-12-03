@@ -71,7 +71,7 @@ export default function Contact() {
     <section id="contact" className="section wrap contact" aria-labelledby="contact-title">
       <div className="contact-copy">
         <Reveal as="p" className="eyebrow">
-          06 · Start a project
+          07 · Start a project
         </Reveal>
         <h2 id="contact-title" className="h2">
           <Lines lines={["Let’s make", "it happen."]} />

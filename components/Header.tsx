@@ -8,10 +8,10 @@ import { useFrame } from "./useFrame";
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`logo ${className}`}>
-      <svg viewBox="0 0 100 84" aria-hidden className="logo-mark">
-        <polygon points="24,0 44,0 20,84 0,84" fill="#27d3ee" />
-        <polygon points="52,0 72,0 48,84 28,84" fill="#7c5cff" />
-        <polygon points="80,0 100,0 76,84 56,84" fill="#f5c451" />
+      <svg viewBox="96 155 311 205" aria-hidden className="logo-mark">
+        <polygon points="198,156 255,156 155,359 98,359" fill="#1c7234" />
+        <polygon points="273,156 330,156 230,359 173,359" fill="#e9b806" />
+        <polygon points="348,156 405,156 306,359 249,359" fill="#cf0a09" />
       </svg>
       <span className="logo-word">DiforNet</span>
     </span>

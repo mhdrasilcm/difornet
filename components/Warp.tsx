@@ -5,6 +5,14 @@ import { subscribe, warp, clamp, reduceMotion } from "@/lib/frame";
 
 const COLORS = ["#27d3ee", "#7c5cff", "#ff4d8d", "#f5c451", "#ffffff"];
 
+// unit superellipse (n = 5): a box with curvature-continuous corners
+const SQ: [number, number][] = Array.from({ length: 48 }, (_, k) => {
+  const t = (k / 48) * Math.PI * 2;
+  const c = Math.cos(t);
+  const s = Math.sin(t);
+  return [Math.sign(c) * Math.pow(Math.abs(c), 0.4), Math.sign(s) * Math.pow(Math.abs(s), 0.4)];
+});
+
 type Star = { x: number; y: number; z: number; c: string };
 
 /** Hyperspace tunnel: stars + rings rush past. Scroll speed and the `warp.boost` value make it stretch. */
@@ -52,18 +60,25 @@ export default function Warp() {
       ctx!.fillStyle = `rgba(5,5,12,${still ? 1 : 0.32 - clamp(speed * 6, 0, 0.18)})`;
       ctx!.fillRect(0, 0, w, h);
 
-      // tunnel rings
-      ctx!.lineWidth = 1;
+      // tunnel frames: squircle boxes (G2 corners) rushing toward you
+      ctx!.lineWidth = 1.2;
+      const asp = clamp(w / h, 0.7, 1.5);
       for (let i = 0; i < rings.length; i++) {
         rings[i] -= speed * 0.55 * dt;
         if (rings[i] <= 0.04) rings[i] += 1;
         const z = rings[i];
         const r = (Math.min(w, h) * 0.1) / z;
         if (r > Math.hypot(w, h)) continue;
-        const a = clamp(1 - z) * (0.16 + boost * 0.3);
+        const a = clamp(1 - z) * (0.2 + boost * 0.3);
         ctx!.strokeStyle = `rgba(124,92,255,${a})`;
         ctx!.beginPath();
-        ctx!.arc(cx, cy, r, 0, Math.PI * 2);
+        for (let k = 0; k < SQ.length; k++) {
+          const px = cx + SQ[k][0] * r * asp;
+          const py = cy + SQ[k][1] * r;
+          if (k === 0) ctx!.moveTo(px, py);
+          else ctx!.lineTo(px, py);
+        }
+        ctx!.closePath();
         ctx!.stroke();
       }
 

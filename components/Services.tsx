@@ -13,7 +13,7 @@ export default function Services() {
           <Lines lines={["Six ways to", "bring it to life."]} />
         </h2>
         <Reveal as="p" delay={0.2} className="lead">
-          Scroll to spin the drum. Each face is something we build.
+          Scroll to rotate the ring. Every card is something we build.
         </Reveal>
       </div>
       <Cylinder items={services} />
