@@ -1,4 +1,5 @@
 import { Lines, Reveal } from "./Reveal";
+import { ScrubClip } from "./ScrubClip";
 import { works } from "@/lib/data";
 
 export default function Works() {
@@ -13,15 +14,15 @@ export default function Works() {
 
       <div className="works">
         {works.map((w, i) => (
-          <Reveal key={w.id} as="article" clip="diag" delay={i * 0.12} className="work">
-            <div className="work-img" data-art={i % 2}>
+          <article key={w.id} className="work">
+            <ScrubClip variant="iris" zoom={0.22} className={`work-img art-${i % 2}`}>
               {w.imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={w.imageUrl} alt={`${w.title} website preview`} loading="lazy" />
               ) : (
                 <span aria-hidden>{w.title.slice(0, 2)}</span>
               )}
-            </div>
+            </ScrubClip>
             <div className="work-body">
               <p className="work-meta">
                 {w.category} · {w.year}
@@ -45,15 +46,15 @@ export default function Works() {
                 </a>
               ) : null}
             </div>
-          </Reveal>
+          </article>
         ))}
-        <Reveal clip="circle" delay={0.2} className="work work-next">
+        <ScrubClip variant="iris" className="work work-next">
           <p className="work-meta">Your turn</p>
           <h3 className="work-title">Your celebration, game or business could be next.</h3>
           <a href="#contact" className="btn">
             Start a project
           </a>
-        </Reveal>
+        </ScrubClip>
       </div>
     </section>
   );

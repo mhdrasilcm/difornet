@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { useFrame } from "./useFrame";
-import { clamp, smooth, reduceMotion, warp } from "@/lib/frame";
+import { clamp, reduceMotion, warp } from "@/lib/frame";
 
 const STEPS = 24;
 
@@ -65,40 +65,6 @@ export function Genie({ children, className = "" }: { children: ReactNode; class
 
   return (
     <div ref={ref} className={`genie ${className}`}>
-      {children}
-    </div>
-  );
-}
-
-/** Scroll-linked circular clip-path: the panel opens like an iris as you reach it. */
-export function Iris({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const last = useRef(-1);
-  const still = useRef<boolean | null>(null);
-
-  useFrame((_, moved) => {
-    const el = ref.current;
-    if (!el) return;
-    still.current ??= reduceMotion();
-    if (still.current) return;
-    if (!moved && last.current !== -1) return;
-
-    const r = el.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const p = clamp((vh - r.top) / (vh * 0.95));
-    if (p === last.current) return;
-    last.current = p;
-    if (p >= 1) {
-      el.style.clipPath = "";
-      return;
-    }
-    const radius = 6 + 150 * smooth(p);
-    const cy = clamp((vh * 0.55 - r.top) / r.height) * 100;
-    el.style.clipPath = `circle(${radius.toFixed(1)}% at 50% ${cy.toFixed(1)}%)`;
-  });
-
-  return (
-    <div ref={ref} className={className}>
       {children}
     </div>
   );

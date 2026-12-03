@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Lines, Reveal } from "./Reveal";
+import { ScrubClip } from "./ScrubClip";
 import { topics } from "@/lib/data";
 import type { FieldErrors, FormStatus } from "@/types";
 
@@ -105,7 +106,7 @@ export default function Contact() {
         ) : null}
       </div>
 
-      <Reveal clip="diag" className="contact-form-wrap">
+      <ScrubClip variant="curtain" className="contact-form-wrap">
         <form
           action="https://api.web3forms.com/submit"
           method="POST"
@@ -171,7 +172,7 @@ export default function Contact() {
             {status === "error" && Object.keys(errors).length === 0 ? "Something went wrong. Please try again." : null}
           </p>
         </form>
-      </Reveal>
+      </ScrubClip>
     </section>
   );
 }

@@ -11,6 +11,8 @@ import { clamp, smooth, reduceMotion, squirclePolygon } from "@/lib/frame";
 export default function ClipStage() {
   const wrap = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  const copy = useRef<HTMLDivElement>(null);
+  const phone = useRef<HTMLDivElement>(null);
   const last = useRef(-1);
   const [still, setStill] = useState(false);
 
@@ -35,11 +37,24 @@ export default function ClipStage() {
     const w = pn.offsetWidth;
     const h = pn.offsetHeight;
     const inner = pn.firstElementChild as HTMLElement | null;
+    const t = smooth(clamp((q - 0.3) / 0.7));
+    const c = copy.current;
+    const ph = phone.current;
     if (q >= 1) {
       pn.style.clipPath = "none";
       if (inner) inner.style.transform = "";
+      if (c) {
+        c.style.opacity = "";
+        c.style.transform = "";
+      }
+      if (ph) ph.style.transform = "";
       return;
     }
+    if (c) {
+      c.style.opacity = t.toFixed(3);
+      c.style.transform = `translateY(${((1 - t) * 36).toFixed(1)}px)`;
+    }
+    if (ph) ph.style.transform = `translateY(${((1 - t) * 90).toFixed(1)}px) rotate(${(4 - (1 - t) * 8).toFixed(2)}deg)`;
     const k = 1 - q;
     pn.style.clipPath = squirclePolygon(w, h, k * w * 0.16, k * h * 0.2, 8 + k * Math.min(w, h) * 0.14);
     if (inner) inner.style.transform = `scale(${(1 + k * 0.14).toFixed(3)})`;
@@ -51,7 +66,7 @@ export default function ClipStage() {
         <div className="cs-stage">
           <div ref={panel} className="cs-panel">
             <div className="cs-inner">
-              <div className="cs-copy">
+              <div ref={copy} className="cs-copy">
                 <p className="eyebrow">03 · Preview</p>
                 <h2 id="preview-title" className="h2">
                   Your invite. One link. Every phone.
@@ -64,7 +79,7 @@ export default function ClipStage() {
                   Plan my invite
                 </a>
               </div>
-              <div className="phone" aria-hidden>
+              <div ref={phone} className="phone" aria-hidden>
                 <div className="phone-screen">
                   <p className="ph-ml">ശുഭ വിവാഹം</p>
                   <p className="ph-names">Your names</p>

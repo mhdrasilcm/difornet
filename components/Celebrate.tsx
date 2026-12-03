@@ -1,14 +1,16 @@
 "use client";
 
-import { Genie, Iris } from "./Genie";
+import { Genie } from "./Genie";
+import { ScrubClip } from "./ScrubClip";
 import { Lines, Reveal } from "./Reveal";
 import { occasions } from "@/lib/data";
 
 export default function Celebrate() {
   return (
     <section id="celebrate" className="celebrate" aria-labelledby="celebrate-title">
-      <Iris className="iris">
-        <div className="wrap section">
+      <div className="iris">
+        <ScrubClip variant="curtain" className="iris-bg" />
+        <div className="wrap section iris-content">
           <Reveal as="p" className="eyebrow">
             02 · Celebrations across Kerala
           </Reveal>
@@ -47,7 +49,7 @@ export default function Celebrate() {
             ))}
           </div>
         </div>
-      </Iris>
+      </div>
     </section>
   );
 }
