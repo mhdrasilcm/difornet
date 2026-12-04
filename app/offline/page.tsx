@@ -9,7 +9,6 @@ export const metadata: Metadata = {
 export default function OfflinePage() {
   return (
     <main className="state">
-      <p className="type-label">Offline</p>
       <h1>No connection.</h1>
       <p>Check your internet connection and try again.</p>
       <OfflineActions />

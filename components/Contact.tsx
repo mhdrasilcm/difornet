@@ -2,8 +2,6 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Lines, Reveal } from "./Reveal";
-import { ScrubClip } from "./ScrubClip";
 import { topics } from "@/lib/data";
 import type { FieldErrors, FormStatus } from "@/types";
 
@@ -71,15 +69,12 @@ export default function Contact() {
   return (
     <section id="contact" className="section wrap contact" aria-labelledby="contact-title">
       <div className="contact-copy">
-        <Reveal as="p" className="eyebrow">
-          07 · Start a project
-        </Reveal>
         <h2 id="contact-title" className="h2">
-          <Lines lines={["Let’s make", "it happen."]} />
+          Tell us what you need.
         </h2>
-        <Reveal as="p" delay={0.2} className="lead">
+        <p className="lead">
           Share the occasion, the date and a rough idea. We reply within 2 business days.
-        </Reveal>
+        </p>
         <dl className="facts">
           <div>
             <dt>Based in</dt>
@@ -106,7 +101,7 @@ export default function Contact() {
         ) : null}
       </div>
 
-      <ScrubClip variant="curtain" className="contact-form-wrap">
+      <div className="contact-form-wrap">
         <form
           action="https://api.web3forms.com/submit"
           method="POST"
@@ -172,7 +167,7 @@ export default function Contact() {
             {status === "error" && Object.keys(errors).length === 0 ? "Something went wrong. Please try again." : null}
           </p>
         </form>
-      </ScrubClip>
+      </div>
     </section>
   );
 }

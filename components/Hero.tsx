@@ -1,34 +1,41 @@
-import { Lines, Reveal } from "./Reveal";
+import Phone from "./Phone";
 
+/**
+ * Premium Hero System, in order:
+ * 1 monumental type, 2 product cut out over the type, 3 one key light and a grounded shadow,
+ * 4 facts pinned to the corners, 5 one glass dock with one action, 6 one living moment.
+ */
 export default function Hero() {
   return (
-    <section className="hero wrap" aria-labelledby="hero-title">
-      <Reveal as="p" clip="left" className="eyebrow">
-        Palakkad · Kerala · Taking orders across the state
-      </Reveal>
-      <h1 id="hero-title" className="hero-title">
-        <Lines lines={["Make every", "moment a"]} />
-        <span className="line">
-          <Reveal as="span" clip="up" delay={0.2} className="line-in grad-text">
-            website.
-          </Reveal>
-        </span>
+    <section className="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" className="hero-word">
+        <span aria-hidden>DiforNet</span>
+        <span className="sr-only">DiforNet: websites for weddings, birthdays, gifts and businesses in Kerala</span>
       </h1>
-      <Reveal as="p" clip="left" delay={0.35} className="hero-sub">
-        Wedding invitations, birthday pages, surprise gift sites and business websites,
-        designed in Kerala and built to open instantly on every phone.
-      </Reveal>
-      <Reveal delay={0.5} className="hero-actions">
-        <a href="#contact" className="btn">
-          Plan my celebration
+      <Phone className="hero-phone" />
+      <div className="spec tl">
+        <b>Palakkad</b>
+        <span>Kerala, orders from the whole state</span>
+      </div>
+      <div className="spec tr">
+        <b>2 days</b>
+        <span>to reply, business days</span>
+      </div>
+      <div className="spec bl">
+        <b>2 languages</b>
+        <span>Malayalam and English</span>
+      </div>
+      <div className="spec br">
+        <b>1 link</b>
+        <span>opens from WhatsApp</span>
+      </div>
+      <div className="dock">
+        <span className="dock-long">Wedding, birthday and gift sites</span>
+        <span className="dock-short">Celebration sites</span>
+        <a href="#contact" className="btn btn-sm">
+          Start a project
         </a>
-        <a href="#services" className="btn btn-ghost">
-          Explore services
-        </a>
-      </Reveal>
-      <p className="scroll-hint" aria-hidden>
-        <span /> Scroll to warp
-      </p>
+      </div>
     </section>
   );
 }

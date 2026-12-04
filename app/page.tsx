@@ -1,7 +1,6 @@
 import Warp from "@/components/Warp";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
 import Services from "@/components/Services";
 import Celebrate from "@/components/Celebrate";
 import ClipStage from "@/components/ClipStage";
@@ -22,7 +21,6 @@ export default function Home() {
       <Header />
       <main id="top" className="main">
         <Hero />
-        <Marquee />
         <Services />
         <Celebrate />
         <ClipStage />

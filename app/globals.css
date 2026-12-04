@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "@fontsource-variable/unbounded";
 @import "@fontsource-variable/inter";
 
 @font-face {
@@ -17,7 +16,7 @@
   --color-violet: oklch(60% 0.21 285);
   --color-cyan: oklch(81% 0.13 210);
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Unbounded Variable", "Inter Variable", system-ui, sans-serif;
+  --font-display: "Inter Variable", system-ui, sans-serif;
 }
 
 :root {
@@ -29,8 +28,8 @@
   --text: oklch(96% 0.012 290);
   --muted: oklch(75% 0.03 290);
   --soft: oklch(86% 0.02 290);
-  --gold: oklch(84% 0.15 88);
-  --pink: oklch(69% 0.21 5);
+  --gold: oklch(80% 0.16 90); /* = logo yellow, the one accent */
+  --pink: oklch(66% 0.2 27); /* errors only */
   --violet: oklch(60% 0.21 285);
   --cyan: oklch(81% 0.13 210);
   --brand-green: oklch(47% 0.12 150);
@@ -42,7 +41,7 @@
   --pad: clamp(1.25rem, 5vw, 4rem);
   --mobile-cta-h: 4.75rem;
   --ease: cubic-bezier(0.77, 0, 0.18, 1);
-  --display: "Unbounded Variable", "Inter Variable", system-ui, sans-serif;
+  --display: "Inter Variable", system-ui, sans-serif;
 }
 
 /* G2 (curvature-continuous) corners everywhere: squircles instead of circular arcs.
@@ -88,7 +87,7 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--cyan);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
 
@@ -125,26 +124,10 @@ summary:focus-visible {
 }
 
 /* ---------- type ---------- */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-.eyebrow::before {
-  content: "";
-  width: 1.6rem;
-  height: 2px;
-  background: linear-gradient(90deg in oklch, var(--gold), var(--pink));
-}
 .h2,
 .hero-title {
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.04;
   margin-top: 1rem;
@@ -163,12 +146,6 @@ summary:focus-visible {
 .line-in {
   display: block;
 }
-.grad-text {
-  background-image: linear-gradient(100deg in oklch, var(--cyan), var(--violet) 45%, var(--pink) 75%, var(--gold));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 .lead {
   margin-top: 1.25rem;
   max-width: 38rem;
@@ -182,32 +159,6 @@ summary:focus-visible {
   text-underline-offset: 0.25em;
 }
 
-/* ---------- reveal (clip-path wipes) ---------- */
-[data-clip] {
-  clip-path: inset(-12% -12% -12% -12%);
-}
-.js [data-clip] {
-  transition:
-    clip-path 1.05s var(--ease) calc(var(--d, 0) * 1s),
-    transform 1.05s var(--ease) calc(var(--d, 0) * 1s);
-}
-.js [data-clip="left"]:not([data-in]) {
-  clip-path: inset(0 100% 0 0);
-}
-.js [data-clip="up"]:not([data-in]) {
-  clip-path: inset(100% 0 0 0);
-  transform: translateY(0.3em);
-}
-[data-clip="up"] {
-  display: block;
-}
-.js [data-scrub="iris"] {
-  clip-path: circle(0% at 50% 50%);
-}
-.js [data-scrub="curtain"] {
-  clip-path: inset(0 50% 0 50%);
-}
-
 /* ---------- buttons ---------- */
 .btn,
 .btn-pill-filled {
@@ -219,8 +170,8 @@ summary:focus-visible {
   padding: 0.85rem 1.6rem;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(100deg in oklch, var(--gold), var(--pink));
-  color: oklch(18% 0.04 330);
+  background: var(--gold);
+  color: oklch(16% 0.03 90);
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
@@ -296,9 +247,8 @@ summary:focus-visible {
   opacity: 0.1;
 }
 .warp-glow {
-  background:
-    radial-gradient(60% 45% at 50% 46% in oklch, oklch(60% 0.21 285 / 0.16), transparent 70%),
-    radial-gradient(120% 80% at 50% 120% in oklch, oklch(69% 0.21 5 / 0.1), transparent 60%);
+  /* one directional key light, no coloured glows */
+  background: radial-gradient(1100px 800px at 18% -5% in oklch, oklch(100% 0 0 / 0.12), transparent 70%);
 }
 
 /* ---------- header ---------- */
@@ -464,105 +414,126 @@ summary:focus-visible {
   }
 }
 
-/* ---------- hero ---------- */
+/* ---------- hero: the Premium Hero System ---------- */
 .hero {
   position: relative;
   min-height: 100vh;
   min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-top: 7rem;
-  padding-bottom: 6rem;
+  overflow: hidden;
+  container-type: inline-size;
+  background: radial-gradient(1100px 800px at 18% -5% in oklch, oklch(100% 0 0 / 0.16), transparent 70%);
 }
-.hero-sub {
-  margin-top: 1.5rem;
-  max-width: 34rem;
-  font-size: clamp(1.02rem, 2.8vw, 1.25rem);
-  color: var(--soft);
-}
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-top: 2rem;
-}
-.scroll-hint {
+/* 1. monumental type, edge to edge, in the brand's own typeface */
+.hero-word {
   position: absolute;
-  left: var(--pad);
-  bottom: 1.6rem;
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--muted);
+  left: 0;
+  right: 0;
+  top: 46%;
+  translate: 0 -58%;
+  margin: 0;
+  text-align: center;
+  font-family: "Galactic Vanguardian NCV", var(--display);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  font-size: calc(100cqw * 0.94 / 6.1);
+  background-image: linear-gradient(135deg in oklch, oklch(100% 0 0), oklch(85% 0.005 285) 45%, oklch(42% 0.01 285));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.scroll-hint span {
-  width: 1.5rem;
-  height: 2.2rem;
-  border: 1px solid var(--muted);
-  border-radius: 999px;
-  position: relative;
-}
-.scroll-hint span::after {
-  content: "";
+/* 2 + 3. the product in front of the type, lit from one corner, with a grounded shadow */
+.hero-phone {
   position: absolute;
   left: 50%;
-  top: 0.4rem;
-  width: 3px;
-  height: 0.5rem;
-  margin-left: -1.5px;
-  border-radius: 3px;
-  background: var(--gold);
-  animation: wheel 1.6s ease-in-out infinite;
+  top: 46%;
+  translate: -50% -50%;
+  z-index: 2;
+  height: min(44vh, 31rem);
+  height: min(44dvh, 31rem);
+  transform: none;
+  filter: drop-shadow(30px 50px 40px oklch(0% 0 0 / 0.85));
+  /* 6. the one living moment: a slow float and a light sweep */
+  animation: float 5s ease-in-out infinite;
 }
-@keyframes wheel {
-  0% { transform: translateY(0); opacity: 1; }
-  80% { transform: translateY(0.8rem); opacity: 0; }
-  100% { opacity: 0; }
-}
-@media (max-width: 480px) {
-  .hero-actions .btn,
-  .hero-actions .btn-ghost {
-    flex: 1 1 100%;
-  }
-  .scroll-hint {
-    display: none;
+@media (min-width: 900px) {
+  .hero-phone {
+    height: min(54dvh, 34rem);
   }
 }
-
-/* ---------- marquee ---------- */
-.marquee {
-  overflow: hidden;
-  border-block: 1px solid var(--line);
-  background: oklch(9% 0.022 285 / 0.7);
-  mask-image: linear-gradient(90deg, transparent, black 15% 85%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 15% 85%, transparent);
+.hero-phone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--outer);
+  pointer-events: none;
+  background-image: linear-gradient(100deg, transparent 38%, oklch(100% 0 0 / 0.34) 50%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 160% 0;
+  mix-blend-mode: overlay;
+  animation: sweep 6s ease-in-out infinite;
 }
-.marquee-track {
+@keyframes float {
+  50% { translate: -50% calc(-50% - 10px); }
+}
+@keyframes sweep {
+  60%, 100% { background-position: -60% 0; }
+}
+/* 4. four short facts pinned to the corners, the rest left empty */
+.spec {
+  position: absolute;
+  z-index: 1;
+  max-width: 38%;
+  line-height: 1.4;
+}
+.spec b {
+  display: block;
+  font-size: clamp(1.05rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.spec span {
+  display: block;
+  color: var(--muted);
+  font-size: clamp(0.72rem, 1.4vw, 0.9rem);
+}
+.tl { top: 6.2rem; left: var(--pad); }
+.tr { top: 6.2rem; right: var(--pad); text-align: right; }
+.bl { bottom: 18%; left: var(--pad); }
+.br { bottom: 18%; right: var(--pad); text-align: right; }
+/* 5. one frosted glass dock with one action (outer pill, padding 0.5rem, inner pill) */
+.dock {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 3;
   display: flex;
-  width: max-content;
-  animation: slide 40s linear infinite;
-}
-.marquee span {
-  display: inline-flex;
   align-items: center;
-  gap: 1.5rem;
-  padding: 1rem 0 1rem 1.5rem;
-  font-family: var(--display);
-  font-size: 0.85rem;
-  font-weight: 500;
-  text-transform: uppercase;
+  gap: 1.2rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.6rem;
+  border-radius: 999px;
+  background: oklch(100% 0 0 / 0.08);
+  border: 1px solid oklch(100% 0 0 / 0.18);
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
   white-space: nowrap;
 }
-.marquee i {
-  color: var(--gold);
-  font-style: normal;
+.dock span {
+  font-weight: 600;
+  font-size: 0.95rem;
 }
-@keyframes slide {
-  to { transform: translateX(-50%); }
+.dock-long {
+  display: none;
+}
+@media (min-width: 640px) {
+  .dock-long {
+    display: inline;
+  }
+  .dock-short {
+    display: none;
+  }
 }
 
 /* ---------- 01 services: genie stack ---------- */
@@ -575,7 +546,7 @@ summary:focus-visible {
   will-change: clip-path, transform;
 }
 .pane {
-  --ink: oklch(22% 0.04 285);
+  --ink: oklch(14% 0.02 285);
   position: relative;
   display: grid;
   align-content: space-between;
@@ -584,28 +555,13 @@ summary:focus-visible {
   min-height: clamp(24rem, 72dvh, 36rem);
   padding: clamp(1.5rem, 4.5vw, 3.25rem);
   border-radius: 1.5rem;
-  background: var(--paper);
+  background: oklch(100% 0 0);
   color: var(--ink);
-}
-.pane[data-tone="0"] { --paper: oklch(94% 0.055 88); }
-.pane[data-tone="1"] { --paper: oklch(94% 0.05 150); }
-.pane[data-tone="2"] { --paper: oklch(94% 0.045 15); }
-.pane[data-tone="3"] { --paper: oklch(94% 0.04 250); }
-.pane[data-tone="4"] { --paper: oklch(94% 0.05 305); }
-.pane-num {
-  position: absolute;
-  top: 1.1rem;
-  right: 1.4rem;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(2.4rem, 9vw, 5.5rem);
-  line-height: 1;
-  color: oklch(22% 0.04 285 / 0.12);
 }
 .pane-title {
   max-width: 11em;
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: clamp(1.9rem, 6.6vw, 4rem);
   line-height: 1.02;
   letter-spacing: -0.03em;
@@ -616,16 +572,16 @@ summary:focus-visible {
   max-width: 34rem;
 }
 .pane-body p {
-  color: oklch(32% 0.03 285);
+  color: oklch(30% 0.02 285);
 }
 .pane-list {
   list-style: none;
   padding: 0;
-  border-top: 1px solid oklch(22% 0.04 285 / 0.18);
+  border-top: 1px solid oklch(14% 0.02 285 / 0.18);
 }
 .pane-list li {
   padding: 0.55rem 0;
-  border-bottom: 1px solid oklch(22% 0.04 285 / 0.18);
+  border-bottom: 1px solid oklch(14% 0.02 285 / 0.18);
   font-weight: 500;
 }
 .pane-cta {
@@ -698,12 +654,14 @@ summary:focus-visible {
   display: grid;
   align-content: space-between;
   padding: calc(var(--cw, 320px) * 0.07);
-  color: oklch(18% 0.05 var(--h));
-  background:
-    radial-gradient(circle at 88% 14%, oklch(100% 0 0 / 0.28) 0 16%, transparent 16.5%),
-    radial-gradient(circle at 88% 14%, oklch(100% 0 0 / 0.14) 0 28%, transparent 28.5%),
-    linear-gradient(135deg in oklch, oklch(84% 0.1 var(--h)), oklch(62% 0.14 calc(var(--h) + 40)));
+  background: var(--tone-bg);
+  color: var(--tone-ink);
 }
+.car-art[data-tone="yellow"] { --tone-bg: var(--brand-yellow); --tone-ink: oklch(16% 0.03 90); }
+.car-art[data-tone="green"] { --tone-bg: var(--brand-green); --tone-ink: oklch(98% 0 0); }
+.car-art[data-tone="white"] { --tone-bg: oklch(100% 0 0); --tone-ink: oklch(14% 0.02 285); }
+.car-art[data-tone="red"] { --tone-bg: var(--brand-red); --tone-ink: oklch(98% 0 0); }
+.car-art[data-tone="dark"] { --tone-bg: oklch(17% 0.02 285); --tone-ink: var(--brand-yellow); }
 .car-kind {
   font-size: calc(var(--cw, 320px) * 0.036);
   font-weight: 700;
@@ -712,7 +670,7 @@ summary:focus-visible {
 }
 .car-title {
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: calc(var(--cw, 320px) * 0.105);
   line-height: 1;
   letter-spacing: -0.03em;
@@ -735,14 +693,9 @@ summary:focus-visible {
     padding-bottom: 2.5rem;
   }
 }
-.car-count {
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  color: var(--gold);
-}
 .car-caption h3 {
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: clamp(1.25rem, 4.6vw, 1.8rem);
   letter-spacing: -0.02em;
 }
@@ -755,7 +708,7 @@ summary:focus-visible {
   color: var(--muted);
   letter-spacing: 0;
 }
-.car-caption p:not(.car-count) {
+.car-caption p {
   color: var(--soft);
   font-size: 0.95rem;
 }
@@ -800,8 +753,8 @@ summary:focus-visible {
 }
 .cs-word {
   font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(1.5rem, 7vw, 7rem);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 9vw, 8rem);
   line-height: 1.02;
   letter-spacing: -0.03em;
   will-change: transform;
@@ -813,9 +766,7 @@ summary:focus-visible {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background:
-    radial-gradient(70% 60% at 85% 95% in oklch, oklch(78% 0.15 70 / 0.6), transparent 70%),
-    linear-gradient(135deg in oklch, oklch(26% 0.12 305), oklch(40% 0.17 350) 55%, oklch(52% 0.17 35));
+  background: var(--brand-yellow);
   will-change: clip-path;
 }
 .cs-scene {
@@ -835,15 +786,16 @@ summary:focus-visible {
   text-align: center;
 }
 .cs-h {
+  color: oklch(14% 0.03 90);
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: clamp(1.4rem, 5vw, 2.4rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
 .cs-lead {
   display: none;
-  color: var(--soft);
+  color: oklch(28% 0.04 90);
 }
 @media (min-width: 640px) {
   .cs-lead {
@@ -852,6 +804,8 @@ summary:focus-visible {
 }
 .cs-copy .btn {
   margin-top: 0.4rem;
+  background: oklch(14% 0.02 285);
+  color: oklch(98% 0 0);
 }
 @media (min-width: 900px) {
   .cs-scene {
@@ -898,13 +852,13 @@ summary:focus-visible {
   padding: 1rem 0.8rem;
   text-align: center;
   border-radius: calc(var(--outer) - var(--inset));
-  background: linear-gradient(170deg in oklch, oklch(97% 0.03 85), oklch(90% 0.08 75));
-  color: oklch(24% 0.06 10);
+  background: oklch(100% 0 0);
+  color: oklch(14% 0.02 285);
 }
 .ph-ml {
   font-size: 0.8rem;
   font-weight: 700;
-  color: oklch(46% 0.16 30);
+  color: var(--brand-red);
 }
 .ph-names {
   font-family: var(--display);
@@ -914,7 +868,7 @@ summary:focus-visible {
 }
 .ph-date {
   font-size: 0.68rem;
-  color: oklch(40% 0.04 30);
+  color: oklch(40% 0.02 285);
 }
 .ph-count {
   display: flex;
@@ -926,8 +880,8 @@ summary:focus-visible {
   min-width: 2.3rem;
   padding: 0.4rem 0.3rem;
   border-radius: 0.7rem;
-  background: oklch(24% 0.06 10);
-  color: oklch(92% 0.07 80);
+  background: oklch(14% 0.02 285);
+  color: var(--brand-yellow);
   font-family: var(--display);
   font-size: 0.95rem;
 }
@@ -990,12 +944,9 @@ summary:focus-visible {
   display: block;
   font-family: var(--display);
   font-size: clamp(2.8rem, 12vw, 4.6rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
-  background-image: linear-gradient(100deg in oklch, var(--cyan), var(--pink));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--gold);
 }
 .dive-title {
   margin-top: 0.8rem;
@@ -1023,7 +974,7 @@ summary:focus-visible {
   border-radius: 3px;
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: linear-gradient(90deg in oklch, var(--cyan), var(--gold));
+  background: var(--gold);
 }
 .dive-list {
   display: grid;
@@ -1071,18 +1022,9 @@ summary:focus-visible {
   object-position: top;
   mix-blend-mode: multiply; /* white page screenshots melt into the tile */
 }
-.work-img:has(> span) {
-  background: linear-gradient(135deg in oklch, oklch(30% 0.12 270), oklch(38% 0.14 320));
-  font-family: var(--display);
-  font-size: 4rem;
-  font-weight: 800;
-  color: oklch(100% 0 0 / 0.25);
-}
 .work-meta {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  font-weight: 500;
   color: var(--gold);
 }
 .work-title {
@@ -1245,13 +1187,13 @@ summary:focus-visible {
   transition: background 0.25s, border-color 0.25s, color 0.25s;
 }
 .topics input:checked + span {
-  background: linear-gradient(100deg in oklch, var(--gold), var(--pink));
+  background: var(--gold);
   border-color: transparent;
-  color: oklch(18% 0.04 330);
+  color: oklch(16% 0.03 90);
   font-weight: 700;
 }
 .topics input:focus-visible + span {
-  outline: 2px solid var(--cyan);
+  outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
 .field {
@@ -1432,7 +1374,7 @@ summary:focus-visible {
 .legal h1 {
   margin-top: 0.6rem;
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: clamp(1.9rem, 6vw, 3rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -1488,7 +1430,7 @@ summary:focus-visible {
 }
 .state h1 {
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: clamp(1.8rem, 6vw, 3rem);
   letter-spacing: -0.03em;
 }
@@ -1508,7 +1450,7 @@ summary:focus-visible {
 }
 .type-display {
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
@@ -1528,16 +1470,8 @@ summary:focus-visible {
   html {
     scroll-behavior: auto;
   }
-  .marquee-track,
-  .scroll-hint span::after {
+  .hero-phone,
+  .hero-phone::after {
     animation: none;
-  }
-  [data-clip] {
-    transition: none !important;
-  }
-  .js [data-clip]:not([data-in]),
-  .js [data-scrub] {
-    clip-path: none !important;
-    transform: none !important;
   }
 }

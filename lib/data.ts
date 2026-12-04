@@ -17,22 +17,13 @@ export const topics = [
   { id: "other", label: "Something else" },
 ];
 
-export const marquee = [
-  "Wedding invitation sites",
-  "Birthday sites",
-  "Gift sites",
-  "Business websites",
-  "Android apps",
-  "Made in Kerala",
-];
-
 export const services: Service[] = [
   {
     id: "wedding",
     index: "01",
     title: "Wedding invitation sites",
     description:
-      "One link that holds your whole wedding: ceremony and venue details, a live countdown and a map, in Malayalam and English.",
+      "One link with the ceremony and venue details, a countdown and a map, in Malayalam and English.",
     deliverables: ["Malayalam and English text", "Countdown and venue map", "Opens straight from WhatsApp"],
     topic: "wedding",
   },
@@ -59,7 +50,7 @@ export const services: Service[] = [
     index: "04",
     title: "Business websites",
     description:
-      "Fast, custom-designed sites for local businesses, schools and brands, built from scratch without bloated page builders.",
+      "Custom sites for local businesses, schools and brands, written in Next.js with no page builder.",
     deliverables: ["Responsive on every device", "Enquiry form wiring", "SEO and metadata"],
     topic: "website",
   },
@@ -68,7 +59,7 @@ export const services: Service[] = [
     index: "05",
     title: "Web apps, Android and APIs",
     description:
-      "Interactive web tools, Android apps and APIs with a database, hosting and dependable support after launch.",
+      "Web tools, Android apps and APIs with a database, hosting and a short post-launch support window.",
     deliverables: ["Next.js, React and Android", "Login and database", "Cloudflare or Vercel hosting"],
     topic: "app",
   },
@@ -81,7 +72,7 @@ export const celebrations: Celebration[] = [
     title: "Muhurtham",
     note: "Hindu ceremony",
     text: "Muhurtham time, temple or hall, family names and a map, in Malayalam and English.",
-    hue: 35,
+    tone: "yellow",
     topic: "wedding",
   },
   {
@@ -90,7 +81,7 @@ export const celebrations: Celebration[] = [
     title: "Nikah",
     note: "Muslim ceremony",
     text: "Nikah and reception details, the venue map and a guest RSVP, ready to share on WhatsApp.",
-    hue: 165,
+    tone: "green",
     topic: "wedding",
   },
   {
@@ -99,7 +90,7 @@ export const celebrations: Celebration[] = [
     title: "Church wedding",
     note: "Christian ceremony",
     text: "Service time, church and reception venues, with a countdown and a photo gallery.",
-    hue: 255,
+    tone: "white",
     topic: "wedding",
   },
   {
@@ -108,7 +99,7 @@ export const celebrations: Celebration[] = [
     title: "Birthday",
     note: "First to sixtieth",
     text: "An animated intro, a photo story of the year, party details and an RSVP.",
-    hue: 355,
+    tone: "red",
     topic: "birthday",
   },
   {
@@ -117,7 +108,7 @@ export const celebrations: Celebration[] = [
     title: "Anniversary",
     note: "A site as the present",
     text: "A reveal-to-open message and a memory timeline for one person, on a private link.",
-    hue: 85,
+    tone: "dark",
     topic: "gift",
   },
   {
@@ -126,7 +117,7 @@ export const celebrations: Celebration[] = [
     title: "Festival gift",
     note: "Onam, Vishu, Eid, Christmas",
     text: "A small seasonal surprise for family and friends, with your own message.",
-    hue: 140,
+    tone: "green",
     topic: "gift",
   },
 ];
@@ -140,7 +131,7 @@ export const steps: Step[] = [
   {
     index: "02",
     title: "See a live preview",
-    text: "You get a real link to open on your own phone. Changes are easy at this stage.",
+    text: "You get a link to open on your own phone. Changes are cheapest at this stage.",
   },
   {
     index: "03",
@@ -158,26 +149,26 @@ export const works: Work[] = [
   {
     id: "sulthan-flooring",
     year: "2026",
-    category: "Local Business",
+    category: "Local business",
     title: "Sulthan Flooring Experts",
     description:
       "A clean service showcase and quote-inquiry site for a flooring contract business in Mundur, Palakkad.",
     outcome:
-      "Replaced scattered WhatsApp photos with a structured gallery, service breakdown and a direct quote request.",
-    tags: ["HTML / CSS", "Responsive UI", "Web3Forms"],
+      "Replaced photos scattered across WhatsApp with a gallery, a service list and a quote request form.",
+    tags: ["HTML and CSS", "Responsive UI", "Web3Forms"],
     imageUrl: "/projects/sulthan-flooring.png",
     liveUrl: process.env.NEXT_PUBLIC_PROJECT_URL_1,
   },
   {
     id: "the-golden-pitch",
     year: "2026",
-    category: "Editorial Tribute",
+    category: "Editorial tribute",
     title: "The Golden Pitch",
     description:
       "An interactive Lionel Messi editorial micro-site featuring career milestones and stats.",
     outcome:
-      "A lightweight static experience with zero framework overhead and automated deployment through GitHub Actions.",
-    tags: ["HTML / CSS", "Interactive layout", "GitHub Actions"],
+      "A static site with no framework, deployed automatically through GitHub Actions.",
+    tags: ["HTML and CSS", "Interactive layout", "GitHub Actions"],
     liveUrl: process.env.NEXT_PUBLIC_PROJECT_URL_2,
   },
 ];

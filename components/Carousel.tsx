@@ -10,7 +10,7 @@ const GAP = 28;
 
 function Art({ c }: { c: Celebration }) {
   return (
-    <div className="car-art" style={{ "--h": c.hue } as React.CSSProperties}>
+    <div className="car-art" data-tone={c.tone}>
       <span className="car-kind">{c.kind}</span>
       <span className="car-title">{c.title}</span>
       <span className="car-note">{c.note}</span>
@@ -43,8 +43,10 @@ export default function Carousel({ items }: { items: Celebration[] }) {
     if (still) return;
     const measure = () => {
       const vw = window.innerWidth;
-      const cw = Math.round(Math.min(vw * 0.72, 520));
-      const ch = Math.round(cw * 0.68);
+      // fit the card and the caption inside short laptop windows too
+      const maxH = Math.max(150, window.innerHeight - 400);
+      const ch = Math.round(Math.min(Math.min(vw * 0.72, 520) * 0.68, maxH));
+      const cw = Math.round(ch / 0.68);
       const C = n * (cw + GAP);
       const R = C / (2 * Math.PI);
       geo.current.C = C;
@@ -135,9 +137,6 @@ export default function Carousel({ items }: { items: Celebration[] }) {
         </div>
 
         <div className="car-caption" aria-live="polite">
-          <p className="car-count">
-            {String(on + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
-          </p>
           <h3>
             {cur.title} <span>{cur.note}</span>
           </h3>

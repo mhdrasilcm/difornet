@@ -21,7 +21,6 @@ export default function LegalPage({
       <Link href="/" className="legal-back">
         ← Back to DiforNet
       </Link>
-      <p className="type-label">Legal</p>
       <h1>{title}</h1>
       <p className="legal-date">Last updated: {updated}</p>
       {intro ? <p>{intro}</p> : null}

@@ -49,7 +49,7 @@ export default function Footer() {
       <div className="footer-brand-wrap" aria-hidden>
         <p className="footer-brand">DiforNet</p>
       </div>
-      <p className="wrap footer-copy">© {new Date().getFullYear()} DiforNet · Palakkad, Kerala, India</p>
+      <p className="wrap footer-copy">© {new Date().getFullYear()} DiforNet, Palakkad, Kerala, India</p>
     </footer>
   );
 }

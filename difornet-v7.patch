@@ -1,0 +1,1564 @@
+diff --git a/app/error.tsx b/app/error.tsx
+index c29d99a..1492dd7 100644
+--- a/app/error.tsx
++++ b/app/error.tsx
+@@ -5,7 +5,6 @@ import Link from "next/link";
+ export default function ErrorPage({ reset }: { error: Error; reset: () => void }) {
+   return (
+     <main className="state">
+-      <p className="type-label">Error 500</p>
+       <h1>Something went wrong.</h1>
+       <p>An unexpected error happened on our side. You can try again or go back to the home page.</p>
+       <div className="prefs-row">
+diff --git a/app/globals.css b/app/globals.css
+index fecf7e1..82120c2 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -1,5 +1,4 @@
+ @import "tailwindcss";
+-@import "@fontsource-variable/unbounded";
+ @import "@fontsource-variable/inter";
+ 
+ @font-face {
+@@ -17,7 +16,7 @@
+   --color-violet: oklch(60% 0.21 285);
+   --color-cyan: oklch(81% 0.13 210);
+   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+-  --font-display: "Unbounded Variable", "Inter Variable", system-ui, sans-serif;
++  --font-display: "Inter Variable", system-ui, sans-serif;
+ }
+ 
+ :root {
+@@ -29,8 +28,8 @@
+   --text: oklch(96% 0.012 290);
+   --muted: oklch(75% 0.03 290);
+   --soft: oklch(86% 0.02 290);
+-  --gold: oklch(84% 0.15 88);
+-  --pink: oklch(69% 0.21 5);
++  --gold: oklch(80% 0.16 90); /* = logo yellow, the one accent */
++  --pink: oklch(66% 0.2 27); /* errors only */
+   --violet: oklch(60% 0.21 285);
+   --cyan: oklch(81% 0.13 210);
+   --brand-green: oklch(47% 0.12 150);
+@@ -42,7 +41,7 @@
+   --pad: clamp(1.25rem, 5vw, 4rem);
+   --mobile-cta-h: 4.75rem;
+   --ease: cubic-bezier(0.77, 0, 0.18, 1);
+-  --display: "Unbounded Variable", "Inter Variable", system-ui, sans-serif;
++  --display: "Inter Variable", system-ui, sans-serif;
+ }
+ 
+ /* G2 (curvature-continuous) corners everywhere: squircles instead of circular arcs.
+@@ -88,7 +87,7 @@ button:focus-visible,
+ input:focus-visible,
+ textarea:focus-visible,
+ summary:focus-visible {
+-  outline: 2px solid var(--cyan);
++  outline: 2px solid var(--gold);
+   outline-offset: 3px;
+ }
+ 
+@@ -125,26 +124,10 @@ summary:focus-visible {
+ }
+ 
+ /* ---------- type ---------- */
+-.eyebrow {
+-  display: inline-flex;
+-  align-items: center;
+-  gap: 0.6rem;
+-  font-size: 0.78rem;
+-  font-weight: 600;
+-  letter-spacing: 0.14em;
+-  text-transform: uppercase;
+-  color: var(--gold);
+-}
+-.eyebrow::before {
+-  content: "";
+-  width: 1.6rem;
+-  height: 2px;
+-  background: linear-gradient(90deg in oklch, var(--gold), var(--pink));
+-}
+ .h2,
+ .hero-title {
+   font-family: var(--display);
+-  font-weight: 700;
++  font-weight: 600;
+   letter-spacing: -0.03em;
+   line-height: 1.04;
+   margin-top: 1rem;
+@@ -163,12 +146,6 @@ summary:focus-visible {
+ .line-in {
+   display: block;
+ }
+-.grad-text {
+-  background-image: linear-gradient(100deg in oklch, var(--cyan), var(--violet) 45%, var(--pink) 75%, var(--gold));
+-  -webkit-background-clip: text;
+-  background-clip: text;
+-  color: transparent;
+-}
+ .lead {
+   margin-top: 1.25rem;
+   max-width: 38rem;
+@@ -182,32 +159,6 @@ summary:focus-visible {
+   text-underline-offset: 0.25em;
+ }
+ 
+-/* ---------- reveal (clip-path wipes) ---------- */
+-[data-clip] {
+-  clip-path: inset(-12% -12% -12% -12%);
+-}
+-.js [data-clip] {
+-  transition:
+-    clip-path 1.05s var(--ease) calc(var(--d, 0) * 1s),
+-    transform 1.05s var(--ease) calc(var(--d, 0) * 1s);
+-}
+-.js [data-clip="left"]:not([data-in]) {
+-  clip-path: inset(0 100% 0 0);
+-}
+-.js [data-clip="up"]:not([data-in]) {
+-  clip-path: inset(100% 0 0 0);
+-  transform: translateY(0.3em);
+-}
+-[data-clip="up"] {
+-  display: block;
+-}
+-.js [data-scrub="iris"] {
+-  clip-path: circle(0% at 50% 50%);
+-}
+-.js [data-scrub="curtain"] {
+-  clip-path: inset(0 50% 0 50%);
+-}
+-
+ /* ---------- buttons ---------- */
+ .btn,
+ .btn-pill-filled {
+@@ -219,8 +170,8 @@ summary:focus-visible {
+   padding: 0.85rem 1.6rem;
+   border: 0;
+   border-radius: 999px;
+-  background: linear-gradient(100deg in oklch, var(--gold), var(--pink));
+-  color: oklch(18% 0.04 330);
++  background: var(--gold);
++  color: oklch(16% 0.03 90);
+   font-weight: 700;
+   font-size: 0.95rem;
+   cursor: pointer;
+@@ -296,9 +247,8 @@ summary:focus-visible {
+   opacity: 0.1;
+ }
+ .warp-glow {
+-  background:
+-    radial-gradient(60% 45% at 50% 46% in oklch, oklch(60% 0.21 285 / 0.16), transparent 70%),
+-    radial-gradient(120% 80% at 50% 120% in oklch, oklch(69% 0.21 5 / 0.1), transparent 60%);
++  /* one directional key light, no coloured glows */
++  background: radial-gradient(1100px 800px at 18% -5% in oklch, oklch(100% 0 0 / 0.12), transparent 70%);
+ }
+ 
+ /* ---------- header ---------- */
+@@ -464,105 +414,126 @@ summary:focus-visible {
+   }
+ }
+ 
+-/* ---------- hero ---------- */
++/* ---------- hero: the Premium Hero System ---------- */
+ .hero {
+   position: relative;
+   min-height: 100vh;
+   min-height: 100dvh;
+-  display: flex;
+-  flex-direction: column;
+-  justify-content: center;
+-  padding-top: 7rem;
+-  padding-bottom: 6rem;
+-}
+-.hero-sub {
+-  margin-top: 1.5rem;
+-  max-width: 34rem;
+-  font-size: clamp(1.02rem, 2.8vw, 1.25rem);
+-  color: var(--soft);
++  overflow: hidden;
++  container-type: inline-size;
++  background: radial-gradient(1100px 800px at 18% -5% in oklch, oklch(100% 0 0 / 0.16), transparent 70%);
+ }
+-.hero-actions {
+-  display: flex;
+-  flex-wrap: wrap;
+-  gap: 0.8rem;
+-  margin-top: 2rem;
++/* 1. monumental type, edge to edge, in the brand's own typeface */
++.hero-word {
++  position: absolute;
++  left: 0;
++  right: 0;
++  top: 46%;
++  translate: 0 -58%;
++  margin: 0;
++  text-align: center;
++  font-family: "Galactic Vanguardian NCV", var(--display);
++  font-weight: 400;
++  line-height: 0.9;
++  letter-spacing: -0.01em;
++  white-space: nowrap;
++  font-size: calc(100cqw * 0.94 / 6.1);
++  background-image: linear-gradient(135deg in oklch, oklch(100% 0 0), oklch(85% 0.005 285) 45%, oklch(42% 0.01 285));
++  -webkit-background-clip: text;
++  background-clip: text;
++  color: transparent;
+ }
+-.scroll-hint {
++/* 2 + 3. the product in front of the type, lit from one corner, with a grounded shadow */
++.hero-phone {
+   position: absolute;
+-  left: var(--pad);
+-  bottom: 1.6rem;
+-  display: flex;
+-  align-items: center;
+-  gap: 0.7rem;
+-  font-size: 0.72rem;
+-  letter-spacing: 0.16em;
+-  text-transform: uppercase;
+-  color: var(--muted);
++  left: 50%;
++  top: 46%;
++  translate: -50% -50%;
++  z-index: 2;
++  height: min(44vh, 31rem);
++  height: min(44dvh, 31rem);
++  transform: none;
++  filter: drop-shadow(30px 50px 40px oklch(0% 0 0 / 0.85));
++  /* 6. the one living moment: a slow float and a light sweep */
++  animation: float 5s ease-in-out infinite;
+ }
+-.scroll-hint span {
+-  width: 1.5rem;
+-  height: 2.2rem;
+-  border: 1px solid var(--muted);
+-  border-radius: 999px;
+-  position: relative;
++@media (min-width: 900px) {
++  .hero-phone {
++    height: min(54dvh, 34rem);
++  }
+ }
+-.scroll-hint span::after {
++.hero-phone::after {
+   content: "";
+   position: absolute;
+-  left: 50%;
+-  top: 0.4rem;
+-  width: 3px;
+-  height: 0.5rem;
+-  margin-left: -1.5px;
+-  border-radius: 3px;
+-  background: var(--gold);
+-  animation: wheel 1.6s ease-in-out infinite;
++  inset: 0;
++  border-radius: var(--outer);
++  pointer-events: none;
++  background-image: linear-gradient(100deg, transparent 38%, oklch(100% 0 0 / 0.34) 50%, transparent 62%);
++  background-size: 260% 100%;
++  background-position: 160% 0;
++  mix-blend-mode: overlay;
++  animation: sweep 6s ease-in-out infinite;
+ }
+-@keyframes wheel {
+-  0% { transform: translateY(0); opacity: 1; }
+-  80% { transform: translateY(0.8rem); opacity: 0; }
+-  100% { opacity: 0; }
++@keyframes float {
++  50% { translate: -50% calc(-50% - 10px); }
+ }
+-@media (max-width: 480px) {
+-  .hero-actions .btn,
+-  .hero-actions .btn-ghost {
+-    flex: 1 1 100%;
+-  }
+-  .scroll-hint {
+-    display: none;
+-  }
++@keyframes sweep {
++  60%, 100% { background-position: -60% 0; }
+ }
+-
+-/* ---------- marquee ---------- */
+-.marquee {
+-  overflow: hidden;
+-  border-block: 1px solid var(--line);
+-  background: oklch(9% 0.022 285 / 0.7);
+-  mask-image: linear-gradient(90deg, transparent, black 15% 85%, transparent);
+-  -webkit-mask-image: linear-gradient(90deg, transparent, black 15% 85%, transparent);
++/* 4. four short facts pinned to the corners, the rest left empty */
++.spec {
++  position: absolute;
++  z-index: 1;
++  max-width: 38%;
++  line-height: 1.4;
+ }
+-.marquee-track {
+-  display: flex;
+-  width: max-content;
+-  animation: slide 40s linear infinite;
++.spec b {
++  display: block;
++  font-size: clamp(1.05rem, 2.4vw, 1.9rem);
++  font-weight: 600;
++  letter-spacing: -0.02em;
+ }
+-.marquee span {
+-  display: inline-flex;
++.spec span {
++  display: block;
++  color: var(--muted);
++  font-size: clamp(0.72rem, 1.4vw, 0.9rem);
++}
++.tl { top: 6.2rem; left: var(--pad); }
++.tr { top: 6.2rem; right: var(--pad); text-align: right; }
++.bl { bottom: 18%; left: var(--pad); }
++.br { bottom: 18%; right: var(--pad); text-align: right; }
++/* 5. one frosted glass dock with one action (outer pill, padding 0.5rem, inner pill) */
++.dock {
++  position: absolute;
++  bottom: 5%;
++  left: 50%;
++  translate: -50% 0;
++  z-index: 3;
++  display: flex;
+   align-items: center;
+-  gap: 1.5rem;
+-  padding: 1rem 0 1rem 1.5rem;
+-  font-family: var(--display);
+-  font-size: 0.85rem;
+-  font-weight: 500;
+-  text-transform: uppercase;
++  gap: 1.2rem;
++  padding: 0.5rem 0.5rem 0.5rem 1.6rem;
++  border-radius: 999px;
++  background: oklch(100% 0 0 / 0.08);
++  border: 1px solid oklch(100% 0 0 / 0.18);
++  backdrop-filter: blur(22px) saturate(1.5);
++  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+   white-space: nowrap;
+ }
+-.marquee i {
+-  color: var(--gold);
+-  font-style: normal;
++.dock span {
++  font-weight: 600;
++  font-size: 0.95rem;
++}
++.dock-long {
++  display: none;
+ }
+-@keyframes slide {
+-  to { transform: translateX(-50%); }
++@media (min-width: 640px) {
++  .dock-long {
++    display: inline;
++  }
++  .dock-short {
++    display: none;
++  }
+ }
+ 
+ /* ---------- 01 services: genie stack ---------- */
+@@ -575,7 +546,7 @@ summary:focus-visible {
+   will-change: clip-path, transform;
+ }
+ .pane {
+-  --ink: oklch(22% 0.04 285);
++  --ink: oklch(14% 0.02 285);
+   position: relative;
+   display: grid;
+   align-content: space-between;
+@@ -584,28 +555,13 @@ summary:focus-visible {
+   min-height: clamp(24rem, 72dvh, 36rem);
+   padding: clamp(1.5rem, 4.5vw, 3.25rem);
+   border-radius: 1.5rem;
+-  background: var(--paper);
++  background: oklch(100% 0 0);
+   color: var(--ink);
+ }
+-.pane[data-tone="0"] { --paper: oklch(94% 0.055 88); }
+-.pane[data-tone="1"] { --paper: oklch(94% 0.05 150); }
+-.pane[data-tone="2"] { --paper: oklch(94% 0.045 15); }
+-.pane[data-tone="3"] { --paper: oklch(94% 0.04 250); }
+-.pane[data-tone="4"] { --paper: oklch(94% 0.05 305); }
+-.pane-num {
+-  position: absolute;
+-  top: 1.1rem;
+-  right: 1.4rem;
+-  font-family: var(--display);
+-  font-weight: 800;
+-  font-size: clamp(2.4rem, 9vw, 5.5rem);
+-  line-height: 1;
+-  color: oklch(22% 0.04 285 / 0.12);
+-}
+ .pane-title {
+   max-width: 11em;
+   font-family: var(--display);
+-  font-weight: 700;
++  font-weight: 600;
+   font-size: clamp(1.9rem, 6.6vw, 4rem);
+   line-height: 1.02;
+   letter-spacing: -0.03em;
+@@ -616,16 +572,16 @@ summary:focus-visible {
+   max-width: 34rem;
+ }
+ .pane-body p {
+-  color: oklch(32% 0.03 285);
++  color: oklch(30% 0.02 285);
+ }
+ .pane-list {
+   list-style: none;
+   padding: 0;
+-  border-top: 1px solid oklch(22% 0.04 285 / 0.18);
++  border-top: 1px solid oklch(14% 0.02 285 / 0.18);
+ }
+ .pane-list li {
+   padding: 0.55rem 0;
+-  border-bottom: 1px solid oklch(22% 0.04 285 / 0.18);
++  border-bottom: 1px solid oklch(14% 0.02 285 / 0.18);
+   font-weight: 500;
+ }
+ .pane-cta {
+@@ -698,12 +654,14 @@ summary:focus-visible {
+   display: grid;
+   align-content: space-between;
+   padding: calc(var(--cw, 320px) * 0.07);
+-  color: oklch(18% 0.05 var(--h));
+-  background:
+-    radial-gradient(circle at 88% 14%, oklch(100% 0 0 / 0.28) 0 16%, transparent 16.5%),
+-    radial-gradient(circle at 88% 14%, oklch(100% 0 0 / 0.14) 0 28%, transparent 28.5%),
+-    linear-gradient(135deg in oklch, oklch(84% 0.1 var(--h)), oklch(62% 0.14 calc(var(--h) + 40)));
+-}
++  background: var(--tone-bg);
++  color: var(--tone-ink);
++}
++.car-art[data-tone="yellow"] { --tone-bg: var(--brand-yellow); --tone-ink: oklch(16% 0.03 90); }
++.car-art[data-tone="green"] { --tone-bg: var(--brand-green); --tone-ink: oklch(98% 0 0); }
++.car-art[data-tone="white"] { --tone-bg: oklch(100% 0 0); --tone-ink: oklch(14% 0.02 285); }
++.car-art[data-tone="red"] { --tone-bg: var(--brand-red); --tone-ink: oklch(98% 0 0); }
++.car-art[data-tone="dark"] { --tone-bg: oklch(17% 0.02 285); --tone-ink: var(--brand-yellow); }
+ .car-kind {
+   font-size: calc(var(--cw, 320px) * 0.036);
+   font-weight: 700;
+@@ -712,7 +670,7 @@ summary:focus-visible {
+ }
+ .car-title {
+   font-family: var(--display);
+-  font-weight: 700;
++  font-weight: 600;
+   font-size: calc(var(--cw, 320px) * 0.105);
+   line-height: 1;
+   letter-spacing: -0.03em;
+@@ -735,14 +693,9 @@ summary:focus-visible {
+     padding-bottom: 2.5rem;
+   }
+ }
+-.car-count {
+-  font-size: 0.75rem;
+-  letter-spacing: 0.16em;
+-  color: var(--gold);
+-}
+ .car-caption h3 {
+   font-family: var(--display);
+-  font-weight: 700;
++  font-weight: 600;
+   font-size: clamp(1.25rem, 4.6vw, 1.8rem);
+   letter-spacing: -0.02em;
+ }
+@@ -755,7 +708,7 @@ summary:focus-visible {
+   color: var(--muted);
+   letter-spacing: 0;
+ }
+-.car-caption p:not(.car-count) {
++.car-caption p {
+   color: var(--soft);
+   font-size: 0.95rem;
+ }
+@@ -800,8 +753,8 @@ summary:focus-visible {
+ }
+ .cs-word {
+   font-family: var(--display);
+-  font-weight: 700;
+-  font-size: clamp(1.5rem, 7vw, 7rem);
++  font-weight: 600;
++  font-size: clamp(1.9rem, 9vw, 8rem);
+   line-height: 1.02;
+   letter-spacing: -0.03em;
+   will-change: transform;
+@@ -813,9 +766,7 @@ summary:focus-visible {
+   position: absolute;
+   inset: 0;
+   overflow: hidden;
+-  background:
+-    radial-gradient(70% 60% at 85% 95% in oklch, oklch(78% 0.15 70 / 0.6), transparent 70%),
+-    linear-gradient(135deg in oklch, oklch(26% 0.12 305), oklch(40% 0.17 350) 55%, oklch(52% 0.17 35));
++  background: var(--brand-yellow);
+   will-change: clip-path;
+ }
+ .cs-scene {
+@@ -835,15 +786,16 @@ summary:focus-visible {
+   text-align: center;
+ }
+ .cs-h {
++  color: oklch(14% 0.03 90);
+   font-family: var(--display);
+-  font-weight: 700;
++  font-weight: 600;
+   font-size: clamp(1.4rem, 5vw, 2.4rem);
+   line-height: 1.05;
+   letter-spacing: -0.03em;
+ }
+ .cs-lead {
+   display: none;
+-  color: var(--soft);
++  color: oklch(28% 0.04 90);
+ }
+ @media (min-width: 640px) {
+   .cs-lead {
+@@ -852,6 +804,8 @@ summary:focus-visible {
+ }
+ .cs-copy .btn {
+   margin-top: 0.4rem;
++  background: oklch(14% 0.02 285);
++  color: oklch(98% 0 0);
+ }
+ @media (min-width: 900px) {
+   .cs-scene {
+@@ -898,13 +852,13 @@ summary:focus-visible {
+   padding: 1rem 0.8rem;
+   text-align: center;
+   border-radius: calc(var(--outer) - var(--inset));
+-  background: linear-gradient(170deg in oklch, oklch(97% 0.03 85), oklch(90% 0.08 75));
+-  color: oklch(24% 0.06 10);
++  background: oklch(100% 0 0);
++  color: oklch(14% 0.02 285);
+ }
+ .ph-ml {
+   font-size: 0.8rem;
+   font-weight: 700;
+-  color: oklch(46% 0.16 30);
++  color: var(--brand-red);
+ }
+ .ph-names {
+   font-family: var(--display);
+@@ -914,7 +868,7 @@ summary:focus-visible {
+ }
+ .ph-date {
+   font-size: 0.68rem;
+-  color: oklch(40% 0.04 30);
++  color: oklch(40% 0.02 285);
+ }
+ .ph-count {
+   display: flex;
+@@ -926,8 +880,8 @@ summary:focus-visible {
+   min-width: 2.3rem;
+   padding: 0.4rem 0.3rem;
+   border-radius: 0.7rem;
+-  background: oklch(24% 0.06 10);
+-  color: oklch(92% 0.07 80);
++  background: oklch(14% 0.02 285);
++  color: var(--brand-yellow);
+   font-family: var(--display);
+   font-size: 0.95rem;
+ }
+@@ -990,12 +944,9 @@ summary:focus-visible {
+   display: block;
+   font-family: var(--display);
+   font-size: clamp(2.8rem, 12vw, 4.6rem);
+-  font-weight: 800;
++  font-weight: 700;
+   line-height: 1;
+-  background-image: linear-gradient(100deg in oklch, var(--cyan), var(--pink));
+-  -webkit-background-clip: text;
+-  background-clip: text;
+-  color: transparent;
++  color: var(--gold);
+ }
+ .dive-title {
+   margin-top: 0.8rem;
+@@ -1023,7 +974,7 @@ summary:focus-visible {
+   border-radius: 3px;
+   transform-origin: 0 50%;
+   transform: scaleX(0);
+-  background: linear-gradient(90deg in oklch, var(--cyan), var(--gold));
++  background: var(--gold);
+ }
+ .dive-list {
+   display: grid;
+@@ -1071,18 +1022,9 @@ summary:focus-visible {
+   object-position: top;
+   mix-blend-mode: multiply; /* white page screenshots melt into the tile */
+ }
+-.work-img:has(> span) {
+-  background: linear-gradient(135deg in oklch, oklch(30% 0.12 270), oklch(38% 0.14 320));
+-  font-family: var(--display);
+-  font-size: 4rem;
+-  font-weight: 800;
+-  color: oklch(100% 0 0 / 0.25);
+-}
+ .work-meta {
+-  font-size: 0.75rem;
+-  font-weight: 600;
+-  letter-spacing: 0.12em;
+-  text-transform: uppercase;
++  font-size: 0.9rem;
++  font-weight: 500;
+   color: var(--gold);
+ }
+ .work-title {
+@@ -1245,13 +1187,13 @@ summary:focus-visible {
+   transition: background 0.25s, border-color 0.25s, color 0.25s;
+ }
+ .topics input:checked + span {
+-  background: linear-gradient(100deg in oklch, var(--gold), var(--pink));
++  background: var(--gold);
+   border-color: transparent;
+-  color: oklch(18% 0.04 330);
++  color: oklch(16% 0.03 90);
+   font-weight: 700;
+ }
+ .topics input:focus-visible + span {
+-  outline: 2px solid var(--cyan);
++  outline: 2px solid var(--gold);
+   outline-offset: 2px;
+ }
+ .field {
+@@ -1432,7 +1374,7 @@ summary:focus-visible {
+ .legal h1 {
+   margin-top: 0.6rem;
+   font-family: var(--display);
+-  font-weight: 700;
++  font-weight: 600;
+   font-size: clamp(1.9rem, 6vw, 3rem);
+   line-height: 1.05;
+   letter-spacing: -0.03em;
+@@ -1488,7 +1430,7 @@ summary:focus-visible {
+ }
+ .state h1 {
+   font-family: var(--display);
+-  font-weight: 700;
++  font-weight: 600;
+   font-size: clamp(1.8rem, 6vw, 3rem);
+   letter-spacing: -0.03em;
+ }
+@@ -1508,7 +1450,7 @@ summary:focus-visible {
+ }
+ .type-display {
+   font-family: var(--display);
+-  font-weight: 700;
++  font-weight: 600;
+   line-height: 1.05;
+   letter-spacing: -0.03em;
+ }
+@@ -1528,16 +1470,8 @@ summary:focus-visible {
+   html {
+     scroll-behavior: auto;
+   }
+-  .marquee-track,
+-  .scroll-hint span::after {
++  .hero-phone,
++  .hero-phone::after {
+     animation: none;
+   }
+-  [data-clip] {
+-    transition: none !important;
+-  }
+-  .js [data-clip]:not([data-in]),
+-  .js [data-scrub] {
+-    clip-path: none !important;
+-    transform: none !important;
+-  }
+ }
+diff --git a/app/maintenance/page.tsx b/app/maintenance/page.tsx
+index 6370212..f08a7d8 100644
+--- a/app/maintenance/page.tsx
++++ b/app/maintenance/page.tsx
+@@ -8,7 +8,6 @@ export const metadata: Metadata = {
+ export default function MaintenancePage() {
+   return (
+     <main className="state">
+-      <p className="type-label">Maintenance</p>
+       <h1>We&rsquo;ll be right back.</h1>
+       <p>DiforNet is being updated. Please check again in a little while.</p>
+     </main>
+diff --git a/app/not-found.tsx b/app/not-found.tsx
+index f643837..c51ba10 100644
+--- a/app/not-found.tsx
++++ b/app/not-found.tsx
+@@ -11,9 +11,6 @@ export default function NotFound() {
+   return (
+     <div className="flex min-h-full flex-1 items-center justify-center bg-[var(--bg)] px-6 py-24 text-[var(--text)]">
+       <div className="mx-auto max-w-lg text-center">
+-        <p className="type-label text-[12px] tracking-[0.14em] text-[var(--gold)]">
+-          ERROR 404
+-        </p>
+         <h1 className="type-display mt-4 text-[44px] lg:text-[56px]">
+           PAGE NOT FOUND.
+         </h1>
+diff --git a/app/offline/page.tsx b/app/offline/page.tsx
+index 723fdb9..d591c03 100644
+--- a/app/offline/page.tsx
++++ b/app/offline/page.tsx
+@@ -9,7 +9,6 @@ export const metadata: Metadata = {
+ export default function OfflinePage() {
+   return (
+     <main className="state">
+-      <p className="type-label">Offline</p>
+       <h1>No connection.</h1>
+       <p>Check your internet connection and try again.</p>
+       <OfflineActions />
+diff --git a/app/page.tsx b/app/page.tsx
+index a01850f..e0c7f96 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -1,7 +1,6 @@
+ import Warp from "@/components/Warp";
+ import Header from "@/components/Header";
+ import Hero from "@/components/Hero";
+-import Marquee from "@/components/Marquee";
+ import Services from "@/components/Services";
+ import Celebrate from "@/components/Celebrate";
+ import ClipStage from "@/components/ClipStage";
+@@ -22,7 +21,6 @@ export default function Home() {
+       <Header />
+       <main id="top" className="main">
+         <Hero />
+-        <Marquee />
+         <Services />
+         <Celebrate />
+         <ClipStage />
+diff --git a/app/thank-you/page.tsx b/app/thank-you/page.tsx
+index 7f5c759..db3e133 100644
+--- a/app/thank-you/page.tsx
++++ b/app/thank-you/page.tsx
+@@ -11,9 +11,6 @@ export default function ThankYouPage() {
+   return (
+     <div className="flex min-h-full flex-1 items-center justify-center bg-[var(--bg)] px-6 py-24 text-[var(--text)]">
+       <div className="mx-auto max-w-lg text-center">
+-        <p className="type-label text-[12px] tracking-[0.14em] text-[var(--gold)]">
+-          MESSAGE SENT
+-        </p>
+         <h1 className="type-display mt-4 text-[42px] lg:text-[52px]">
+           THANKS — YOUR MESSAGE IS IN.
+         </h1>
+diff --git a/components/Carousel.tsx b/components/Carousel.tsx
+index eb2ea19..a22fcdc 100644
+--- a/components/Carousel.tsx
++++ b/components/Carousel.tsx
+@@ -10,7 +10,7 @@ const GAP = 28;
+ 
+ function Art({ c }: { c: Celebration }) {
+   return (
+-    <div className="car-art" style={{ "--h": c.hue } as React.CSSProperties}>
++    <div className="car-art" data-tone={c.tone}>
+       <span className="car-kind">{c.kind}</span>
+       <span className="car-title">{c.title}</span>
+       <span className="car-note">{c.note}</span>
+@@ -43,8 +43,10 @@ export default function Carousel({ items }: { items: Celebration[] }) {
+     if (still) return;
+     const measure = () => {
+       const vw = window.innerWidth;
+-      const cw = Math.round(Math.min(vw * 0.72, 520));
+-      const ch = Math.round(cw * 0.68);
++      // fit the card and the caption inside short laptop windows too
++      const maxH = Math.max(150, window.innerHeight - 400);
++      const ch = Math.round(Math.min(Math.min(vw * 0.72, 520) * 0.68, maxH));
++      const cw = Math.round(ch / 0.68);
+       const C = n * (cw + GAP);
+       const R = C / (2 * Math.PI);
+       geo.current.C = C;
+@@ -135,9 +137,6 @@ export default function Carousel({ items }: { items: Celebration[] }) {
+         </div>
+ 
+         <div className="car-caption" aria-live="polite">
+-          <p className="car-count">
+-            {String(on + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+-          </p>
+           <h3>
+             {cur.title} <span>{cur.note}</span>
+           </h3>
+diff --git a/components/Celebrate.tsx b/components/Celebrate.tsx
+index 7691704..dfa2c91 100644
+--- a/components/Celebrate.tsx
++++ b/components/Celebrate.tsx
+@@ -1,21 +1,17 @@
+ import Carousel from "./Carousel";
+-import { Lines, Reveal } from "./Reveal";
+ import { celebrations } from "@/lib/data";
+ 
+ export default function Celebrate() {
+   return (
+     <section id="celebrate" aria-labelledby="celebrate-title">
+       <div className="wrap section-head">
+-        <Reveal as="p" className="eyebrow">
+-          02 · Celebrations across Kerala
+-        </Reveal>
+         <h2 id="celebrate-title" className="h2">
+-          <Lines lines={["Invites, birthdays", "and gifts, online."]} />
++          Invites, birthdays and gifts across Kerala.
+         </h2>
+-        <Reveal as="p" delay={0.2} className="lead">
+-          From Palakkad to Thiruvananthapuram, share one link with family and friends
+-          instead of a dozen messages.
+-        </Reveal>
++        <p className="lead">
++          From Palakkad to Thiruvananthapuram, share one link with family and friends instead
++          of a dozen messages.
++        </p>
+       </div>
+       <Carousel items={celebrations} />
+     </section>
+diff --git a/components/ClipStage.tsx b/components/ClipStage.tsx
+index 641d2a4..ab8c5b2 100644
+--- a/components/ClipStage.tsx
++++ b/components/ClipStage.tsx
+@@ -3,6 +3,7 @@
+ import { useEffect, useRef, useState } from "react";
+ import { useFrame } from "./useFrame";
+ import { clamp, smooth, reduceMotion, squirclePolygon } from "@/lib/frame";
++import Phone from "./Phone";
+ 
+ /**
+  * Clip-path reveal. The scene is hidden under a mask that starts as a thin vertical
+@@ -64,41 +65,22 @@ export default function ClipStage() {
+         <div className="cs-stage">
+           <div className="cs-words" aria-hidden>
+             <span ref={left} className="cs-word cs-l">
+-              Your
++              One
+               <br />
+-              invite.
++              link
+             </span>
+             <span ref={right} className="cs-word cs-r">
+-              One
++              every
+               <br />
+-              link.
++              phone
+             </span>
+           </div>
+           <div ref={panel} className="cs-panel">
+             <div className="cs-scene">
+-              <div className="phone" aria-hidden>
+-                <div className="phone-screen">
+-                  <p className="ph-ml">ശുഭ വിവാഹം</p>
+-                  <p className="ph-names">Your names</p>
+-                  <p className="ph-date">Date · Time · Venue, Kerala</p>
+-                  <div className="ph-count">
+-                    <b>
+-                      12<small>days</small>
+-                    </b>
+-                    <b>
+-                      06<small>hrs</small>
+-                    </b>
+-                    <b>
+-                      45<small>min</small>
+-                    </b>
+-                  </div>
+-                  <span className="ph-btn">Open map</span>
+-                </div>
+-              </div>
++              <Phone />
+               <div className="cs-copy">
+-                <p className="eyebrow">03 · Preview</p>
+                 <h2 id="preview-title" className="cs-h">
+-                  Every phone, one link.
++                  Guests open it from one WhatsApp link.
+                 </h2>
+                 <p className="cs-lead">
+                   Guests tap the link in WhatsApp and it opens instantly, with the date, the
+diff --git a/components/Contact.tsx b/components/Contact.tsx
+index 2b0bf5e..e3e5914 100644
+--- a/components/Contact.tsx
++++ b/components/Contact.tsx
+@@ -2,8 +2,6 @@
+ 
+ import { FormEvent, useEffect, useState } from "react";
+ import { useRouter } from "next/navigation";
+-import { Lines, Reveal } from "./Reveal";
+-import { ScrubClip } from "./ScrubClip";
+ import { topics } from "@/lib/data";
+ import type { FieldErrors, FormStatus } from "@/types";
+ 
+@@ -71,15 +69,12 @@ export default function Contact() {
+   return (
+     <section id="contact" className="section wrap contact" aria-labelledby="contact-title">
+       <div className="contact-copy">
+-        <Reveal as="p" className="eyebrow">
+-          07 · Start a project
+-        </Reveal>
+         <h2 id="contact-title" className="h2">
+-          <Lines lines={["Let’s make", "it happen."]} />
++          Tell us what you need.
+         </h2>
+-        <Reveal as="p" delay={0.2} className="lead">
++        <p className="lead">
+           Share the occasion, the date and a rough idea. We reply within 2 business days.
+-        </Reveal>
++        </p>
+         <dl className="facts">
+           <div>
+             <dt>Based in</dt>
+@@ -106,7 +101,7 @@ export default function Contact() {
+         ) : null}
+       </div>
+ 
+-      <ScrubClip variant="curtain" className="contact-form-wrap">
++      <div className="contact-form-wrap">
+         <form
+           action="https://api.web3forms.com/submit"
+           method="POST"
+@@ -172,7 +167,7 @@ export default function Contact() {
+             {status === "error" && Object.keys(errors).length === 0 ? "Something went wrong. Please try again." : null}
+           </p>
+         </form>
+-      </ScrubClip>
++      </div>
+     </section>
+   );
+ }
+diff --git a/components/Faq.tsx b/components/Faq.tsx
+index 73544c2..1a7fd13 100644
+--- a/components/Faq.tsx
++++ b/components/Faq.tsx
+@@ -1,26 +1,20 @@
+-import { Lines, Reveal } from "./Reveal";
+ import { faqs } from "@/lib/data";
+ 
+ export default function Faq() {
+   return (
+     <section id="faq" className="section wrap faq" aria-labelledby="faq-title">
+-      <div>
+-        <Reveal as="p" className="eyebrow">
+-          06 · Questions
+-        </Reveal>
+-        <h2 id="faq-title" className="h2">
+-          <Lines lines={["Good to", "know."]} />
+-        </h2>
+-      </div>
++      <h2 id="faq-title" className="h2">
++        Questions we get asked.
++      </h2>
+       <div className="faq-list">
+-        {faqs.map((f, i) => (
+-          <Reveal key={f.question} as="details" delay={i * 0.04} className="faq-row">
++        {faqs.map((f) => (
++          <details key={f.question} className="faq-row">
+             <summary>
+               <span>{f.question}</span>
+               <i aria-hidden />
+             </summary>
+             <p>{f.answer}</p>
+-          </Reveal>
++          </details>
+         ))}
+       </div>
+     </section>
+diff --git a/components/Footer.tsx b/components/Footer.tsx
+index 0a31c03..6fedec3 100644
+--- a/components/Footer.tsx
++++ b/components/Footer.tsx
+@@ -49,7 +49,7 @@ export default function Footer() {
+       <div className="footer-brand-wrap" aria-hidden>
+         <p className="footer-brand">DiforNet</p>
+       </div>
+-      <p className="wrap footer-copy">© {new Date().getFullYear()} DiforNet · Palakkad, Kerala, India</p>
++      <p className="wrap footer-copy">© {new Date().getFullYear()} DiforNet, Palakkad, Kerala, India</p>
+     </footer>
+   );
+ }
+diff --git a/components/Header.tsx b/components/Header.tsx
+index 9b74597..cb356c8 100644
+--- a/components/Header.tsx
++++ b/components/Header.tsx
+@@ -104,7 +104,6 @@ export default function Header() {
+               style={{ "--i": i } as React.CSSProperties}
+               onClick={() => setOpen(false)}
+             >
+-              <small>0{i + 1}</small>
+               {l.label}
+             </a>
+           ))}
+diff --git a/components/Hero.tsx b/components/Hero.tsx
+index 1b1dd97..8d8216a 100644
+--- a/components/Hero.tsx
++++ b/components/Hero.tsx
+@@ -1,34 +1,41 @@
+-import { Lines, Reveal } from "./Reveal";
++import Phone from "./Phone";
+ 
++/**
++ * Premium Hero System, in order:
++ * 1 monumental type, 2 product cut out over the type, 3 one key light and a grounded shadow,
++ * 4 facts pinned to the corners, 5 one glass dock with one action, 6 one living moment.
++ */
+ export default function Hero() {
+   return (
+-    <section className="hero wrap" aria-labelledby="hero-title">
+-      <Reveal as="p" clip="left" className="eyebrow">
+-        Palakkad · Kerala · Taking orders across the state
+-      </Reveal>
+-      <h1 id="hero-title" className="hero-title">
+-        <Lines lines={["Make every", "moment a"]} />
+-        <span className="line">
+-          <Reveal as="span" clip="up" delay={0.2} className="line-in grad-text">
+-            website.
+-          </Reveal>
+-        </span>
++    <section className="hero" aria-labelledby="hero-title">
++      <h1 id="hero-title" className="hero-word">
++        <span aria-hidden>DiforNet</span>
++        <span className="sr-only">DiforNet: websites for weddings, birthdays, gifts and businesses in Kerala</span>
+       </h1>
+-      <Reveal as="p" clip="left" delay={0.35} className="hero-sub">
+-        Wedding invitations, birthday pages, surprise gift sites and business websites,
+-        designed in Kerala and built to open instantly on every phone.
+-      </Reveal>
+-      <Reveal delay={0.5} className="hero-actions">
+-        <a href="#contact" className="btn">
+-          Plan my celebration
++      <Phone className="hero-phone" />
++      <div className="spec tl">
++        <b>Palakkad</b>
++        <span>Kerala, orders from the whole state</span>
++      </div>
++      <div className="spec tr">
++        <b>2 days</b>
++        <span>to reply, business days</span>
++      </div>
++      <div className="spec bl">
++        <b>2 languages</b>
++        <span>Malayalam and English</span>
++      </div>
++      <div className="spec br">
++        <b>1 link</b>
++        <span>opens from WhatsApp</span>
++      </div>
++      <div className="dock">
++        <span className="dock-long">Wedding, birthday and gift sites</span>
++        <span className="dock-short">Celebration sites</span>
++        <a href="#contact" className="btn btn-sm">
++          Start a project
+         </a>
+-        <a href="#services" className="btn btn-ghost">
+-          Explore services
+-        </a>
+-      </Reveal>
+-      <p className="scroll-hint" aria-hidden>
+-        <span /> Scroll to warp
+-      </p>
++      </div>
+     </section>
+   );
+ }
+diff --git a/components/LegalPage.tsx b/components/LegalPage.tsx
+index 2a2a882..34dc24a 100644
+--- a/components/LegalPage.tsx
++++ b/components/LegalPage.tsx
+@@ -21,7 +21,6 @@ export default function LegalPage({
+       <Link href="/" className="legal-back">
+         ← Back to DiforNet
+       </Link>
+-      <p className="type-label">Legal</p>
+       <h1>{title}</h1>
+       <p className="legal-date">Last updated: {updated}</p>
+       {intro ? <p>{intro}</p> : null}
+diff --git a/components/Marquee.tsx b/components/Marquee.tsx
+deleted file mode 100644
+index e90908d..0000000
+--- a/components/Marquee.tsx
++++ /dev/null
+@@ -1,17 +0,0 @@
+-import { marquee } from "@/lib/data";
+-
+-export default function Marquee() {
+-  const row = [...marquee, ...marquee];
+-  return (
+-    <div className="marquee" aria-hidden>
+-      <div className="marquee-track">
+-        {row.map((t, i) => (
+-          <span key={i}>
+-            {t}
+-            <i>✦</i>
+-          </span>
+-        ))}
+-      </div>
+-    </div>
+-  );
+-}
+diff --git a/components/Phone.tsx b/components/Phone.tsx
+new file mode 100644
+index 0000000..c961114
+--- /dev/null
++++ b/components/Phone.tsx
+@@ -0,0 +1,28 @@
++/** Sample invitation on a phone: the "product" shown in the hero and the slit reveal. */
++export default function Phone({ className = "" }: { className?: string }) {
++  return (
++    <div className={`phone ${className}`} aria-hidden>
++      <div className="phone-screen">
++        <p className="ph-ml">ശുഭ വിവാഹം</p>
++        <p className="ph-names">Your names</p>
++        <p className="ph-date">
++          Date, time and venue
++          <br />
++          in Kerala
++        </p>
++        <div className="ph-count">
++          <b>
++            12<small>days</small>
++          </b>
++          <b>
++            06<small>hrs</small>
++          </b>
++          <b>
++            45<small>min</small>
++          </b>
++        </div>
++        <span className="ph-btn">Open map</span>
++      </div>
++    </div>
++  );
++}
+diff --git a/components/Process.tsx b/components/Process.tsx
+index 13408c3..fc4ff72 100644
+--- a/components/Process.tsx
++++ b/components/Process.tsx
+@@ -1,16 +1,12 @@
+ import Dive from "./Dive";
+-import { Lines, Reveal } from "./Reveal";
+ import { steps } from "@/lib/data";
+ 
+ export default function Process() {
+   return (
+     <section id="process" aria-labelledby="process-title">
+       <div className="wrap section-head">
+-        <Reveal as="p" className="eyebrow">
+-          04 · How it works
+-        </Reveal>
+         <h2 id="process-title" className="h2">
+-          <Lines lines={["Four jumps", "to launch."]} />
++          From first message to live site in four steps.
+         </h2>
+       </div>
+       <Dive steps={steps} />
+diff --git a/components/Reveal.tsx b/components/Reveal.tsx
+deleted file mode 100644
+index 1e8ab30..0000000
+--- a/components/Reveal.tsx
++++ /dev/null
+@@ -1,81 +0,0 @@
+-"use client";
+-
+-import { useEffect, useRef, type ElementType, type ReactNode } from "react";
+-import { subscribe } from "@/lib/frame";
+-
+-/*
+- * Reveal timing is decided from the element's box in the shared scroll loop, not with
+- * IntersectionObserver: browsers differ on whether a fully clip-path'd element counts as
+- * "visible" (Firefox says no, so it would never reveal). getBoundingClientRect ignores clip-path.
+- */
+-const pending = new Set<Element>();
+-let off: (() => void) | null = null;
+-
+-function check() {
+-  const limit = window.innerHeight * 0.92;
+-  pending.forEach((el) => {
+-    if (el.getBoundingClientRect().top < limit) {
+-      el.setAttribute("data-in", "1");
+-      pending.delete(el);
+-    }
+-  });
+-  if (pending.size === 0 && off) {
+-    off();
+-    off = null;
+-  }
+-}
+-
+-function watch(el: Element) {
+-  pending.add(el);
+-  off ??= subscribe((_, moved) => {
+-    if (moved) check();
+-  });
+-  check();
+-}
+-
+-type Props = {
+-  as?: "div" | "ul" | "h2" | "h3" | "p" | "li" | "span" | "article" | "details";
+-  clip?: "left" | "up";
+-  delay?: number;
+-  className?: string;
+-  children?: ReactNode;
+-};
+-
+-/** Clip-path reveal: wipes the element in the first time it scrolls into view. */
+-export function Reveal({ as = "div", clip = "left", delay = 0, className, children }: Props) {
+-  const ref = useRef<HTMLElement>(null);
+-  useEffect(() => {
+-    const el = ref.current;
+-    if (!el) return;
+-    watch(el);
+-    return () => {
+-      pending.delete(el);
+-    };
+-  }, []);
+-  const Tag = as as ElementType;
+-  return (
+-    <Tag
+-      ref={ref}
+-      className={className}
+-      data-clip={clip}
+-      style={{ "--d": delay } as React.CSSProperties}
+-    >
+-      {children}
+-    </Tag>
+-  );
+-}
+-
+-/** Headline where every line wipes up in turn. */
+-export function Lines({ lines, className = "" }: { lines: string[]; className?: string }) {
+-  return (
+-    <>
+-      {lines.map((line, i) => (
+-        <span key={line} className={`line ${className}`}>
+-          <Reveal as="span" clip="up" delay={i * 0.1} className="line-in">
+-            {line}
+-          </Reveal>
+-        </span>
+-      ))}
+-    </>
+-  );
+-}
+diff --git a/components/ScrubClip.tsx b/components/ScrubClip.tsx
+deleted file mode 100644
+index 479a47a..0000000
+--- a/components/ScrubClip.tsx
++++ /dev/null
+@@ -1,60 +0,0 @@
+-"use client";
+-
+-import { useRef, type ReactNode } from "react";
+-import { useFrame } from "./useFrame";
+-import { clamp, smooth, reduceMotion, squirclePolygon } from "@/lib/frame";
+-
+-type Props = {
+-  variant: "iris" | "curtain";
+-  className?: string;
+-  children?: ReactNode;
+-  /** extra zoom on the first child that settles to 1 as the reveal completes */
+-  zoom?: number;
+-};
+-
+-/**
+- * Scroll-scrubbed clip-path reveals (progress follows your scroll, so it can be
+- * played forward and backward):
+- *  - iris: a circle opens from the centre
+- *  - curtain: a squircle slit opens from the middle to the full width
+- */
+-export function ScrubClip({ variant, className = "", children, zoom = 0 }: Props) {
+-  const ref = useRef<HTMLDivElement>(null);
+-  const last = useRef(-1);
+-  const still = useRef<boolean | null>(null);
+-
+-  useFrame(() => {
+-    const el = ref.current;
+-    if (!el) return;
+-    still.current ??= reduceMotion();
+-    if (still.current) return;
+-
+-    const r = el.getBoundingClientRect();
+-    const vh = window.innerHeight;
+-    const q = smooth(clamp((vh * 0.95 - r.top) / (vh * 0.6)));
+-    if (q === last.current) return;
+-    last.current = q;
+-
+-    const inner = el.firstElementChild as HTMLElement | null;
+-    if (q >= 1) {
+-      el.style.clipPath = "none";
+-      if (inner && zoom) inner.style.transform = "";
+-      return;
+-    }
+-    if (variant === "iris") {
+-      el.style.clipPath = `circle(${(q * 78).toFixed(2)}% at 50% 50%)`;
+-    } else {
+-      const w = el.offsetWidth;
+-      const h = el.offsetHeight;
+-      const ix = ((1 - q) * w) / 2;
+-      el.style.clipPath = squirclePolygon(w, h, ix, 0, Math.min(28, Math.max(0, (w - 2 * ix) / 2)));
+-    }
+-    if (inner && zoom) inner.style.transform = `scale(${(1 + (1 - q) * zoom).toFixed(3)})`;
+-  });
+-
+-  return (
+-    <div ref={ref} className={className} data-scrub={variant}>
+-      {children}
+-    </div>
+-  );
+-}
+diff --git a/components/Services.tsx b/components/Services.tsx
+index cdef93f..0f25da4 100644
+--- a/components/Services.tsx
++++ b/components/Services.tsx
+@@ -1,28 +1,21 @@
+ import { Genie } from "./Genie";
+-import { Lines, Reveal } from "./Reveal";
+ import { services } from "@/lib/data";
+ 
+ export default function Services() {
+   return (
+     <section id="services" className="section wrap" aria-labelledby="services-title">
+-      <Reveal as="p" className="eyebrow">
+-        01 · What we make
+-      </Reveal>
+       <h2 id="services-title" className="h2">
+-        <Lines lines={["Five ways", "to go online."]} />
++        Five kinds of site we build.
+       </h2>
+-      <Reveal as="p" delay={0.2} className="lead">
+-        Scroll and the panels pull toward the edge you are heading to, then snap back
+-        when you stop.
+-      </Reveal>
++      <p className="lead">
++        Scroll and the panels pull toward the edge you are heading to, then snap back when you
++        stop.
++      </p>
+ 
+       <div className="stack">
+-        {services.map((s, i) => (
++        {services.map((s) => (
+           <Genie key={s.id}>
+-            <article className="pane" data-tone={i}>
+-              <span className="pane-num" aria-hidden>
+-                {s.index}
+-              </span>
++            <article className="pane">
+               <h3 className="pane-title">{s.title}</h3>
+               <div className="pane-body">
+                 <p>{s.description}</p>
+@@ -32,7 +25,7 @@ export default function Services() {
+                   ))}
+                 </ul>
+                 <a href="#contact" data-topic={s.topic} className="pane-cta">
+-                  Ask about this <span aria-hidden>→</span>
++                  Ask about this
+                 </a>
+               </div>
+             </article>
+diff --git a/components/Works.tsx b/components/Works.tsx
+index ddd5cbc..89d48d5 100644
+--- a/components/Works.tsx
++++ b/components/Works.tsx
+@@ -1,35 +1,28 @@
+-import { Lines, Reveal } from "./Reveal";
+-import { ScrubClip } from "./ScrubClip";
+ import { works } from "@/lib/data";
+ 
+ export default function Works() {
+   return (
+     <section id="works" className="section wrap" aria-labelledby="works-title">
+-      <Reveal as="p" className="eyebrow">
+-        05 · Selected works
+-      </Reveal>
+       <h2 id="works-title" className="h2">
+-        <Lines lines={["Built, shipped,", "and in use."]} />
++        Sites we have shipped.
+       </h2>
+ 
+       <div className="works">
+-        {works.map((w, i) => (
++        {works.map((w) => (
+           <article key={w.id} className="work">
+-            <ScrubClip variant="iris" zoom={0.22} className={`work-img art-${i % 2}`}>
+-              {w.imageUrl ? (
+-                // eslint-disable-next-line @next/next/no-img-element
++            {w.imageUrl ? (
++              <div className="work-img">
++                {/* eslint-disable-next-line @next/next/no-img-element */}
+                 <img src={w.imageUrl} alt={`${w.title} website preview`} loading="lazy" />
+-              ) : (
+-                <span aria-hidden>{w.title.slice(0, 2)}</span>
+-              )}
+-            </ScrubClip>
++              </div>
++            ) : null}
+             <p className="work-meta">
+-              {w.category} · {w.year}
++              {w.category}, {w.year}
+             </p>
+             <h3 className="work-title">{w.title}</h3>
+             <p className="work-text">{w.description}</p>
+             <p className="work-text work-out">{w.outcome}</p>
+-            <p className="work-tags">{w.tags.join(" · ")}</p>
++            <p className="work-tags">{w.tags.join(", ")}</p>
+             {w.liveUrl ? (
+               <a href={w.liveUrl} target="_blank" rel="noopener noreferrer" className="link">
+                 Visit site ↗
+@@ -41,7 +34,7 @@ export default function Works() {
+       <p className="works-next">
+         Your project could be next.{" "}
+         <a href="#contact" className="link">
+-          Start a project →
++          Start a project
+         </a>
+       </p>
+     </section>
+diff --git a/lib/data.ts b/lib/data.ts
+index 5568f2e..84015ea 100644
+--- a/lib/data.ts
++++ b/lib/data.ts
+@@ -17,22 +17,13 @@ export const topics = [
+   { id: "other", label: "Something else" },
+ ];
+ 
+-export const marquee = [
+-  "Wedding invitation sites",
+-  "Birthday sites",
+-  "Gift sites",
+-  "Business websites",
+-  "Android apps",
+-  "Made in Kerala",
+-];
+-
+ export const services: Service[] = [
+   {
+     id: "wedding",
+     index: "01",
+     title: "Wedding invitation sites",
+     description:
+-      "One link that holds your whole wedding: ceremony and venue details, a live countdown and a map, in Malayalam and English.",
++      "One link with the ceremony and venue details, a countdown and a map, in Malayalam and English.",
+     deliverables: ["Malayalam and English text", "Countdown and venue map", "Opens straight from WhatsApp"],
+     topic: "wedding",
+   },
+@@ -59,7 +50,7 @@ export const services: Service[] = [
+     index: "04",
+     title: "Business websites",
+     description:
+-      "Fast, custom-designed sites for local businesses, schools and brands, built from scratch without bloated page builders.",
++      "Custom sites for local businesses, schools and brands, written in Next.js with no page builder.",
+     deliverables: ["Responsive on every device", "Enquiry form wiring", "SEO and metadata"],
+     topic: "website",
+   },
+@@ -68,7 +59,7 @@ export const services: Service[] = [
+     index: "05",
+     title: "Web apps, Android and APIs",
+     description:
+-      "Interactive web tools, Android apps and APIs with a database, hosting and dependable support after launch.",
++      "Web tools, Android apps and APIs with a database, hosting and a short post-launch support window.",
+     deliverables: ["Next.js, React and Android", "Login and database", "Cloudflare or Vercel hosting"],
+     topic: "app",
+   },
+@@ -81,7 +72,7 @@ export const celebrations: Celebration[] = [
+     title: "Muhurtham",
+     note: "Hindu ceremony",
+     text: "Muhurtham time, temple or hall, family names and a map, in Malayalam and English.",
+-    hue: 35,
++    tone: "yellow",
+     topic: "wedding",
+   },
+   {
+@@ -90,7 +81,7 @@ export const celebrations: Celebration[] = [
+     title: "Nikah",
+     note: "Muslim ceremony",
+     text: "Nikah and reception details, the venue map and a guest RSVP, ready to share on WhatsApp.",
+-    hue: 165,
++    tone: "green",
+     topic: "wedding",
+   },
+   {
+@@ -99,7 +90,7 @@ export const celebrations: Celebration[] = [
+     title: "Church wedding",
+     note: "Christian ceremony",
+     text: "Service time, church and reception venues, with a countdown and a photo gallery.",
+-    hue: 255,
++    tone: "white",
+     topic: "wedding",
+   },
+   {
+@@ -108,7 +99,7 @@ export const celebrations: Celebration[] = [
+     title: "Birthday",
+     note: "First to sixtieth",
+     text: "An animated intro, a photo story of the year, party details and an RSVP.",
+-    hue: 355,
++    tone: "red",
+     topic: "birthday",
+   },
+   {
+@@ -117,7 +108,7 @@ export const celebrations: Celebration[] = [
+     title: "Anniversary",
+     note: "A site as the present",
+     text: "A reveal-to-open message and a memory timeline for one person, on a private link.",
+-    hue: 85,
++    tone: "dark",
+     topic: "gift",
+   },
+   {
+@@ -126,7 +117,7 @@ export const celebrations: Celebration[] = [
+     title: "Festival gift",
+     note: "Onam, Vishu, Eid, Christmas",
+     text: "A small seasonal surprise for family and friends, with your own message.",
+-    hue: 140,
++    tone: "green",
+     topic: "gift",
+   },
+ ];
+@@ -140,7 +131,7 @@ export const steps: Step[] = [
+   {
+     index: "02",
+     title: "See a live preview",
+-    text: "You get a real link to open on your own phone. Changes are easy at this stage.",
++    text: "You get a link to open on your own phone. Changes are cheapest at this stage.",
+   },
+   {
+     index: "03",
+@@ -158,26 +149,26 @@ export const works: Work[] = [
+   {
+     id: "sulthan-flooring",
+     year: "2026",
+-    category: "Local Business",
++    category: "Local business",
+     title: "Sulthan Flooring Experts",
+     description:
+       "A clean service showcase and quote-inquiry site for a flooring contract business in Mundur, Palakkad.",
+     outcome:
+-      "Replaced scattered WhatsApp photos with a structured gallery, service breakdown and a direct quote request.",
+-    tags: ["HTML / CSS", "Responsive UI", "Web3Forms"],
++      "Replaced photos scattered across WhatsApp with a gallery, a service list and a quote request form.",
++    tags: ["HTML and CSS", "Responsive UI", "Web3Forms"],
+     imageUrl: "/projects/sulthan-flooring.png",
+     liveUrl: process.env.NEXT_PUBLIC_PROJECT_URL_1,
+   },
+   {
+     id: "the-golden-pitch",
+     year: "2026",
+-    category: "Editorial Tribute",
++    category: "Editorial tribute",
+     title: "The Golden Pitch",
+     description:
+       "An interactive Lionel Messi editorial micro-site featuring career milestones and stats.",
+     outcome:
+-      "A lightweight static experience with zero framework overhead and automated deployment through GitHub Actions.",
+-    tags: ["HTML / CSS", "Interactive layout", "GitHub Actions"],
++      "A static site with no framework, deployed automatically through GitHub Actions.",
++    tags: ["HTML and CSS", "Interactive layout", "GitHub Actions"],
+     liveUrl: process.env.NEXT_PUBLIC_PROJECT_URL_2,
+   },
+ ];
+diff --git a/types/index.ts b/types/index.ts
+index e920ef7..a06be11 100644
+--- a/types/index.ts
++++ b/types/index.ts
+@@ -19,8 +19,8 @@ export interface Celebration {
+   title: string;
+   note: string;
+   text: string;
+-  /** OKLCH hue for the card artwork */
+-  hue: number;
++  /** flat brand colour field for the card */
++  tone: "yellow" | "green" | "white" | "red" | "dark";
+   topic: string;
+ }
+ 

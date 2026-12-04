@@ -104,7 +104,6 @@ export default function Header() {
               style={{ "--i": i } as React.CSSProperties}
               onClick={() => setOpen(false)}
             >
-              <small>0{i + 1}</small>
               {l.label}
             </a>
           ))}

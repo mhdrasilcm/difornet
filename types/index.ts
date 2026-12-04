@@ -19,8 +19,8 @@ export interface Celebration {
   title: string;
   note: string;
   text: string;
-  /** OKLCH hue for the card artwork */
-  hue: number;
+  /** flat brand colour field for the card */
+  tone: "yellow" | "green" | "white" | "red" | "dark";
   topic: string;
 }
 

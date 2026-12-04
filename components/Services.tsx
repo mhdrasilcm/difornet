@@ -1,28 +1,21 @@
 import { Genie } from "./Genie";
-import { Lines, Reveal } from "./Reveal";
 import { services } from "@/lib/data";
 
 export default function Services() {
   return (
     <section id="services" className="section wrap" aria-labelledby="services-title">
-      <Reveal as="p" className="eyebrow">
-        01 · What we make
-      </Reveal>
       <h2 id="services-title" className="h2">
-        <Lines lines={["Five ways", "to go online."]} />
+        Five kinds of site we build.
       </h2>
-      <Reveal as="p" delay={0.2} className="lead">
-        Scroll and the panels pull toward the edge you are heading to, then snap back
-        when you stop.
-      </Reveal>
+      <p className="lead">
+        Scroll and the panels pull toward the edge you are heading to, then snap back when you
+        stop.
+      </p>
 
       <div className="stack">
-        {services.map((s, i) => (
+        {services.map((s) => (
           <Genie key={s.id}>
-            <article className="pane" data-tone={i}>
-              <span className="pane-num" aria-hidden>
-                {s.index}
-              </span>
+            <article className="pane">
               <h3 className="pane-title">{s.title}</h3>
               <div className="pane-body">
                 <p>{s.description}</p>
@@ -32,7 +25,7 @@ export default function Services() {
                   ))}
                 </ul>
                 <a href="#contact" data-topic={s.topic} className="pane-cta">
-                  Ask about this <span aria-hidden>→</span>
+                  Ask about this
                 </a>
               </div>
             </article>
