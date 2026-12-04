@@ -1,26 +1,41 @@
 "use client";
 
 import { useEffect, useRef, type ElementType, type ReactNode } from "react";
+import { subscribe } from "@/lib/frame";
 
-let io: IntersectionObserver | null = null;
+/*
+ * Reveal timing is decided from the element's box in the shared scroll loop, not with
+ * IntersectionObserver: browsers differ on whether a fully clip-path'd element counts as
+ * "visible" (Firefox says no, so it would never reveal). getBoundingClientRect ignores clip-path.
+ */
+const pending = new Set<Element>();
+let off: (() => void) | null = null;
 
-function observe(el: Element) {
-  io ??= new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.setAttribute("data-in", "1");
-          io?.unobserve(e.target);
-        }
-      }),
-    { threshold: 0, rootMargin: "0px 0px -8% 0px" }
-  );
-  io.observe(el);
+function check() {
+  const limit = window.innerHeight * 0.92;
+  pending.forEach((el) => {
+    if (el.getBoundingClientRect().top < limit) {
+      el.setAttribute("data-in", "1");
+      pending.delete(el);
+    }
+  });
+  if (pending.size === 0 && off) {
+    off();
+    off = null;
+  }
+}
+
+function watch(el: Element) {
+  pending.add(el);
+  off ??= subscribe((_, moved) => {
+    if (moved) check();
+  });
+  check();
 }
 
 type Props = {
   as?: "div" | "ul" | "h2" | "h3" | "p" | "li" | "span" | "article" | "details";
-  clip?: "left" | "up" | "circle" | "diag";
+  clip?: "left" | "up";
   delay?: number;
   className?: string;
   children?: ReactNode;
@@ -30,7 +45,12 @@ type Props = {
 export function Reveal({ as = "div", clip = "left", delay = 0, className, children }: Props) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
-    if (ref.current) observe(ref.current);
+    const el = ref.current;
+    if (!el) return;
+    watch(el);
+    return () => {
+      pending.delete(el);
+    };
   }, []);
   const Tag = as as ElementType;
   return (

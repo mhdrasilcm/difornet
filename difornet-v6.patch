@@ -1,0 +1,124 @@
+diff --git a/components/Dive.tsx b/components/Dive.tsx
+index 162f9ed..7223938 100644
+--- a/components/Dive.tsx
++++ b/components/Dive.tsx
+@@ -49,15 +49,17 @@ export default function Dive({ steps }: { steps: Step[] }) {
+     cards.current.forEach((c, i) => {
+       if (!c) return;
+       const d = i - s; // >0 still far away, <0 already passed
+-      const scale = d >= 0 ? Math.pow(1.9, -d) : 1 - d * 0.55;
+-      const o = d >= 0 ? Math.pow(clamp(1 - d), 2) : clamp(1 + d * 2.2);
++      // each step holds near full size for a while, then flies on
++      const dd = (Math.sign(d) * Math.max(0, Math.abs(d) - 0.28)) / 0.72;
++      const scale = dd >= 0 ? Math.pow(1.9, -dd) : 1 - dd * 0.55;
++      const o = dd >= 0 ? Math.pow(clamp(1 - dd), 2) : clamp(1 + dd * 2.2);
+       c.style.transform = `translate(-50%,-50%) scale(${scale.toFixed(3)})`;
+       c.style.opacity = o.toFixed(3);
+       c.style.pointerEvents = Math.abs(d) < 0.4 ? "auto" : "none";
+     });
+     const frac = s - Math.floor(s);
+     const inRun = r.top < vh * 0.4 && r.bottom > vh * 0.6;
+-    warp.boost = inRun ? 0.45 + 0.55 * Math.sin(Math.PI * frac) : 0.25;
++    warp.boost = inRun ? 0.2 + 0.3 * Math.sin(Math.PI * frac) : 0.12;
+     if (bar.current) bar.current.style.transform = `scaleX(${p.toFixed(3)})`;
+   });
+ 
+diff --git a/components/Reveal.tsx b/components/Reveal.tsx
+index 31209c2..1e8ab30 100644
+--- a/components/Reveal.tsx
++++ b/components/Reveal.tsx
+@@ -1,26 +1,41 @@
+ "use client";
+ 
+ import { useEffect, useRef, type ElementType, type ReactNode } from "react";
++import { subscribe } from "@/lib/frame";
+ 
+-let io: IntersectionObserver | null = null;
++/*
++ * Reveal timing is decided from the element's box in the shared scroll loop, not with
++ * IntersectionObserver: browsers differ on whether a fully clip-path'd element counts as
++ * "visible" (Firefox says no, so it would never reveal). getBoundingClientRect ignores clip-path.
++ */
++const pending = new Set<Element>();
++let off: (() => void) | null = null;
+ 
+-function observe(el: Element) {
+-  io ??= new IntersectionObserver(
+-    (entries) =>
+-      entries.forEach((e) => {
+-        if (e.isIntersecting) {
+-          e.target.setAttribute("data-in", "1");
+-          io?.unobserve(e.target);
+-        }
+-      }),
+-    { threshold: 0, rootMargin: "0px 0px -8% 0px" }
+-  );
+-  io.observe(el);
++function check() {
++  const limit = window.innerHeight * 0.92;
++  pending.forEach((el) => {
++    if (el.getBoundingClientRect().top < limit) {
++      el.setAttribute("data-in", "1");
++      pending.delete(el);
++    }
++  });
++  if (pending.size === 0 && off) {
++    off();
++    off = null;
++  }
++}
++
++function watch(el: Element) {
++  pending.add(el);
++  off ??= subscribe((_, moved) => {
++    if (moved) check();
++  });
++  check();
+ }
+ 
+ type Props = {
+   as?: "div" | "ul" | "h2" | "h3" | "p" | "li" | "span" | "article" | "details";
+-  clip?: "left" | "up" | "circle" | "diag";
++  clip?: "left" | "up";
+   delay?: number;
+   className?: string;
+   children?: ReactNode;
+@@ -30,7 +45,12 @@ type Props = {
+ export function Reveal({ as = "div", clip = "left", delay = 0, className, children }: Props) {
+   const ref = useRef<HTMLElement>(null);
+   useEffect(() => {
+-    if (ref.current) observe(ref.current);
++    const el = ref.current;
++    if (!el) return;
++    watch(el);
++    return () => {
++      pending.delete(el);
++    };
+   }, []);
+   const Tag = as as ElementType;
+   return (
+diff --git a/components/Warp.tsx b/components/Warp.tsx
+index 2b13a34..49eae43 100644
+--- a/components/Warp.tsx
++++ b/components/Warp.tsx
+@@ -44,9 +44,9 @@ export default function Warp() {
+     function draw(dt: number) {
+       const vel = Math.abs(warp.v);
+       boost += (warp.boost - boost) * 0.06;
+-      const target = 0.0022 + clamp(vel / 70) * 0.03 + boost * 0.022;
++      const target = 0.0022 + clamp(vel / 70) * 0.03 + boost * 0.012;
+       speed += (target - speed) * 0.08;
+-      const stretch = 5 + clamp(vel / 50) * 22 + boost * 30;
++      const stretch = 5 + clamp(vel / 50) * 22 + boost * 12;
+ 
+       ctx!.globalCompositeOperation = "source-over";
+       ctx!.fillStyle = `rgba(5,5,12,${still ? 1 : 0.32 - clamp(speed * 6, 0, 0.18)})`;
+@@ -92,7 +92,7 @@ export default function Warp() {
+ 
+       // dim the tunnel after the hero so text stays readable
+       const d = clamp(window.scrollY / (window.innerHeight * 0.9));
+-      dim.style.opacity = String(0.1 + d * 0.5 - boost * 0.35);
++      dim.style.opacity = String(0.1 + d * 0.5 - boost * 0.2);
+     }
+ 
+     function resize() {

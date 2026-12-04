@@ -49,15 +49,17 @@ export default function Dive({ steps }: { steps: Step[] }) {
     cards.current.forEach((c, i) => {
       if (!c) return;
       const d = i - s; // >0 still far away, <0 already passed
-      const scale = d >= 0 ? Math.pow(1.9, -d) : 1 - d * 0.55;
-      const o = d >= 0 ? Math.pow(clamp(1 - d), 2) : clamp(1 + d * 2.2);
+      // each step holds near full size for a while, then flies on
+      const dd = (Math.sign(d) * Math.max(0, Math.abs(d) - 0.28)) / 0.72;
+      const scale = dd >= 0 ? Math.pow(1.9, -dd) : 1 - dd * 0.55;
+      const o = dd >= 0 ? Math.pow(clamp(1 - dd), 2) : clamp(1 + dd * 2.2);
       c.style.transform = `translate(-50%,-50%) scale(${scale.toFixed(3)})`;
       c.style.opacity = o.toFixed(3);
       c.style.pointerEvents = Math.abs(d) < 0.4 ? "auto" : "none";
     });
     const frac = s - Math.floor(s);
     const inRun = r.top < vh * 0.4 && r.bottom > vh * 0.6;
-    warp.boost = inRun ? 0.45 + 0.55 * Math.sin(Math.PI * frac) : 0.25;
+    warp.boost = inRun ? 0.2 + 0.3 * Math.sin(Math.PI * frac) : 0.12;
     if (bar.current) bar.current.style.transform = `scaleX(${p.toFixed(3)})`;
   });
 

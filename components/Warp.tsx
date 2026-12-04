@@ -44,9 +44,9 @@ export default function Warp() {
     function draw(dt: number) {
       const vel = Math.abs(warp.v);
       boost += (warp.boost - boost) * 0.06;
-      const target = 0.0022 + clamp(vel / 70) * 0.03 + boost * 0.022;
+      const target = 0.0022 + clamp(vel / 70) * 0.03 + boost * 0.012;
       speed += (target - speed) * 0.08;
-      const stretch = 5 + clamp(vel / 50) * 22 + boost * 30;
+      const stretch = 5 + clamp(vel / 50) * 22 + boost * 12;
 
       ctx!.globalCompositeOperation = "source-over";
       ctx!.fillStyle = `rgba(5,5,12,${still ? 1 : 0.32 - clamp(speed * 6, 0, 0.18)})`;
@@ -92,7 +92,7 @@ export default function Warp() {
 
       // dim the tunnel after the hero so text stays readable
       const d = clamp(window.scrollY / (window.innerHeight * 0.9));
-      dim.style.opacity = String(0.1 + d * 0.5 - boost * 0.35);
+      dim.style.opacity = String(0.1 + d * 0.5 - boost * 0.2);
     }
 
     function resize() {
