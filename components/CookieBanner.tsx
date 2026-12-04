@@ -20,6 +20,12 @@ export default function CookieBanner() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setConsent(getCookieConsent());
     setMounted(true);
+    const onChange = (e: Event) => {
+      const v = (e as CustomEvent<CookieConsent | null>).detail;
+      setConsent(v === "accepted" || v === "rejected" ? v : null);
+    };
+    window.addEventListener("difornet-cookie-consent", onChange);
+    return () => window.removeEventListener("difornet-cookie-consent", onChange);
   }, []);
 
   function choose(value: CookieConsent) {

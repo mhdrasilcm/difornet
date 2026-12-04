@@ -1,0 +1,5 @@
+Contact: https://difornet.pages.dev/#contact
+Expires: 2027-12-03T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://difornet.pages.dev/.well-known/security.txt
+Policy: https://difornet.pages.dev/security

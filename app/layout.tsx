@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import CookieBanner from "@/components/CookieBanner";
+import RegisterSW from "@/components/RegisterSW";
 import "./globals.css";
 
 const rawUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://difornet.pages.dev";
@@ -10,18 +11,18 @@ const siteUrl = cleanUrl.startsWith("http") ? cleanUrl : `https://${cleanUrl}`;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "DiforNet — Wedding, Birthday & Gift Sites, Games and Web Apps in Kerala",
+    default: "DiforNet — Wedding, Birthday & Gift Sites and Websites in Kerala",
     template: "%s | DIFORNET",
   },
   description:
-    "Kerala studio building wedding invitation sites, birthday sites, gift sites, games, business websites and apps. Based in Palakkad, serving all of Kerala.",
+    "Kerala studio building wedding invitation sites, birthday sites, gift sites, business websites and apps. Based in Palakkad, serving all of Kerala.",
   keywords: [
     "DiforNet",
     "wedding invitation website Kerala",
     "digital wedding invitation Malayalam",
     "birthday website Kerala",
     "gift website",
-    "game development Kerala",
+    "website design Kerala",
     "web development Kerala",
     "Android app development Palakkad",
     "full-stack developer India",
@@ -35,9 +36,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteUrl,
     siteName: "DiforNet",
-    title: "DiforNet — Wedding, Birthday & Gift Sites, Games and Web Apps in Kerala",
+    title: "DiforNet — Wedding, Birthday & Gift Sites and Websites in Kerala",
     description:
-      "Kerala studio building wedding invitation sites, birthday sites, gift sites, games, business websites and apps. Based in Palakkad, serving all of Kerala.",
+      "Kerala studio building wedding invitation sites, birthday sites, gift sites, business websites and apps. Based in Palakkad, serving all of Kerala.",
     images: [
       {
         url: "/opengraph-image",
@@ -49,9 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DiforNet — Wedding, Birthday & Gift Sites, Games and Web Apps in Kerala",
+    title: "DiforNet — Wedding, Birthday & Gift Sites and Websites in Kerala",
     description:
-      "Kerala studio building wedding invitation sites, birthday sites, gift sites, games, business websites and apps. Based in Palakkad, serving all of Kerala.",
+      "Kerala studio building wedding invitation sites, birthday sites, gift sites, business websites and apps. Based in Palakkad, serving all of Kerala.",
     images: ["/opengraph-image"],
   },
   robots: { index: true, follow: true },
@@ -79,7 +80,7 @@ const jsonLd = {
     "https://instagram.com/difornet",
   ],
   description:
-    "Wedding invitation sites, birthday sites, gift sites, games, websites and apps from a studio in Palakkad, Kerala, India.",
+    "Wedding invitation sites, birthday sites, gift sites, business websites and apps from a studio in Palakkad, Kerala, India.",
   url: siteUrl,
   address: {
     "@type": "PostalAddress",
@@ -88,7 +89,7 @@ const jsonLd = {
     addressCountry: "IN",
   },
   areaServed: [{ "@type": "State", name: "Kerala" }, { "@type": "Country", name: "India" }],
-  knowsAbout: ["Wedding invitation websites", "Birthday websites", "Gift websites", "Game development", "Web development", "Android apps"],
+  knowsAbout: ["Wedding invitation websites", "Birthday websites", "Gift websites", "Business websites", "Web development", "Android apps"],
   founder: { "@type": "Person", name: "DiforNet" },
   foundingDate: "2026",
 };
@@ -122,6 +123,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {children}
         <CookieBanner />
+        <RegisterSW />
       </body>
     </html>
   );

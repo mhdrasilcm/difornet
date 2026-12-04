@@ -2,41 +2,53 @@ import Link from "next/link";
 import { Logo } from "./Header";
 import { navLinks } from "@/lib/data";
 
+const legal = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Cookies", href: "/cookies" },
+  { label: "No refunds", href: "/refunds" },
+  { label: "Disclaimer", href: "/disclaimer" },
+  { label: "Accessibility", href: "/accessibility" },
+  { label: "Security", href: "/security" },
+];
+
 export default function Footer() {
   const ig = process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "https://instagram.com/difornet";
   return (
     <footer className="footer">
       <div className="wrap footer-grid">
-        <div>
+        <div className="footer-about">
           <Logo />
-          <p className="footer-text">
-            Websites for weddings, birthdays and gifts, plus games, apps and cloud software.
-            Made in Palakkad, Kerala.
+          <p>
+            Websites for weddings, birthdays and gifts, plus business sites and apps. Made in
+            Palakkad, Kerala.
           </p>
         </div>
-        <nav aria-label="Footer" className="footer-links">
+        <nav aria-label="Footer" className="footer-col">
+          <h2>Explore</h2>
           {navLinks.map((l) => (
             <a key={l.id} href={l.href}>
               {l.label}
             </a>
           ))}
           <a href="#contact">Contact</a>
-        </nav>
-        <div className="footer-links">
           <a href={ig} target="_blank" rel="noopener noreferrer">
             Instagram ↗
           </a>
-          <a href="https://github.com/mhdrasilcm/difornet" target="_blank" rel="noopener noreferrer">
-            GitHub ↗
-          </a>
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/terms">Terms</Link>
-          <a href="/sitemap.xml">Sitemap</a>
-        </div>
+        </nav>
+        <nav aria-label="Legal" className="footer-col">
+          <h2>Legal</h2>
+          {legal.map((l) => (
+            <Link key={l.href} href={l.href}>
+              {l.label}
+            </Link>
+          ))}
+          <Link href="/cookies#preferences">Cookie preferences</Link>
+        </nav>
       </div>
-      <p className="footer-brand" aria-hidden>
-        DiforNet
-      </p>
+      <div className="footer-brand-wrap" aria-hidden>
+        <p className="footer-brand">DiforNet</p>
+      </div>
       <p className="wrap footer-copy">© {new Date().getFullYear()} DiforNet · Palakkad, Kerala, India</p>
     </footer>
   );

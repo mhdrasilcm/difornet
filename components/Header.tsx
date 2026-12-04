@@ -85,8 +85,12 @@ export default function Header() {
             aria-controls="menu"
             onClick={() => setOpen(!open)}
           >
-            <span />
-            <span />
+            <svg viewBox="0 0 24 24" className="ic ic-menu" aria-hidden>
+              <path d="M4 8h16M4 16h16" />
+            </svg>
+            <svg viewBox="0 0 24 24" className="ic ic-close" aria-hidden>
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
           </button>
         </div>
       </header>

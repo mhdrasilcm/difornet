@@ -5,14 +5,15 @@ import { useFrame } from "./useFrame";
 import { clamp, smooth, reduceMotion, squirclePolygon } from "@/lib/frame";
 
 /**
- * Scroll-linked clip-path reveal. A small squircle window in the middle of the
- * screen grows to fill it while the scene inside settles into place.
+ * Clip-path reveal. The scene is hidden under a mask that starts as a thin vertical
+ * slit between two big words. Scrolling widens the slit until the scene fills the
+ * screen, while the words slide apart.
  */
 export default function ClipStage() {
   const wrap = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  const copy = useRef<HTMLDivElement>(null);
-  const phone = useRef<HTMLDivElement>(null);
+  const left = useRef<HTMLSpanElement>(null);
+  const right = useRef<HTMLSpanElement>(null);
   const last = useRef(-1);
   const [still, setStill] = useState(false);
 
@@ -21,77 +22,91 @@ export default function ClipStage() {
     setStill(reduceMotion());
   }, []);
 
-  useFrame(() => {
+  useFrame((_, moved) => {
     const el = wrap.current;
     const pn = panel.current;
     if (still || !el || !pn) return;
     const r = el.getBoundingClientRect();
     const vh = window.innerHeight;
-    if (r.bottom < 0 || r.top > vh) return;
+    if (r.bottom < -vh * 0.2 || r.top > vh * 1.2) return;
     const p = clamp(-r.top / (r.height - vh));
-    // start opening as the stage first touches the screen, finish before it unpins
-    const q = smooth(clamp((p + 0.35) / 0.8));
-    if (q === last.current) return;
+    const q = smooth(clamp(p / 0.72));
+    if (q === last.current && !moved) return;
     last.current = q;
 
     const w = pn.offsetWidth;
     const h = pn.offsetHeight;
+    const slit = clamp(w * 0.2, 80, 180);
+    const k = 1 - q;
     const inner = pn.firstElementChild as HTMLElement | null;
-    const t = smooth(clamp((q - 0.3) / 0.7));
-    const c = copy.current;
-    const ph = phone.current;
     if (q >= 1) {
       pn.style.clipPath = "none";
       if (inner) inner.style.transform = "";
-      if (c) {
-        c.style.opacity = "";
-        c.style.transform = "";
-      }
-      if (ph) ph.style.transform = "";
-      return;
+    } else {
+      pn.style.clipPath = squirclePolygon(w, h, k * ((w - slit) / 2), k * h * 0.14, 6 + k * 22);
+      if (inner) inner.style.transform = `scale(${(1 + k * 0.1).toFixed(3)})`;
     }
-    if (c) {
-      c.style.opacity = t.toFixed(3);
-      c.style.transform = `translateY(${((1 - t) * 36).toFixed(1)}px)`;
+    const out = q * w * 0.34;
+    const fade = String(clamp(1 - q * 1.5));
+    if (left.current) {
+      left.current.style.transform = `translateX(${-out}px)`;
+      left.current.style.opacity = fade;
     }
-    if (ph) ph.style.transform = `translateY(${((1 - t) * 90).toFixed(1)}px) rotate(${(4 - (1 - t) * 8).toFixed(2)}deg)`;
-    const k = 1 - q;
-    pn.style.clipPath = squirclePolygon(w, h, k * w * 0.16, k * h * 0.2, 8 + k * Math.min(w, h) * 0.14);
-    if (inner) inner.style.transform = `scale(${(1 + k * 0.14).toFixed(3)})`;
+    if (right.current) {
+      right.current.style.transform = `translateX(${out}px)`;
+      right.current.style.opacity = fade;
+    }
   });
 
   return (
     <section id="preview" aria-labelledby="preview-title">
       <div ref={wrap} className={`cs ${still ? "cs-still" : ""}`}>
         <div className="cs-stage">
+          <div className="cs-words" aria-hidden>
+            <span ref={left} className="cs-word cs-l">
+              Your
+              <br />
+              invite.
+            </span>
+            <span ref={right} className="cs-word cs-r">
+              One
+              <br />
+              link.
+            </span>
+          </div>
           <div ref={panel} className="cs-panel">
-            <div className="cs-inner">
-              <div ref={copy} className="cs-copy">
+            <div className="cs-scene">
+              <div className="phone" aria-hidden>
+                <div className="phone-screen">
+                  <p className="ph-ml">ശുഭ വിവാഹം</p>
+                  <p className="ph-names">Your names</p>
+                  <p className="ph-date">Date · Time · Venue, Kerala</p>
+                  <div className="ph-count">
+                    <b>
+                      12<small>days</small>
+                    </b>
+                    <b>
+                      06<small>hrs</small>
+                    </b>
+                    <b>
+                      45<small>min</small>
+                    </b>
+                  </div>
+                  <span className="ph-btn">Open map</span>
+                </div>
+              </div>
+              <div className="cs-copy">
                 <p className="eyebrow">03 · Preview</p>
-                <h2 id="preview-title" className="h2">
-                  Your invite. One link. Every phone.
+                <h2 id="preview-title" className="cs-h">
+                  Every phone, one link.
                 </h2>
-                <p className="lead cs-lead">
+                <p className="cs-lead">
                   Guests tap the link in WhatsApp and it opens instantly, with the date, the
                   venue map and your photos.
                 </p>
                 <a href="#contact" data-topic="wedding" className="btn">
                   Plan my invite
                 </a>
-              </div>
-              <div ref={phone} className="phone" aria-hidden>
-                <div className="phone-screen">
-                  <p className="ph-ml">ശുഭ വിവാഹം</p>
-                  <p className="ph-names">Your names</p>
-                  <p className="ph-date">Date · Time · Venue, Kerala</p>
-                  <div className="ph-count">
-                    <b>12<small>days</small></b>
-                    <b>06<small>hrs</small></b>
-                    <b>45<small>min</small></b>
-                  </div>
-                  <span className="ph-btn">Open map</span>
-                  <span className="ph-btn ph-alt">RSVP</span>
-                </div>
               </div>
             </div>
           </div>

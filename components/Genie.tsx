@@ -55,7 +55,7 @@ export function Genie({ children, className = "" }: { children: ReactNode; class
       const y = i / STEPS;
       const vy = clamp((r.top + y * r.height) / vh);
       const d = down ? 1 - vy : vy; // 1 at the dock edge, 0 at the far edge
-      const inset = amt * 9 * Math.pow(d, 2.2); // concave: bites hardest near the dock
+      const inset = amt * 7 * Math.pow(d, 2.2); // concave: bites hardest near the dock
       left.push(`${inset.toFixed(2)}% ${(y * 100).toFixed(2)}%`);
       right.unshift(`${(100 - inset).toFixed(2)}% ${(y * 100).toFixed(2)}%`);
     }

@@ -7,19 +7,20 @@ export interface NavLink {
 export interface Service {
   id: string;
   index: string;
-  icon: string;
   title: string;
   description: string;
   deliverables: string[];
   topic: string;
 }
 
-export interface Occasion {
+export interface Celebration {
   id: string;
-  icon: string;
+  kind: string;
   title: string;
-  tagline: string;
-  features: string[];
+  note: string;
+  text: string;
+  /** OKLCH hue for the card artwork */
+  hue: number;
   topic: string;
 }
 
