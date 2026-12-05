@@ -4,13 +4,13 @@ import { useRef, type ReactNode } from "react";
 import { useFrame } from "./useFrame";
 import { clamp, reduceMotion, warp } from "@/lib/frame";
 
-const STEPS = 24;
+const STEPS = 28;
 
 /**
- * Genie scroll, driven by scroll speed. While you scroll, a stack of these cards is
- * pulled toward the edge the page is moving to (the dock): the sides bow inward in a
- * concave trumpet curve and the card tilts into a trapezoid. When you stop, a spring
- * snaps everything back to a plain rectangle.
+ * Genie scroll, matched to the reference clip. While you scroll, every panel is squeezed
+ * from both sides into an hourglass: the sides bow inward, most at the middle of the
+ * screen and less toward the top and bottom edges. How hard it pinches follows your scroll
+ * speed, and a spring snaps it back to a plain rectangle when you stop.
  */
 export function Genie({ children, className = "" }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -24,16 +24,14 @@ export function Genie({ children, className = "" }: { children: ReactNode; class
     still.current ??= reduceMotion();
     if (still.current) return;
 
-    // spring toward the current scroll speed (signed: + = scrolling down)
     const sp = spring.current;
-    const t = clamp(warp.v / 30, -1, 1);
-    const target = Math.sign(t) * Math.pow(Math.abs(t), 0.75);
-    sp.v += (target - sp.s) * 0.14;
-    sp.v *= 0.74;
+    const target = Math.pow(clamp(Math.abs(warp.v) / 14), 0.8);
+    sp.v += (target - sp.s) * 0.16;
+    sp.v *= 0.72;
     sp.s += sp.v;
-    const a = sp.s;
+    const a = Math.max(0, sp.s);
 
-    if (Math.abs(a) < 0.002 && Math.abs(sp.v) < 0.002) {
+    if (a < 0.003 && Math.abs(sp.v) < 0.003) {
       if (dirty.current) {
         el.style.clipPath = "";
         el.style.transform = "";
@@ -47,20 +45,19 @@ export function Genie({ children, className = "" }: { children: ReactNode; class
     if (r.bottom < -60 || r.top > vh + 60) return;
     dirty.current = true;
 
-    const amt = Math.abs(a);
-    const down = a > 0; // scrolling down: pinch toward the top of the screen
     const left: string[] = [];
     const right: string[] = [];
     for (let i = 0; i <= STEPS; i++) {
       const y = i / STEPS;
       const vy = clamp((r.top + y * r.height) / vh);
-      const d = down ? 1 - vy : vy; // 1 at the dock edge, 0 at the far edge
-      const inset = amt * 7 * Math.pow(d, 2.2); // concave: bites hardest near the dock
+      // 1 at the middle of the screen, 0.45 at the top and bottom edges
+      const bell = 1 - 0.55 * Math.pow(Math.abs(2 * vy - 1), 1.6);
+      const inset = a * 6.5 * bell; // % of the panel width, per side
       left.push(`${inset.toFixed(2)}% ${(y * 100).toFixed(2)}%`);
       right.unshift(`${(100 - inset).toFixed(2)}% ${(y * 100).toFixed(2)}%`);
     }
     el.style.clipPath = `polygon(${left.join(",")},${right.join(",")})`;
-    el.style.transform = `perspective(1100px) rotateX(${(a * 7).toFixed(2)}deg) scaleX(${(1 - amt * 0.035).toFixed(4)})`;
+    el.style.transform = `scaleX(${(1 - a * 0.025).toFixed(4)})`;
   });
 
   return (

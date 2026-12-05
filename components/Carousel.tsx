@@ -2,36 +2,38 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useFrame } from "./useFrame";
+import SiteArt from "./SiteArt";
 import { clamp, reduceMotion } from "@/lib/frame";
 import type { Celebration } from "@/types";
 
-const SLICES = 9; // vertical strips per card; together they bend the card around the cylinder
-const GAP = 28;
+const SLICES = 8; // vertical strips per card; together they bend the card around the cylinder
+const GAP = 10;
 
 function Art({ c }: { c: Celebration }) {
-  return (
-    <div className="car-art" data-tone={c.tone}>
-      <span className="car-kind">{c.kind}</span>
-      <span className="car-title">{c.title}</span>
-      <span className="car-note">{c.note}</span>
-    </div>
-  );
+  return <SiteArt kind={c.art} tone={c.tone} title={c.names} sub={c.line} />;
 }
 
 /**
- * Cylinder carousel. Every card is cut into vertical strips and each strip is placed
- * on the inside wall of a big cylinder, so the cards themselves bend around you.
+ * Cylinder carousel. Each card is a miniature of a finished site, cut into vertical strips
+ * and wrapped around the inside of a big tilted cylinder, so the cards themselves bend.
  * Scrolling spins the cylinder.
  */
-export default function Carousel({ items }: { items: Celebration[] }) {
+export default function Carousel({
+  items,
+  heading,
+  lead,
+}: {
+  items: Celebration[];
+  heading: string;
+  lead: string;
+}) {
   const wrap = useRef<HTMLDivElement>(null);
-  const view = useRef<HTMLDivElement>(null);
   const drum = useRef<HTMLDivElement>(null);
   const geo = useRef({ C: 3000, shift: 0 });
   const active = useRef(0);
   const [on, setOn] = useState(0);
   const [still, setStill] = useState(false);
-  const [dims, setDims] = useState({ cw: 320, ch: 220, R: 400 });
+  const [dims, setDims] = useState({ cw: 360, ch: 240, R: 500 });
   const n = items.length;
 
   useEffect(() => {
@@ -43,10 +45,10 @@ export default function Carousel({ items }: { items: Celebration[] }) {
     if (still) return;
     const measure = () => {
       const vw = window.innerWidth;
-      // fit the card and the caption inside short laptop windows too
-      const maxH = Math.max(150, window.innerHeight - 400);
-      const ch = Math.round(Math.min(Math.min(vw * 0.72, 520) * 0.68, maxH));
-      const cw = Math.round(ch / 0.68);
+      // leave room for the heading above and the caption below, even on short laptop windows
+      const maxH = Math.max(170, window.innerHeight - 430);
+      const ch = Math.round(Math.min(Math.min(vw * 0.78, 600) * 0.66, maxH));
+      const cw = Math.round(ch / 0.66);
       const C = n * (cw + GAP);
       const R = C / (2 * Math.PI);
       geo.current.C = C;
@@ -81,12 +83,21 @@ export default function Carousel({ items }: { items: Celebration[] }) {
   if (still) {
     return (
       <div className="wrap car-still">
-        {items.map((c) => (
-          <div key={c.id}>
-            <Art c={c} />
-            <p>{c.text}</p>
-          </div>
-        ))}
+        <h2 id="celebrate-title" className="h2">
+          {heading}
+        </h2>
+        <p className="lead">{lead}</p>
+        <div className="car-still-grid">
+          {items.map((c) => (
+            <div key={c.id}>
+              <div className="car-still-art">
+                <Art c={c} />
+              </div>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+            </div>
+          ))}
+        </div>
       </div>
     );
   }
@@ -98,10 +109,16 @@ export default function Carousel({ items }: { items: Celebration[] }) {
   return (
     <div ref={wrap} className="car" style={{ "--n": n } as React.CSSProperties}>
       <div className="car-stage">
+        <div className="car-head wrap">
+          <h2 id="celebrate-title" className="h2">
+            {heading}
+          </h2>
+          <p className="lead">{lead}</p>
+        </div>
+
         <div
-          ref={view}
           className="car-view"
-          style={{ perspective: `${Math.round(R * 2.1)}px`, height: `${ch + 120}px` }}
+          style={{ perspective: `${Math.round(R * 1.7)}px`, height: `${ch + 90}px` }}
           aria-hidden
         >
           <div className="car-tilt">

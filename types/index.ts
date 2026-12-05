@@ -4,6 +4,9 @@ export interface NavLink {
   id: string;
 }
 
+export type Tone = "yellow" | "green" | "white" | "red" | "dark";
+export type ArtKind = "wedding" | "birthday" | "gift" | "business" | "app";
+
 export interface Service {
   id: string;
   index: string;
@@ -11,6 +14,8 @@ export interface Service {
   description: string;
   deliverables: string[];
   topic: string;
+  art: ArtKind;
+  tone: Tone;
 }
 
 export interface Celebration {
@@ -19,9 +24,13 @@ export interface Celebration {
   title: string;
   note: string;
   text: string;
-  /** flat brand colour field for the card */
-  tone: "yellow" | "green" | "white" | "red" | "dark";
   topic: string;
+  art: ArtKind;
+  tone: Tone;
+  /** sample names or headline shown inside the card artwork */
+  names: string;
+  /** sample date or line shown inside the card artwork */
+  line: string;
 }
 
 export interface Step {

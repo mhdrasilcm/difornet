@@ -92,7 +92,7 @@ export default function Warp() {
 
       // dim the tunnel after the hero so text stays readable
       const d = clamp(window.scrollY / (window.innerHeight * 0.9));
-      dim.style.opacity = String(0.1 + d * 0.5 - boost * 0.2);
+      dim.style.opacity = String(Math.max(0, 0.1 + d * 0.5 - boost * 0.2 - warp.focus * 0.5));
     }
 
     function resize() {

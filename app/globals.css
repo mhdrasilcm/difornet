@@ -444,21 +444,20 @@ summary:focus-visible {
   color: transparent;
 }
 /* 2 + 3. the product in front of the type, lit from one corner, with a grounded shadow */
-.hero-phone {
+.phone.hero-phone {
   position: absolute;
   left: 50%;
   top: 46%;
-  translate: -50% -50%;
   z-index: 2;
   height: min(44vh, 31rem);
   height: min(44dvh, 31rem);
-  transform: none;
+  transform: translate(-50%, -50%) rotate(3deg);
   filter: drop-shadow(30px 50px 40px oklch(0% 0 0 / 0.85));
   /* 6. the one living moment: a slow float and a light sweep */
   animation: float 5s ease-in-out infinite;
 }
 @media (min-width: 900px) {
-  .hero-phone {
+  .phone.hero-phone {
     height: min(54dvh, 34rem);
   }
 }
@@ -475,7 +474,8 @@ summary:focus-visible {
   animation: sweep 6s ease-in-out infinite;
 }
 @keyframes float {
-  50% { translate: -50% calc(-50% - 10px); }
+  0%, 100% { transform: translate(-50%, -50%) rotate(3deg); }
+  50% { transform: translate(-50%, calc(-50% - 10px)) rotate(3deg); }
 }
 @keyframes sweep {
   60%, 100% { background-position: -60% 0; }
@@ -539,7 +539,7 @@ summary:focus-visible {
 /* ---------- 01 services: genie stack ---------- */
 .stack {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.6rem;
   margin-top: clamp(2rem, 6vw, 3.5rem);
 }
 .genie {
@@ -547,16 +547,29 @@ summary:focus-visible {
 }
 .pane {
   --ink: oklch(14% 0.02 285);
-  position: relative;
   display: grid;
   align-content: space-between;
-  gap: 2rem;
-  min-height: clamp(24rem, 72vh, 36rem);
-  min-height: clamp(24rem, 72dvh, 36rem);
-  padding: clamp(1.5rem, 4.5vw, 3.25rem);
+  gap: 1.5rem;
+  min-height: clamp(26rem, 78vh, 40rem);
+  min-height: clamp(26rem, 78dvh, 40rem);
+  padding: clamp(1.25rem, 4vw, 3rem);
   border-radius: 1.5rem;
   background: oklch(100% 0 0);
   color: var(--ink);
+}
+.pane-art {
+  width: clamp(12rem, 40%, 22rem);
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  --cw: 24rem;
+}
+@media (max-width: 899px) {
+  .pane-art {
+    width: min(100%, 17rem);
+    --cw: 15rem;
+    aspect-ratio: 4 / 3;
+  }
 }
 .pane-title {
   max-width: 11em;
@@ -587,7 +600,6 @@ summary:focus-visible {
 .pane-cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
   min-height: 2.75rem;
   font-weight: 700;
   text-decoration: underline;
@@ -596,16 +608,193 @@ summary:focus-visible {
 @media (min-width: 900px) {
   .pane {
     grid-template-columns: 1.15fr 1fr;
-    align-content: end;
-    align-items: end;
+    grid-template-rows: auto 1fr;
+    align-content: stretch;
   }
+  .pane-art {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .pane-title {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+  }
+  .pane-body {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+  }
+}
+
+/* a miniature of a finished site (used on the panes and the cylinder cards) */
+.sa {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.55em;
+  padding: 1.5em 1.6em;
+  font-size: calc(var(--cw, 320px) * 0.034);
+  line-height: 1.15;
+  background: var(--tone-bg);
+  color: var(--tone-ink);
+}
+.sa[data-tone="yellow"] { --tone-bg: var(--brand-yellow); --tone-ink: oklch(16% 0.03 90); }
+.sa[data-tone="green"] { --tone-bg: var(--brand-green); --tone-ink: oklch(98% 0 0); }
+.sa[data-tone="white"] { --tone-bg: oklch(100% 0 0); --tone-ink: oklch(14% 0.02 285); }
+.sa[data-tone="red"] { --tone-bg: var(--brand-red); --tone-ink: oklch(98% 0 0); }
+.sa[data-tone="dark"] { --tone-bg: oklch(17% 0.02 285); --tone-ink: oklch(97% 0.01 90); }
+.sa-nav {
+  position: absolute;
+  top: 1em;
+  left: 1.6em;
+  right: 1.6em;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.sa-dot {
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 50%;
+  background: var(--tone-ink);
+}
+.sa-ln {
+  width: 3em;
+  height: 0.35em;
+  border-radius: 1em;
+  background: var(--tone-ink);
+  opacity: 0.35;
+}
+.sa-dot + .sa-ln {
+  margin-left: auto;
+}
+.sa-ml {
+  font-size: 1em;
+  font-weight: 700;
+  opacity: 0.8;
+}
+.sa-title {
+  font-size: 2.7em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.sa-small {
+  font-size: 1em;
+  opacity: 0.75;
+}
+.sa-count {
+  display: flex;
+  gap: 0.5em;
+}
+.sa-count i {
+  padding: 0.45em 0.7em;
+  border-radius: 0.5em;
+  background: color-mix(in oklch, var(--tone-ink) 14%, transparent);
+  font-style: normal;
+  font-size: 1.35em;
+  font-weight: 600;
+}
+.sa-btn {
+  margin-top: 0.3em;
+  padding: 0.6em 1.2em;
+  border-radius: 999px;
+  background: var(--tone-ink);
+  color: var(--tone-bg);
+  font-size: 1em;
+  font-weight: 600;
+}
+.sa-big {
+  font-size: 6.4em;
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: var(--brand-yellow);
+}
+.sa u {
+  position: absolute;
+  width: 0.9em;
+  height: 0.9em;
+  background: var(--brand-red);
+}
+.sa u:nth-of-type(1) { top: 18%; right: 14%; rotate: 20deg; }
+.sa u:nth-of-type(2) { top: 40%; right: 30%; background: var(--brand-yellow); rotate: -15deg; }
+.sa u:nth-of-type(3) { top: 62%; right: 12%; background: var(--brand-green); rotate: 40deg; }
+.sa u:nth-of-type(4) { top: 24%; right: 40%; background: var(--brand-green); rotate: 5deg; }
+.sa u:nth-of-type(5) { top: 74%; right: 34%; rotate: 60deg; }
+.sa-gift {
+  position: relative;
+  width: 5.5em;
+  height: 4.4em;
+  border-radius: 0.4em;
+  background: var(--tone-ink);
+}
+.sa-gift::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 0.9em;
+  margin-left: -0.45em;
+  background: var(--brand-yellow);
+}
+.sa-gift::after {
+  content: "";
+  position: absolute;
+  left: -0.4em;
+  right: -0.4em;
+  top: -0.9em;
+  height: 1.1em;
+  border-radius: 0.3em;
+  background: var(--tone-ink);
+  box-shadow: inset 0 -0.18em 0 var(--brand-yellow);
+}
+.sa-bar {
+  width: 80%;
+  height: 0.7em;
+  border-radius: 1em;
+  background: var(--tone-ink);
+  opacity: 0.2;
+}
+.sa-short {
+  width: 52%;
+}
+.sa-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5em;
+  width: 100%;
+  margin-top: 0.4em;
+}
+.sa-cols i {
+  height: 3.6em;
+  border-radius: 0.5em;
+  background: var(--brand-yellow);
+}
+.sa-cols i:nth-child(2) { background: var(--brand-green); }
+.sa-cols i:nth-child(3) { background: var(--brand-red); }
+.sa-rows {
+  display: grid;
+  gap: 0.5em;
+  width: 100%;
+}
+.sa-rows i {
+  height: 1.7em;
+  border-radius: 0.5em;
+  background: color-mix(in oklch, var(--tone-ink) 22%, transparent);
 }
 
 /* ---------- 02 celebrations: cylinder carousel ---------- */
 .car {
   position: relative;
-  height: calc(100vh + (var(--n) - 1) * 55vh);
-  height: calc(100dvh + (var(--n) - 1) * 55dvh);
+  height: calc(100vh + (var(--n) - 1) * 42vh);
+  height: calc(100dvh + (var(--n) - 1) * 42dvh);
 }
 .car-stage {
   position: sticky;
@@ -614,8 +803,24 @@ summary:focus-visible {
   height: 100dvh;
   overflow: hidden;
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: auto 1fr auto;
   align-items: center;
+}
+.car-head {
+  padding-top: 5.2rem;
+}
+.car-head .h2 {
+  margin-top: 0;
+  font-size: clamp(1.5rem, 4.4vw, 2.9rem);
+}
+.car-head .lead {
+  display: none;
+  margin-top: 0.6rem;
+}
+@media (min-width: 900px) {
+  .car-head .lead {
+    display: block;
+  }
 }
 .car-view {
   position: relative;
@@ -630,7 +835,7 @@ summary:focus-visible {
   display: grid;
   place-items: center;
   transform-style: preserve-3d;
-  transform: rotateX(-7deg) rotateZ(-1.5deg);
+  transform: rotateX(-10deg) rotateZ(-3deg);
 }
 .car-drum {
   position: relative;
@@ -648,60 +853,29 @@ summary:focus-visible {
   position: absolute;
   top: 0;
 }
-.car-art {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  align-content: space-between;
-  padding: calc(var(--cw, 320px) * 0.07);
-  background: var(--tone-bg);
-  color: var(--tone-ink);
-}
-.car-art[data-tone="yellow"] { --tone-bg: var(--brand-yellow); --tone-ink: oklch(16% 0.03 90); }
-.car-art[data-tone="green"] { --tone-bg: var(--brand-green); --tone-ink: oklch(98% 0 0); }
-.car-art[data-tone="white"] { --tone-bg: oklch(100% 0 0); --tone-ink: oklch(14% 0.02 285); }
-.car-art[data-tone="red"] { --tone-bg: var(--brand-red); --tone-ink: oklch(98% 0 0); }
-.car-art[data-tone="dark"] { --tone-bg: oklch(17% 0.02 285); --tone-ink: var(--brand-yellow); }
-.car-kind {
-  font-size: calc(var(--cw, 320px) * 0.036);
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.car-title {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: calc(var(--cw, 320px) * 0.105);
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-.car-note {
-  font-size: calc(var(--cw, 320px) * 0.04);
-  font-weight: 500;
-}
 .car-caption {
   display: grid;
   justify-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   max-width: 34rem;
   margin-inline: auto;
-  padding: 0.5rem var(--pad) calc(var(--mobile-cta-h) + 1.2rem + env(safe-area-inset-bottom));
+  padding: 0.5rem var(--pad) calc(var(--mobile-cta-h) + 1rem + env(safe-area-inset-bottom));
   text-align: center;
 }
 @media (min-width: 800px) {
   .car-caption {
-    padding-bottom: 2.5rem;
+    padding-bottom: 2rem;
   }
 }
 .car-caption h3 {
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(1.25rem, 4.6vw, 1.8rem);
+  font-size: clamp(1.2rem, 4.2vw, 1.7rem);
   letter-spacing: -0.02em;
 }
 .car-caption h3 span {
   display: block;
-  margin-top: 0.2rem;
+  margin-top: 0.15rem;
   font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 500;
@@ -713,20 +887,33 @@ summary:focus-visible {
   font-size: 0.95rem;
 }
 .car-caption .btn {
-  margin-top: 0.4rem;
+  margin-top: 0.3rem;
 }
 .car-still {
+  padding-block: 4rem;
+}
+.car-still-grid {
   display: grid;
   gap: 2rem;
-  padding-block: 2rem;
+  margin-top: 2rem;
 }
 @media (min-width: 800px) {
-  .car-still {
+  .car-still-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-.car-still .car-art {
+.car-still-art {
   aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  --cw: 22rem;
+}
+.car-still-grid h3 {
+  margin-top: 0.8rem;
+  font-weight: 600;
+}
+.car-still-grid p {
+  color: var(--soft);
 }
 
 /* ---------- 03 preview: clip-path slit reveal ---------- */
@@ -742,41 +929,16 @@ summary:focus-visible {
   height: 100dvh;
   overflow: hidden;
 }
-.cs-words {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-inline: var(--pad);
-  pointer-events: none;
-}
-.cs-word {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(1.9rem, 9vw, 8rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  will-change: transform;
-}
-.cs-r {
-  text-align: right;
-}
-.cs-panel {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  background: var(--brand-yellow);
-  will-change: clip-path;
-}
 .cs-scene {
-  height: 100%;
+  position: absolute;
+  inset: 0;
   display: grid;
   grid-template-rows: 1fr auto;
   justify-items: center;
   align-items: center;
   gap: 1rem;
   padding: 5.5rem var(--pad) calc(var(--mobile-cta-h) + 0.6rem);
+  will-change: transform;
 }
 .cs-copy {
   display: grid;
@@ -786,7 +948,6 @@ summary:focus-visible {
   text-align: center;
 }
 .cs-h {
-  color: oklch(14% 0.03 90);
   font-family: var(--display);
   font-weight: 600;
   font-size: clamp(1.4rem, 5vw, 2.4rem);
@@ -795,7 +956,7 @@ summary:focus-visible {
 }
 .cs-lead {
   display: none;
-  color: oklch(28% 0.04 90);
+  color: var(--soft);
 }
 @media (min-width: 640px) {
   .cs-lead {
@@ -804,8 +965,6 @@ summary:focus-visible {
 }
 .cs-copy .btn {
   margin-top: 0.4rem;
-  background: oklch(14% 0.02 285);
-  color: oklch(98% 0 0);
 }
 @media (min-width: 900px) {
   .cs-scene {
@@ -824,6 +983,28 @@ summary:focus-visible {
     text-align: left;
     align-self: end;
   }
+}
+/* the white page that hides the scene; JS cuts a slit out of it */
+.cs-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--pad);
+  background: oklch(100% 0 0);
+  color: oklch(14% 0.02 285);
+  will-change: clip-path;
+}
+.cs-word {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2rem, 10vw, 9rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+.cs-r {
+  text-align: right;
 }
 /* phone: outer radius 2.2rem, padding 0.5rem, so the screen radius is 1.7rem */
 .phone {
@@ -907,10 +1088,11 @@ summary:focus-visible {
   position: relative;
   height: auto;
 }
-.cs-still .cs-panel {
+.cs-still .cs-scene {
   position: relative;
+  min-height: 100dvh;
 }
-.cs-still .cs-words {
+.cs-still .cs-cover {
   display: none;
 }
 
