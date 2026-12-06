@@ -12,13 +12,19 @@ export default function Services() {
         {services.map((s) => (
           <Genie key={s.id}>
             <article className="pane" data-tone={s.tone}>
-              <h3 className="pane-title">{s.title}</h3>
-              <div className="pane-foot">
-                <p className="pane-desc">{s.description}</p>
-                <p className="pane-meta">{s.deliverables.join(", ")}</p>
-                <a href="#contact" data-topic={s.topic} className="pane-cta">
-                  Ask about this
-                </a>
+              <div className="pane-text">
+                <h3 className="pane-title">{s.title}</h3>
+                <div className="pane-foot">
+                  <p className="pane-desc">{s.description}</p>
+                  <p className="pane-meta">{s.deliverables.join(", ")}</p>
+                  <a href="#contact" data-topic={s.topic} className="pane-cta">
+                    Ask about this
+                  </a>
+                </div>
+              </div>
+              <div className="pane-media">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={s.img} alt="" loading="lazy" decoding="async" />
               </div>
             </article>
           </Genie>

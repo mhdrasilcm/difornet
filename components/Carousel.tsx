@@ -2,16 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useFrame } from "./useFrame";
-import SiteArt from "./SiteArt";
 import { clamp, reduceMotion } from "@/lib/frame";
 import type { Celebration } from "@/types";
 
 const SLICES = 8; // vertical strips per card; together they bend the card around the cylinder
 const GAP = 10;
-
-function Art({ c }: { c: Celebration }) {
-  return <SiteArt kind={c.art} tone={c.tone} title={c.names} sub={c.line} />;
-}
 
 /**
  * Cylinder carousel. Each card is a miniature of a finished site, cut into vertical strips
@@ -46,7 +41,7 @@ export default function Carousel({
     const measure = () => {
       const vw = window.innerWidth;
       // leave room for the heading above and the caption below, even on short laptop windows
-      const maxH = Math.max(170, window.innerHeight - 430);
+      const maxH = Math.max(170, window.innerHeight - (window.innerHeight < 740 ? 380 : 450));
       const ch = Math.round(Math.min(Math.min(vw * 0.78, 600) * 0.66, maxH));
       const cw = Math.round(ch / 0.66);
       const C = n * (cw + GAP);
@@ -90,9 +85,8 @@ export default function Carousel({
         <div className="car-still-grid">
           {items.map((c) => (
             <div key={c.id}>
-              <div className="car-still-art">
-                <Art c={c} />
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="car-still-art" src={c.img} alt="" loading="lazy" />
               <h3>{c.title}</h3>
               <p>{c.text}</p>
             </div>
@@ -118,7 +112,7 @@ export default function Carousel({
 
         <div
           className="car-view"
-          style={{ perspective: `${Math.round(R * 1.7)}px`, height: `${ch + 90}px` }}
+          style={{ perspective: `${Math.round(R * 1.7)}px`, height: `${ch + 70}px` }}
           aria-hidden
         >
           <div className="car-tilt">
@@ -139,13 +133,12 @@ export default function Carousel({
                         width: sw + 0.8,
                         height: ch,
                         left: cw / 2 - sw / 2,
+                        backgroundImage: `url(${c.img})`,
+                        backgroundSize: `${cw}px ${ch}px`,
+                        backgroundPosition: `${-(k * sw)}px 0`,
                         transform: `rotateY(${-a}deg) translateZ(${-R}px)`,
                       }}
-                    >
-                      <div className="car-slab" style={{ width: cw, height: ch, left: -(k * sw) }}>
-                        <Art c={c} />
-                      </div>
-                    </div>
+                    />
                   );
                 })
               )}
