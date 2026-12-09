@@ -1,4 +1,4 @@
-import Phone from "./Phone";
+import Shot from "./Shot";
 
 /**
  * Premium Hero System, in order:
@@ -10,28 +10,28 @@ export default function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <h1 id="hero-title" className="hero-word">
         <span aria-hidden>DiforNet</span>
-        <span className="sr-only">DiforNet: websites for weddings, birthdays, gifts and businesses in Kerala</span>
+        <span className="sr-only">DiforNet: websites, web apps and Android apps from Kerala</span>
       </h1>
-      <Phone className="hero-phone" />
+      <Shot className="hero-shot" />
       <div className="spec tl">
         <b>Palakkad</b>
-        <span>Kerala, orders from the whole state</span>
+        <span>Kerala studio</span>
       </div>
       <div className="spec tr">
         <b>2 days</b>
         <span>to reply, business days</span>
       </div>
       <div className="spec bl">
-        <b>2 languages</b>
-        <span>Malayalam and English</span>
+        <b>3 sites</b>
+        <span>Websites, celebrations and games</span>
       </div>
       <div className="spec br">
-        <b>1 link</b>
-        <span>opens from WhatsApp</span>
+        <b>0 page builders</b>
+        <span>every site written in code</span>
       </div>
       <div className="dock">
-        <span className="dock-long">Wedding, birthday and gift sites</span>
-        <span className="dock-short">Celebration sites</span>
+        <span className="dock-long">Websites, web apps and Android apps</span>
+        <span className="dock-short">Websites and apps</span>
         <a href="#contact" className="btn btn-sm">
           Start a project
         </a>

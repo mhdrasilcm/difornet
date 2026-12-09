@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { topics } from "@/lib/data";
+import { CELEBRATIONS_URL } from "@/lib/site";
 import type { FieldErrors, FormStatus } from "@/types";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://difornet.pages.dev";
@@ -12,7 +13,7 @@ export default function Contact() {
   const router = useRouter();
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [topic, setTopic] = useState("wedding");
+  const [topic, setTopic] = useState("website");
 
   // Any button with data-topic (service cards, celebrate cards) preselects the project type.
   useEffect(() => {
@@ -73,7 +74,14 @@ export default function Contact() {
           Tell us what you need.
         </h2>
         <p className="lead">
-          Share the occasion, the date and a rough idea. We reply within 2 business days.
+          Share what you need and a rough idea. We reply within 2 business days.
+        </p>
+        <p className="contact-note">
+          Looking for a wedding, birthday or gift site?{" "}
+          <a href={CELEBRATIONS_URL} className="link">
+            Order it on our celebrations site
+          </a>
+          .
         </p>
         <dl className="facts">
           <div>
@@ -148,10 +156,6 @@ export default function Contact() {
           </div>
           {errors.contact ? <p className="err">{errors.contact}</p> : null}
 
-          <div className="field">
-            <label htmlFor="event_date">Event date (if any)</label>
-            <input id="event_date" name="event_date" type="date" />
-          </div>
 
           <div className="field">
             <label htmlFor="message">Tell us about it</label>

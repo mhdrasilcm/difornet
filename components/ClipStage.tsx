@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useFrame } from "./useFrame";
-import Phone from "./Phone";
+import Shot from "./Shot";
 import { clamp, smooth, reduceMotion, coverWithHole, warp } from "@/lib/frame";
 
 /**
@@ -61,29 +61,29 @@ export default function ClipStage() {
       <div ref={wrap} className={`cs ${still ? "cs-still" : ""}`}>
         <div className="cs-stage">
           <div ref={scene} className="cs-scene">
-            <Phone className="cs-phone" />
+            <Shot className="cs-shot" />
             <div className="cs-copy">
               <h2 id="preview-title" className="cs-h">
-                Guests open it from one WhatsApp link.
+                Every site is written in code.
               </h2>
               <p className="cs-lead">
-                It opens instantly, with the date, the venue map and your photos.
+                No page builder, no template. It loads fast on any phone.
               </p>
-              <a href="#contact" data-topic="wedding" className="btn">
-                Plan my invite
+              <a href="#contact" data-topic="website" className="btn">
+                Start a project
               </a>
             </div>
           </div>
           <div ref={cover} className="cs-cover" aria-hidden>
             <span className="cs-word cs-l">
-              One
+              Built
               <br />
-              link
+              by hand
             </span>
             <span className="cs-word cs-r">
-              every
+              for every
               <br />
-              phone
+              screen
             </span>
           </div>
         </div>

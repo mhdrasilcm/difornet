@@ -148,4 +148,18 @@ page("app", "#1d1b27", "#f4f1ea", "", f"""<svg class="abs" style="left:120px;top
 <svg class="abs" style="right:200px;top:70px;transform:rotate(3deg)" width="480" height="930" viewBox="0 0 440 880"><rect x="2" y="2" width="436" height="876" rx="64" fill="#0f0e15" stroke="#4a4757" stroke-width="4"/>
 <rect x="150" y="26" width="140" height="30" rx="15" fill="#2b2833"/><text x="36" y="150" fill="#f4f1ea" font-size="48" font-weight="650" font-family="Inter">Today</text><text x="36" y="196" fill="#f4f1ea" fill-opacity=".5" font-size="24" font-family="Inter">4 bookings</text>{rows}
 <circle cx="360" cy="800" r="44" fill="#e9b806"/><path d="M360 778V822M338 800H382" stroke="#16151f" stroke-width="7" stroke-linecap="round"/></svg>""")
+
+# 10. Games: the studio's own games, with a pad and a pixel sky
+random.seed(11)
+stars = "".join(f'<rect x="{random.randint(40,1560)}" y="{random.randint(30,1030)}" width="{w}" height="{w}" fill="#f4f1ea" opacity="{random.choice([.25,.4,.7])}"/>' for w in [random.choice([6,6,10,14]) for _ in range(60)])
+page("games", "#14131c", "#f4f1ea", """
+.btn{background:#e9b806;color:#1a1822}
+""", f"""<svg class="abs" style="left:0;top:0" width="1600" height="1067" viewBox="0 0 1600 1067">{stars}
+<g transform="translate(830 280) scale(0.78)"><path d="M120 0H640Q760 0 790 130L850 330Q880 460 790 470Q730 475 690 420L620 330H140L70 420Q30 475 -30 470Q-120 460 -90 330L-30 130Q0 0 120 0Z" transform="translate(40 30)" fill="#2b2833" stroke="#4a4757" stroke-width="6"/>
+<rect x="100" y="150" width="190" height="56" rx="14" fill="#0f0e15"/><rect x="167" y="83" width="56" height="190" rx="14" fill="#0f0e15"/>
+<circle cx="640" cy="150" r="42" fill="#e9b806"/><circle cx="716" cy="214" r="42" fill="#cf0a09"/><circle cx="564" cy="214" r="42" fill="#1c7234"/><circle cx="640" cy="278" r="42" fill="#f4f1ea"/>
+<rect x="330" y="200" width="80" height="22" rx="11" fill="#0f0e15"/><rect x="440" y="200" width="80" height="22" rx="11" fill="#0f0e15"/></g></svg>
+<div class="abs" style="left:110px;top:230px"><p class="sub" style="margin-bottom:26px;color:#e9b806">Made by us, for us</p><h1 style="font-size:150px">Play in<br>the browser</h1>
+<p class="sub" style="margin:36px 0 44px;max-width:560px">Small games, no sign-up.</p><span class="btn">Play now</span></div>""", h1=170)
 print("sources written")
+

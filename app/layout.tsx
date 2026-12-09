@@ -11,17 +11,13 @@ const siteUrl = cleanUrl.startsWith("http") ? cleanUrl : `https://${cleanUrl}`;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "DiforNet — Wedding, Birthday & Gift Sites and Websites in Kerala",
+    default: "DiforNet: Websites, Web Apps and Android Apps in Kerala",
     template: "%s | DIFORNET",
   },
   description:
-    "Kerala studio building wedding invitation sites, birthday sites, gift sites, business websites and apps. Based in Palakkad, serving all of Kerala.",
+    "Kerala studio building business websites, web apps and Android apps, based in Palakkad. Wedding, birthday and gift sites live at difornetcelebrations.pages.dev.",
   keywords: [
     "DiforNet",
-    "wedding invitation website Kerala",
-    "digital wedding invitation Malayalam",
-    "birthday website Kerala",
-    "gift website",
     "website design Kerala",
     "web development Kerala",
     "Android app development Palakkad",
@@ -36,9 +32,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteUrl,
     siteName: "DiforNet",
-    title: "DiforNet — Wedding, Birthday & Gift Sites and Websites in Kerala",
+    title: "DiforNet: Websites, Web Apps and Android Apps in Kerala",
     description:
-      "Kerala studio building wedding invitation sites, birthday sites, gift sites, business websites and apps. Based in Palakkad, serving all of Kerala.",
+      "Kerala studio building business websites, web apps and Android apps, based in Palakkad. Wedding, birthday and gift sites live at difornetcelebrations.pages.dev.",
     images: [
       {
         url: "/opengraph-image",
@@ -50,9 +46,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DiforNet — Wedding, Birthday & Gift Sites and Websites in Kerala",
+    title: "DiforNet: Websites, Web Apps and Android Apps in Kerala",
     description:
-      "Kerala studio building wedding invitation sites, birthday sites, gift sites, business websites and apps. Based in Palakkad, serving all of Kerala.",
+      "Kerala studio building business websites, web apps and Android apps, based in Palakkad. Wedding, birthday and gift sites live at difornetcelebrations.pages.dev.",
     images: ["/opengraph-image"],
   },
   robots: { index: true, follow: true },
@@ -78,9 +74,11 @@ const jsonLd = {
   sameAs: [
     "https://github.com/mhdrasilcm/difornet",
     "https://instagram.com/difornet",
+    "https://difornetcelebrations.pages.dev",
+    "https://difornetgames.pages.dev",
   ],
   description:
-    "Wedding invitation sites, birthday sites, gift sites, business websites and apps from a studio in Palakkad, Kerala, India.",
+    "Business websites, web apps and Android apps from a studio in Palakkad, Kerala, India.",
   url: siteUrl,
   address: {
     "@type": "PostalAddress",
@@ -89,7 +87,7 @@ const jsonLd = {
     addressCountry: "IN",
   },
   areaServed: [{ "@type": "State", name: "Kerala" }, { "@type": "Country", name: "India" }],
-  knowsAbout: ["Wedding invitation websites", "Birthday websites", "Gift websites", "Business websites", "Web development", "Android apps"],
+  knowsAbout: ["Business websites", "Web development", "Web apps", "Android apps", "APIs"],
   founder: { "@type": "Person", name: "DiforNet" },
   foundingDate: "2026",
 };

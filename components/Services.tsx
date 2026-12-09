@@ -17,9 +17,15 @@ export default function Services() {
                 <div className="pane-foot">
                   <p className="pane-desc">{s.description}</p>
                   <p className="pane-meta">{s.deliverables.join(", ")}</p>
-                  <a href="#contact" data-topic={s.topic} className="pane-cta">
-                    Ask about this
-                  </a>
+                  {s.href ? (
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="pane-cta">
+                      Visit {s.href.replace("https://", "")} ↗
+                    </a>
+                  ) : (
+                    <a href="#contact" data-topic={s.topic} className="pane-cta">
+                      Ask about this
+                    </a>
+                  )}
                 </div>
               </div>
               <div className="pane-media">

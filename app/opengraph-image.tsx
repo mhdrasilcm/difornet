@@ -31,7 +31,7 @@ export default function OpengraphImage() {
           DIFORNET
         </div>
         <div style={{ color: "#f3f0ff", opacity: 0.78, fontSize: 30, marginTop: 22, maxWidth: 880 }}>
-          Wedding, birthday &amp; gift sites and websites, built in Kerala.
+          Websites and apps, built in Kerala.
         </div>
       </div>
     ),

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Header";
 import { navLinks } from "@/lib/data";
+import { CELEBRATIONS_URL, GAMES_URL } from "@/lib/site";
 
 const legal = [
   { label: "Privacy", href: "/privacy" },
@@ -20,8 +21,7 @@ export default function Footer() {
         <div className="footer-about">
           <Logo />
           <p>
-            Websites for weddings, birthdays and gifts, plus business sites and apps. Made in
-            Palakkad, Kerala.
+            Business websites, web apps and Android apps. Made in Palakkad, Kerala.
           </p>
         </div>
         <nav aria-label="Footer" className="footer-col">
@@ -32,6 +32,12 @@ export default function Footer() {
             </a>
           ))}
           <a href="#contact">Contact</a>
+          <a href={CELEBRATIONS_URL} target="_blank" rel="noopener noreferrer">
+            Celebrations site ↗
+          </a>
+          <a href={GAMES_URL} target="_blank" rel="noopener noreferrer">
+            Games site ↗
+          </a>
           <a href={ig} target="_blank" rel="noopener noreferrer">
             Instagram ↗
           </a>

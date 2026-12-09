@@ -444,28 +444,57 @@ summary:focus-visible {
   color: transparent;
 }
 /* 2 + 3. the product in front of the type, lit from one corner, with a grounded shadow */
-.phone.hero-phone {
+.shot {
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: oklch(100% 0 0);
+  border: 1px solid var(--line-strong);
+}
+.shot-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2rem;
+  padding-inline: 0.8rem;
+  background: oklch(92% 0.01 90);
+}
+.shot-bar i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--brand-red);
+}
+.shot-bar i:nth-child(2) { background: var(--brand-yellow); }
+.shot-bar i:nth-child(3) { background: var(--brand-green); }
+.shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  mix-blend-mode: multiply; /* the white page melts into the window */
+}
+.shot.hero-shot {
   position: absolute;
   left: 50%;
   top: 46%;
   z-index: 2;
-  height: min(44vh, 31rem);
-  height: min(44dvh, 31rem);
-  transform: translate(-50%, -50%) rotate(3deg);
+  width: min(60cqw, 50rem);
+  transform: translate(-50%, -50%) rotate(-3deg);
   filter: drop-shadow(30px 50px 40px oklch(0% 0 0 / 0.85));
   /* 6. the one living moment: a slow float and a light sweep */
   animation: float 5s ease-in-out infinite;
 }
 @media (min-width: 900px) {
-  .phone.hero-phone {
-    height: min(54dvh, 34rem);
+  .shot.hero-shot {
+    width: min(44cqw, 52rem);
   }
 }
-.hero-phone::after {
+.hero-shot::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: var(--outer);
+  border-radius: inherit;
   pointer-events: none;
   background-image: linear-gradient(100deg, transparent 38%, oklch(100% 0 0 / 0.34) 50%, transparent 62%);
   background-size: 260% 100%;
@@ -474,8 +503,8 @@ summary:focus-visible {
   animation: sweep 6s ease-in-out infinite;
 }
 @keyframes float {
-  0%, 100% { transform: translate(-50%, -50%) rotate(3deg); }
-  50% { transform: translate(-50%, calc(-50% - 10px)) rotate(3deg); }
+  0%, 100% { transform: translate(-50%, -50%) rotate(-3deg); }
+  50% { transform: translate(-50%, calc(-50% - 10px)) rotate(-3deg); }
 }
 @keyframes sweep {
   60%, 100% { background-position: -60% 0; }
@@ -615,134 +644,6 @@ summary:focus-visible {
   }
 }
 
-/* ---------- 02 celebrations: cylinder carousel ---------- */
-.car {
-  position: relative;
-  height: calc(100vh + (var(--n) - 1) * 42vh);
-  height: calc(100dvh + (var(--n) - 1) * 42dvh);
-}
-.car-stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  align-items: center;
-}
-.car-head {
-  padding-top: 5.2rem;
-}
-.car-head .h2 {
-  margin-top: 0;
-  font-size: clamp(1.5rem, 4.4vw, 2.9rem);
-}
-.car-head .lead {
-  display: none;
-  margin-top: 0.6rem;
-}
-@media (min-width: 900px) {
-  .car-head .lead {
-    display: block;
-  }
-}
-.car-view {
-  position: relative;
-  width: 100%;
-  align-self: center;
-  mask-image: linear-gradient(90deg, transparent, black 15% 85%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 15% 85%, transparent);
-}
-.car-tilt {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  transform-style: preserve-3d;
-  transform: rotateX(-10deg) rotateZ(-3deg);
-}
-.car-drum {
-  position: relative;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-.car-slice {
-  position: absolute;
-  top: 0;
-  background-repeat: no-repeat;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.car-caption {
-  display: grid;
-  justify-items: center;
-  gap: 0.5rem;
-  max-width: 34rem;
-  margin-inline: auto;
-  padding: 0.5rem var(--pad) calc(var(--mobile-cta-h) + 1rem + env(safe-area-inset-bottom));
-  text-align: center;
-}
-@media (min-width: 800px) {
-  .car-caption {
-    padding-bottom: 2rem;
-  }
-}
-.car-caption h3 {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(1.2rem, 4.2vw, 1.7rem);
-  letter-spacing: -0.02em;
-}
-.car-caption h3 span {
-  display: block;
-  margin-top: 0.15rem;
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--muted);
-  letter-spacing: 0;
-}
-.car-caption p {
-  color: var(--soft);
-  font-size: 0.95rem;
-}
-.car-caption .btn {
-  margin-top: 0.3rem;
-}
-@media (max-height: 740px) {
-  .car-head .lead,
-  .car-caption p {
-    display: none;
-  }
-}
-.car-still {
-  padding-block: 4rem;
-}
-.car-still-grid {
-  display: grid;
-  gap: 2rem;
-  margin-top: 2rem;
-}
-@media (min-width: 800px) {
-  .car-still-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-.car-still-art {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-}
-.car-still-grid h3 {
-  margin-top: 0.8rem;
-  font-weight: 600;
-}
-.car-still-grid p {
-  color: var(--soft);
-}
-
 /* ---------- 03 preview: clip-path slit reveal ---------- */
 .cs {
   position: relative;
@@ -766,6 +667,9 @@ summary:focus-visible {
   gap: 1rem;
   padding: 5.5rem var(--pad) calc(var(--mobile-cta-h) + 0.6rem);
   will-change: transform;
+}
+.cs-scene .shot {
+  width: min(86vw, 28rem);
 }
 .cs-copy {
   display: grid;
@@ -799,9 +703,10 @@ summary:focus-visible {
     grid-template-rows: 1fr;
     padding: 6rem var(--pad) 3rem;
   }
-  .cs-scene .phone {
+  .cs-scene .shot {
     grid-column: 2;
     grid-row: 1;
+    width: min(46vw, 46rem);
   }
   .cs-copy {
     grid-column: 1;
@@ -826,87 +731,12 @@ summary:focus-visible {
 .cs-word {
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(2rem, 10vw, 9rem);
+  font-size: clamp(1.6rem, 8.4vw, 9rem);
   line-height: 0.98;
   letter-spacing: -0.04em;
 }
 .cs-r {
   text-align: right;
-}
-/* phone: outer radius 2.2rem, padding 0.5rem, so the screen radius is 1.7rem */
-.phone {
-  --outer: 2.2rem;
-  --inset: 0.5rem;
-  height: min(46vh, 24rem);
-  height: min(46dvh, 24rem);
-  aspect-ratio: 9 / 18.5;
-  padding: var(--inset);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--outer);
-  background: var(--surface-2);
-  transform: rotate(4deg);
-}
-@media (min-width: 900px) {
-  .phone {
-    height: min(66dvh, 34rem);
-  }
-}
-.phone-screen {
-  height: 100%;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 0.5rem;
-  padding: 1rem 0.8rem;
-  text-align: center;
-  border-radius: calc(var(--outer) - var(--inset));
-  background: oklch(100% 0 0);
-  color: oklch(14% 0.02 285);
-}
-.ph-ml {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--brand-red);
-}
-.ph-names {
-  font-family: var(--display);
-  font-size: clamp(1rem, 3.2vw, 1.4rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.ph-date {
-  font-size: 0.68rem;
-  color: oklch(40% 0.02 285);
-}
-.ph-count {
-  display: flex;
-  gap: 0.4rem;
-  margin: 0.4rem 0;
-}
-.ph-count b {
-  display: grid;
-  min-width: 2.3rem;
-  padding: 0.4rem 0.3rem;
-  border-radius: 0.7rem;
-  background: oklch(14% 0.02 285);
-  color: var(--brand-yellow);
-  font-family: var(--display);
-  font-size: 0.95rem;
-}
-.ph-count small {
-  font-family: var(--font-sans);
-  font-size: 0.55rem;
-  font-weight: 500;
-  opacity: 0.8;
-}
-.ph-btn {
-  width: 80%;
-  padding: 0.5rem;
-  border-radius: 999px;
-  background: var(--brand-green);
-  color: oklch(98% 0 0);
-  font-size: 0.75rem;
-  font-weight: 700;
 }
 .cs-still {
   height: auto;
@@ -1448,6 +1278,12 @@ summary:focus-visible {
 }
 
 /* ---------- legacy helpers (older pages) ---------- */
+.contact-note {
+  margin-top: 1rem;
+  max-width: 28rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
 .type-label,
 .section-eyebrow {
   font-size: 0.78rem;
@@ -1478,8 +1314,8 @@ summary:focus-visible {
   html {
     scroll-behavior: auto;
   }
-  .hero-phone,
-  .hero-phone::after {
+  .hero-shot,
+  .hero-shot::after {
     animation: none;
   }
 }

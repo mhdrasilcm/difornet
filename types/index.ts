@@ -15,17 +15,8 @@ export interface Service {
   topic: string;
   img: string;
   tone: Tone;
-}
-
-export interface Celebration {
-  id: string;
-  kind: string;
-  title: string;
-  note: string;
-  text: string;
-  topic: string;
-  /** artwork shown on the card (public/art) */
-  img: string;
+  /** set when the service lives on another DiforNet site */
+  href?: string;
 }
 
 export interface Step {
