@@ -443,7 +443,7 @@ summary:focus-visible {
   background-clip: text;
   color: transparent;
 }
-/* 2 + 3. the product in front of the type, lit from one corner, with a grounded shadow */
+/* the browser-window frame used by the slit reveal */
 .shot {
   overflow: hidden;
   border-radius: 1.1rem;
@@ -473,41 +473,6 @@ summary:focus-visible {
   object-fit: cover;
   object-position: top;
   mix-blend-mode: multiply; /* the white page melts into the window */
-}
-.shot.hero-shot {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  z-index: 2;
-  width: min(60cqw, 50rem);
-  transform: translate(-50%, -50%) rotate(-3deg);
-  filter: drop-shadow(30px 50px 40px oklch(0% 0 0 / 0.85));
-  /* 6. the one living moment: a slow float and a light sweep */
-  animation: float 5s ease-in-out infinite;
-}
-@media (min-width: 900px) {
-  .shot.hero-shot {
-    width: min(44cqw, 52rem);
-  }
-}
-.hero-shot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background-image: linear-gradient(100deg, transparent 38%, oklch(100% 0 0 / 0.34) 50%, transparent 62%);
-  background-size: 260% 100%;
-  background-position: 160% 0;
-  mix-blend-mode: overlay;
-  animation: sweep 6s ease-in-out infinite;
-}
-@keyframes float {
-  0%, 100% { transform: translate(-50%, -50%) rotate(-3deg); }
-  50% { transform: translate(-50%, calc(-50% - 10px)) rotate(-3deg); }
-}
-@keyframes sweep {
-  60%, 100% { background-position: -60% 0; }
 }
 /* 4. four short facts pinned to the corners, the rest left empty */
 .spec {
@@ -1313,9 +1278,5 @@ summary:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .hero-shot,
-  .hero-shot::after {
-    animation: none;
   }
 }

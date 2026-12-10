@@ -1,9 +1,6 @@
-import Shot from "./Shot";
-
 /**
  * Premium Hero System, in order:
- * 1 monumental type, 2 product cut out over the type, 3 one key light and a grounded shadow,
- * 4 facts pinned to the corners, 5 one glass dock with one action, 6 one living moment.
+ * 1 monumental type, 2 one key light, 3 facts pinned to the corners, 4 one glass dock with one action.
  */
 export default function Hero() {
   return (
@@ -12,7 +9,6 @@ export default function Hero() {
         <span aria-hidden>DiforNet</span>
         <span className="sr-only">DiforNet: websites, web apps and Android apps from Kerala</span>
       </h1>
-      <Shot className="hero-shot" />
       <div className="spec tl">
         <b>Palakkad</b>
         <span>Kerala studio</span>
