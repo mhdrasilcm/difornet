@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import ClipStage from "@/components/ClipStage";
+import Say from "@/components/Say";
 import Process from "@/components/Process";
 import Works from "@/components/Works";
 import Faq from "@/components/Faq";
@@ -21,6 +22,7 @@ export default function Home() {
       <main id="top" className="main">
         <Hero />
         <Services />
+        <Say />
         <ClipStage />
         <Process />
         <Works />

@@ -27,7 +27,7 @@ export interface Step {
 
 export interface Work {
   id: string;
-  year: string;
+  year?: string;
   category: string;
   title: string;
   description: string;

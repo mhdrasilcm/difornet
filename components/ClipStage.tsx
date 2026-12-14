@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useFrame } from "./useFrame";
-import Shot from "./Shot";
-import { clamp, smooth, reduceMotion, coverWithHole, warp } from "@/lib/frame";
+import Bubble from "./Bubble";
+import { clamp, smooth, reduceMotion, coverWithHole } from "@/lib/frame";
 
 /**
- * Clip-path reveal, like the reference. A plain white page covers the screen and the
- * scene is hidden under it. Only a thin vertical slit lets the scene show through, and
- * scrolling widens the slit until the whole screen is open. The scene is the hyperspace tunnel.
+ * Clip-path reveal. A cream page hides the picture underneath it. Only a thin vertical
+ * slit between two big phrases lets it show through, and scrolling widens the slit until
+ * the picture fills the screen.
  */
 export default function ClipStage() {
   const wrap = useRef<HTMLDivElement>(null);
@@ -20,9 +20,6 @@ export default function ClipStage() {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setStill(reduceMotion());
-    return () => {
-      warp.focus = 0;
-    };
   }, []);
 
   useFrame((_, moved) => {
@@ -31,13 +28,9 @@ export default function ClipStage() {
     if (still || !el || !cv) return;
     const r = el.getBoundingClientRect();
     const vh = window.innerHeight;
-    if (r.bottom < -vh * 0.2 || r.top > vh * 1.2) {
-      warp.focus = 0;
-      return;
-    }
+    if (r.bottom < -vh * 0.2 || r.top > vh * 1.2) return;
     const p = clamp(-r.top / (r.height - vh));
     const q = smooth(clamp(p / 0.7));
-    warp.focus = q;
     if (q === last.current && !moved) return;
     last.current = q;
 
@@ -50,7 +43,7 @@ export default function ClipStage() {
       const slit = clamp(w * 0.16, 70, 150);
       const hw = slit + (w - slit) * q;
       const hh = h * 0.74 + h * 0.26 * q;
-      cv.style.clipPath = coverWithHole(w, h, (w - hw) / 2, (h - hh) / 2, hw, hh, 22 * (1 - q) + 2);
+      cv.style.clipPath = coverWithHole(w, h, (w - hw) / 2, (h - hh) / 2, hw, hh, 25 * (1 - q) + 2);
     }
     const sc = scene.current;
     if (sc) sc.style.transform = `scale(${(1.12 - 0.12 * q).toFixed(3)})`;
@@ -61,18 +54,16 @@ export default function ClipStage() {
       <div ref={wrap} className={`cs ${still ? "cs-still" : ""}`}>
         <div className="cs-stage">
           <div ref={scene} className="cs-scene">
-            <Shot className="cs-shot" />
-            <div className="cs-copy">
-              <h2 id="preview-title" className="cs-h">
-                Every site is written in code.
-              </h2>
-              <p className="cs-lead">
-                No page builder, no template. It loads fast on any phone.
-              </p>
-              <a href="#contact" data-topic="website" className="btn">
-                Start a project
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/projects/hss-mundur.png" alt="The HSS Mundur school website, built by DiforNet" />
+            <Bubble className="cs-bubble">
+              <strong id="preview-title">Every site is written in code.</strong>
+              <br />
+              No page builder, no template. It loads fast on any phone.{" "}
+              <a href="#works" className="link">
+                See our work <span aria-hidden>›</span>
               </a>
-            </div>
+            </Bubble>
           </div>
           <div ref={cover} className="cs-cover" aria-hidden>
             <span className="cs-word cs-l">

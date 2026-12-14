@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { navLinks } from "@/lib/data";
-import { clamp } from "@/lib/frame";
 import { useFrame } from "./useFrame";
 
 export function Logo({ className = "" }: { className?: string }) {
@@ -22,17 +21,14 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
   const hdr = useRef<HTMLElement>(null);
-  const bar = useRef<HTMLDivElement>(null);
   const lastY = useRef(0);
 
   useFrame((_, moved) => {
     if (!moved) return;
     const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? clamp(y / max) : 0})`;
     const dy = y - lastY.current;
     if (Math.abs(dy) > 6) {
-      hdr.current?.toggleAttribute("data-hidden", dy > 0 && y > 120 && !open);
+      hdr.current?.toggleAttribute("data-hidden", dy > 0 && y > 160 && !open);
       lastY.current = y;
     }
   });
@@ -61,9 +57,8 @@ export default function Header() {
 
   return (
     <>
-      <div ref={bar} className="progress" aria-hidden />
       <header ref={hdr} className="hdr">
-        <div className="hdr-bar">
+        <div className="hdr-bar wrap">
           <a href="#top" aria-label="DiforNet home" onClick={() => setOpen(false)}>
             <Logo />
           </a>
@@ -74,8 +69,8 @@ export default function Header() {
               </a>
             ))}
           </nav>
-          <a href="#contact" className="btn btn-sm hdr-cta">
-            Start a project
+          <a href="#contact" className="btn-ghost btn-sm hdr-cta">
+            Contact <span aria-hidden>›</span>
           </a>
           <button
             type="button"
@@ -96,23 +91,12 @@ export default function Header() {
       </header>
       <div id="menu" className="menu" data-open={open || undefined} aria-hidden={!open}>
         <nav aria-label="Mobile" className="menu-nav">
-          {navLinks.map((l, i) => (
-            <a
-              key={l.id}
-              href={l.href}
-              tabIndex={open ? 0 : -1}
-              style={{ "--i": i } as React.CSSProperties}
-              onClick={() => setOpen(false)}
-            >
+          {navLinks.map((l) => (
+            <a key={l.id} href={l.href} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>
               {l.label}
             </a>
           ))}
-          <a
-            href="#contact"
-            tabIndex={open ? 0 : -1}
-            className="btn menu-cta"
-            onClick={() => setOpen(false)}
-          >
+          <a href="#contact" tabIndex={open ? 0 : -1} className="btn menu-cta" onClick={() => setOpen(false)}>
             Start a project
           </a>
         </nav>

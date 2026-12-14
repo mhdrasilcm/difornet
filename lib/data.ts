@@ -4,7 +4,7 @@ import { CELEBRATIONS_URL, GAMES_URL } from "./site";
 export const navLinks: NavLink[] = [
   { label: "Services", href: "#services", id: "services" },
   { label: "Process", href: "#process", id: "process" },
-  { label: "Works", href: "#works", id: "works" },
+  { label: "Work", href: "#works", id: "works" },
   { label: "FAQ", href: "#faq", id: "faq" },
 ];
 
@@ -24,7 +24,7 @@ export const services: Service[] = [
       "Custom sites for local businesses, schools and brands, written in Next.js with no page builder.",
     deliverables: ["Responsive on every device", "Enquiry form wiring", "SEO and metadata"],
     topic: "website",
-    img: "/art/business.webp",
+    img: "/projects/sulthan-flooring.png",
     tone: "white",
   },
   {
@@ -46,7 +46,7 @@ export const services: Service[] = [
       "Wedding invitations, birthday pages and gift sites for families across Kerala. They live on their own site.",
     deliverables: ["Wedding invitation sites", "Birthday sites", "Gift sites"],
     topic: "other",
-    img: "/art/muhurtham.webp",
+    img: "/art/celebrations.webp",
     tone: "white",
     href: CELEBRATIONS_URL,
   },
@@ -100,6 +100,16 @@ export const works: Work[] = [
     tags: ["HTML and CSS", "Responsive UI", "Web3Forms"],
     imageUrl: "/projects/sulthan-flooring.png",
     liveUrl: process.env.NEXT_PUBLIC_PROJECT_URL_1,
+  },
+  {
+    id: "hss-mundur",
+    category: "School website",
+    title: "HSS Mundur",
+    description:
+      "The website for Higher Secondary School Mundur in Palakkad, with the school's history, results and contact details.",
+    outcome: "One place for parents and students to find the school online.",
+    tags: ["Responsive UI"],
+    imageUrl: "/projects/hss-mundur.png",
   },
   {
     id: "the-golden-pitch",

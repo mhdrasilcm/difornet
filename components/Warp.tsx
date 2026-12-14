@@ -3,18 +3,19 @@
 import { useEffect, useRef } from "react";
 import { subscribe, warp, clamp, reduceMotion } from "@/lib/frame";
 
-const COLORS = ["#27d3ee", "#7c5cff", "#ff4d8d", "#f5c451", "#ffffff"];
+type Star = { x: number; y: number; z: number };
 
-type Star = { x: number; y: number; z: number; c: string };
-
-/** Hyperspace tunnel: stars + rings rush past. Scroll speed and the `warp.boost` value make it stretch. */
+/**
+ * Hyperspace tunnel on the cream canvas: thin ink lines rush out of the centre and speed up
+ * with your scroll. It only lives behind the hero; a cream veil fades it out as you scroll on.
+ */
 export default function Warp() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const dimRef = useRef<HTMLDivElement>(null);
+  const veilRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
-    const dim = dimRef.current!;
+    const veil = veilRef.current!;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -27,32 +28,27 @@ export default function Warp() {
     let stars: Star[] = [];
     let rings: number[] = [];
     let speed = 0.0025;
-    let boost = 0;
     let last = 0;
 
     const spawn = (z = Math.random()): Star => {
       const a = Math.random() * Math.PI * 2;
-      const r = 0.06 + Math.pow(Math.random(), 0.7) * 1.5;
-      return {
-        x: Math.cos(a) * r,
-        y: Math.sin(a) * r,
-        z: Math.max(z, 0.03),
-        c: COLORS[(Math.random() * COLORS.length) | 0],
-      };
+      const r = 0.1 + Math.pow(Math.random(), 0.7) * 1.5;
+      return { x: Math.cos(a) * r, y: Math.sin(a) * r, z: Math.max(z, 0.03) };
     };
 
     function draw(dt: number) {
-      const vel = Math.abs(warp.v);
-      boost += (warp.boost - boost) * 0.06;
-      const target = 0.0022 + clamp(vel / 70) * 0.03 + boost * 0.012;
-      speed += (target - speed) * 0.08;
-      const stretch = 5 + clamp(vel / 50) * 22 + boost * 12;
+      const fade = clamp(window.scrollY / (window.innerHeight * 0.85));
+      veil.style.opacity = String(fade);
+      if (fade >= 1) return; // fully hidden: save the battery
 
-      ctx!.globalCompositeOperation = "source-over";
-      ctx!.fillStyle = `rgba(5,5,12,${still ? 1 : 0.32 - clamp(speed * 6, 0, 0.18)})`;
+      const vel = Math.abs(warp.v);
+      const target = 0.0022 + clamp(vel / 70) * 0.03;
+      speed += (target - speed) * 0.08;
+      const stretch = 5 + clamp(vel / 50) * 22;
+
+      ctx!.fillStyle = still ? "#fcf5eb" : `rgba(252,245,235,${0.3 - clamp(speed * 6, 0, 0.16)})`;
       ctx!.fillRect(0, 0, w, h);
 
-      // tunnel rings
       ctx!.lineWidth = 1;
       for (let i = 0; i < rings.length; i++) {
         rings[i] -= speed * 0.55 * dt;
@@ -60,15 +56,12 @@ export default function Warp() {
         const z = rings[i];
         const r = (Math.min(w, h) * 0.1) / z;
         if (r > Math.hypot(w, h)) continue;
-        const a = clamp(1 - z) * (0.16 + boost * 0.3);
-        ctx!.strokeStyle = `rgba(124,92,255,${a})`;
+        ctx!.strokeStyle = `rgba(17,27,33,${clamp(1 - z) * 0.13})`;
         ctx!.beginPath();
         ctx!.arc(cx, cy, r, 0, Math.PI * 2);
         ctx!.stroke();
       }
 
-      // stars as streaks
-      ctx!.globalCompositeOperation = "lighter";
       for (const s of stars) {
         const z0 = s.z + speed * stretch;
         s.z -= speed * dt;
@@ -80,19 +73,13 @@ export default function Warp() {
         }
         const x0 = cx + (s.x / z0) * f;
         const y0 = cy + (s.y / z0) * f;
-        ctx!.strokeStyle = s.c;
-        ctx!.globalAlpha = clamp(1 - s.z) * 0.9 + 0.1;
-        ctx!.lineWidth = (1 - s.z) * 1.8 + 0.4;
+        ctx!.strokeStyle = `rgba(17,27,33,${clamp(1 - s.z) * 0.5 + 0.05})`;
+        ctx!.lineWidth = (1 - s.z) * 1.6 + 0.4;
         ctx!.beginPath();
         ctx!.moveTo(x0, y0);
         ctx!.lineTo(x1, y1);
         ctx!.stroke();
       }
-      ctx!.globalAlpha = 1;
-
-      // dim the tunnel after the hero so text stays readable
-      const d = clamp(window.scrollY / (window.innerHeight * 0.9));
-      dim.style.opacity = String(Math.max(0, 0.1 + d * 0.5 - boost * 0.2 - warp.focus * 0.5));
     }
 
     function resize() {
@@ -103,12 +90,12 @@ export default function Warp() {
       canvas.height = Math.round(h * dpr);
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
       cx = w / 2;
-      cy = h * 0.46;
+      cy = h * 0.5;
       f = Math.min(w, h) * 0.5;
-      const n = w < 640 ? 90 : w < 1100 ? 150 : 220;
+      const n = w < 640 ? 80 : w < 1100 ? 130 : 190;
       stars = Array.from({ length: n }, () => spawn());
       rings = Array.from({ length: 7 }, (_, i) => (i + 0.5) / 7);
-      ctx!.fillStyle = "#05050c";
+      ctx!.fillStyle = "#fcf5eb";
       ctx!.fillRect(0, 0, w, h);
       if (still) draw(0);
     }
@@ -132,8 +119,7 @@ export default function Warp() {
   return (
     <div aria-hidden className="warp">
       <canvas ref={canvasRef} className="warp-canvas" />
-      <div ref={dimRef} className="warp-dim" />
-      <div className="warp-glow" />
+      <div ref={veilRef} className="warp-veil" />
     </div>
   );
 }

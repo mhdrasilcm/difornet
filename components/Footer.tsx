@@ -20,9 +20,7 @@ export default function Footer() {
       <div className="wrap footer-grid">
         <div className="footer-about">
           <Logo />
-          <p>
-            Business websites, web apps and Android apps. Made in Palakkad, Kerala.
-          </p>
+          <p>Business websites, web apps and Android apps. Made in Palakkad, Kerala.</p>
         </div>
         <nav aria-label="Footer" className="footer-col">
           <h2>Explore</h2>
@@ -51,9 +49,6 @@ export default function Footer() {
           ))}
           <Link href="/cookies#preferences">Cookie preferences</Link>
         </nav>
-      </div>
-      <div className="footer-brand-wrap" aria-hidden>
-        <p className="footer-brand">DiforNet</p>
       </div>
       <p className="wrap footer-copy">© {new Date().getFullYear()} DiforNet, Palakkad, Kerala, India</p>
     </footer>
