@@ -9,7 +9,7 @@ let lastY = 0;
 let lastW = 0;
 let lastH = 0;
 
-/** Shared state: `v` is smoothed scroll velocity (px/frame), `boost` is set by sections (0..1). */
+/** Shared state: `v` is smoothed scroll velocity (px/frame), read by the genie panels. */
 export const warp = { v: 0, boost: 0, focus: 0 };
 
 function loop(t: number) {
