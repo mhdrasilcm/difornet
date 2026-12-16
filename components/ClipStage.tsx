@@ -30,9 +30,12 @@ export default function ClipStage() {
     const vh = window.innerHeight;
     if (r.bottom < -vh * 0.2 || r.top > vh * 1.2) return;
     const p = clamp(-r.top / (r.height - vh));
-    const q = smooth(clamp(p / 0.7));
-    if (q === last.current && !moved) return;
-    last.current = q;
+    // 1) the cover is closed, nothing shows  2) a thin slit opens  3) the slit widens to the full screen
+    const open = smooth(clamp(p / 0.1));
+    const q = smooth(clamp((p - 0.08) / 0.62));
+    const key = open + q * 7;
+    if (key === last.current && !moved) return;
+    last.current = key;
 
     const w = cv.offsetWidth;
     const h = cv.offsetHeight;
@@ -40,10 +43,12 @@ export default function ClipStage() {
       cv.style.visibility = "hidden";
     } else {
       cv.style.visibility = "visible";
-      const slit = clamp(w * 0.16, 70, 150);
+      const slit = clamp(w * 0.16, 70, 150) * open;
       const hw = slit + (w - slit) * q;
-      const hh = h * 0.74 + h * 0.26 * q;
-      cv.style.clipPath = coverWithHole(w, h, (w - hw) / 2, (h - hh) / 2, hw, hh, 25 * (1 - q) + 2);
+      const hh0 = h * 0.74 * open;
+      const hh = hh0 + (h - hh0) * q;
+      cv.style.clipPath =
+        hw < 2 ? "none" : coverWithHole(w, h, (w - hw) / 2, (h - hh) / 2, hw, hh, 25 * (1 - q) + 2);
     }
     const sc = scene.current;
     if (sc) sc.style.transform = `scale(${(1.12 - 0.12 * q).toFixed(3)})`;
