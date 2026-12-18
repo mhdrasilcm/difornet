@@ -1,5 +1,3 @@
-import Bubble from "./Bubble";
-
 export default function Hero() {
   return (
     <section className="hero wrap" aria-labelledby="hero-title">
@@ -20,18 +18,13 @@ export default function Hero() {
           </a>
         </div>
       </div>
-      <div className="hero-media">
+      <figure className="hero-media">
         <div className="media">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/projects/sulthan-flooring.png" alt="The Sulthan Flooring Experts website, built by DiforNet" />
         </div>
-        <Bubble className="hero-b1" time="10:42">
-          Hi! We need a website for our flooring business.
-        </Bubble>
-        <Bubble side="out" className="hero-b2" time="10:43">
-          Sure. We will reply with a plan within 2 business days.
-        </Bubble>
-      </div>
+        <figcaption className="muted">Sulthan Flooring Experts, Palakkad. Built by DiforNet.</figcaption>
+      </figure>
     </section>
   );
 }

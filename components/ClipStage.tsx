@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useFrame } from "./useFrame";
-import Bubble from "./Bubble";
 import { clamp, smooth, reduceMotion, coverWithHole } from "@/lib/frame";
 
 /**
@@ -61,14 +60,15 @@ export default function ClipStage() {
           <div ref={scene} className="cs-scene">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/projects/hss-mundur.png" alt="The HSS Mundur school website, built by DiforNet" />
-            <Bubble className="cs-bubble">
+            <div className="cs-note">
               <strong id="preview-title">Every site is written in code.</strong>
-              <br />
-              No page builder, no template. It loads fast on any phone.{" "}
-              <a href="#works" className="link">
-                See our work <span aria-hidden>›</span>
-              </a>
-            </Bubble>
+              <p>
+                No page builder, no template. It loads fast on any phone.{" "}
+                <a href="#works" className="link">
+                  See our work <span aria-hidden>›</span>
+                </a>
+              </p>
+            </div>
           </div>
           <div ref={cover} className="cs-cover" aria-hidden>
             <span className="cs-word cs-l">
